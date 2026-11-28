@@ -105,6 +105,31 @@ describe("fetchFeed", () => {
     expect(items[0].link).toContain("news.google.com/rss/articles/");
   });
 
+  it("drops items whose link is not http(s)", async () => {
+    // publisher content is hostile (spec §4): a compromised feed must not be
+    // able to ship javascript:/data: links into the statically rendered page
+    const src = baseSource({ feed: { kind: "rss", url: "https://x/rss" } });
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Demo Paper</title>
+    <link>https://demo-paper.example/</link>
+    <description>demo</description>
+    <item><title>ভালো শিরোনাম</title><link>https://demo-paper.example/ok</link></item>
+    <item><title>দুষ্ট শিরোনাম</title><link>javascript:alert(1)</link></item>
+    <item><title>আরেকটি শিরোনাম</title><link>https://demo-paper.example/second</link></item>
+  </channel>
+</rss>`;
+    const items = await fetchFeed(src, {
+      fetchImpl: (async () => res(xml)) as typeof fetch,
+    });
+    expect(items.map((i) => i.link)).toEqual([
+      "https://demo-paper.example/ok",
+      "https://demo-paper.example/second",
+    ]);
+    expect(items.map((i) => i.position)).toEqual([1, 2]);
+  });
+
   it("throws FeedError on garbage html (challenge pages included)", async () => {
     const src = baseSource({ feed: { kind: "rss", url: "https://x/rss" } });
     await expect(

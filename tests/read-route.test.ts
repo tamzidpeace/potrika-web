@@ -170,21 +170,32 @@ describe("read page — summary kind", () => {
 });
 
 describe("read middleware — strict headers", () => {
-  it("sends a strict nonce CSP with no unsafe-inline", () => {
+  it("sends a strict nonce CSP with no unsafe-inline scripts", () => {
     const csp = buildCsp("abc123");
     expect(csp).toContain("script-src 'nonce-abc123' 'strict-dynamic'");
-    expect(csp).not.toContain("unsafe-inline");
+    expect(csp).not.toMatch(/script-src[^;]*unsafe-inline/);
     expect(csp).toContain("frame-src 'none'");
     expect(csp).toContain("form-action 'none'");
+    // next/font self-hosts woff2 under /_next/static/media — blocked by
+    // default-src 'none' without an explicit source
+    expect(csp).toContain("font-src 'self'");
+    // reader components use style="" attributes (monogram tiles, underlines)
+    expect(csp).toContain("style-src 'self' 'unsafe-inline'");
+    expect(csp).toContain("frame-ancestors 'self'");
   });
 
-  it("attaches fresh nonce CSP, noindex and s-maxage to the response", () => {
+  it("attaches fresh nonce CSP, noindex and no-store to the response", () => {
     const res = middleware(new NextRequest("http://localhost:3000/read?src=x&u=y"));
     const csp = res.headers.get("content-security-policy") ?? "";
     const n1 = nonceOf(csp);
     expect(n1).toBeTruthy();
     expect(res.headers.get("x-robots-tag")).toBe("noindex");
-    expect(res.headers.get("cache-control")).toContain("s-maxage=900");
+    // a per-request nonce can never share a CDN cache entry — a cached HTML
+    // body carries a stale nonce under a fresh CSP, which under
+    // 'strict-dynamic' blocks every script — so /read must be uncacheable
+    expect(res.headers.get("cache-control")).toContain("no-store");
+    expect(res.headers.get("strict-transport-security")).toContain("max-age");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
 
     const n2 = nonceOf(
       middleware(new NextRequest("http://localhost:3000/read"))

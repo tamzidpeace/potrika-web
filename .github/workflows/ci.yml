@@ -18,4 +18,20 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # prime the committed deterministic snapshot so `next build` exercises
+      # the real static render (not the degraded "snapshot missing" branch)
+      - run: npm run sample-snapshot
       - run: npx next build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # `npm run e2e` self-primes: prepare-e2e installs the sample snapshot,
+      # builds and starts on :3311 (runner images ship Google Chrome)
+      - run: npm run e2e

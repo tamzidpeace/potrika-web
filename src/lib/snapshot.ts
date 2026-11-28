@@ -31,6 +31,17 @@ export interface SnapshotArtifacts {
 export const itemIdFor = (sourceId: string, link: string): string =>
   createHash("sha1").update(`${sourceId}|${link}`).digest("hex").slice(0, 12);
 
+/** The reader hashes new URL(u).href — ids must be built from the same
+ * normalized shape (lowercased host, default port dropped, encoded path) or
+ * full/<src>.json lookups silently miss on non-ascii / quirky feed links. */
+const normalizedHref = (link: string): string => {
+  try {
+    return new URL(link).href;
+  } catch {
+    return link;
+  }
+};
+
 export async function buildSnapshot(
   sources: Source[],
   opts: SnapshotBuildOpts = {},
@@ -61,7 +72,7 @@ export async function buildSnapshot(
         const normalised = sliced.map((r) => normaliseItem(src, r, r.position));
         for (const item of normalised) {
           const topic = assignTopic(item.title, src);
-          const id = itemIdFor(src.id, item.link);
+          const id = itemIdFor(src.id, normalizedHref(item.link));
           items[id] = {
             id,
             src: src.id,
@@ -81,7 +92,7 @@ export async function buildSnapshot(
           const articles: Record<string, string> = {};
           for (const r of sliced) {
             if (!r.summaryHtml) continue;
-            const id = itemIdFor(src.id, r.link);
+            const id = itemIdFor(src.id, normalizedHref(r.link));
             articles[id] = sanitizeArticleHtml(r.summaryHtml);
           }
           full[src.id] = articles;

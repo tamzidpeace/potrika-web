@@ -94,7 +94,10 @@ function parseXmlFeed(kind: FeedKind, xml: string): RawFeedEntry[] {
   const entries: RawFeedEntry[] = [];
   let position = 0;
   for (const item of items) {
-    const link = entryLink(item);
+    const rawLink = entryLink(item);
+    // publisher content is hostile (spec §4): only http(s) links may reach the
+    // statically rendered page — the sitemap path gates through httpUrl() too
+    const link = rawLink ? httpUrl(resolveLink(kind, rawLink)) : null;
     const title = typeof item.title === "string" ? item.title : "";
     if (!link || !title) continue;
     position += 1;
@@ -105,7 +108,7 @@ function parseXmlFeed(kind: FeedKind, xml: string): RawFeedEntry[] {
       "";
     entries.push({
       title,
-      link: resolveLink(kind, link),
+      link,
       publishedAt: entryDate(item),
       summaryHtml: typeof summaryHtml === "string" ? summaryHtml : "",
       imageCandidates: collectImageCandidates(item),

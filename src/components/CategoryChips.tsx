@@ -48,8 +48,9 @@ export function CategoryChips({
       <div className="latest-cols" id="latestList">
         {ids.map((id) => {
           const it = itemsById[id];
+          if (!it) return null;
           const s = srcById[it.src];
-          if (!it || !s) return null;
+          if (!s) return null;
           return <ItemRow key={id} item={it} s={s} now={now} />;
         })}
       </div>

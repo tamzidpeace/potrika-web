@@ -1,26 +1,33 @@
 "use client";
 
-// প্রিয় পত্রিকার খবর (U22): items from the visitor's favourite papers, with
-// the favourites panel (default list, star toggles). localStorage-only — the
-// section re-reads storage when a star flips.
+// প্রিয় পত্রিকার খবর (U22): items whose src ∈ getFavourites(), selected
+// client-side from the full snapshot item map and ordered by score with the
+// favouriteBoost ×1.3 (plan §10.1) — so a paper starred after the build still
+// surfaces its items. localStorage-only; re-reads storage when a star flips.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FavStar } from "./FavStar";
 import { ItemRow } from "./ItemRow";
 import { DEFAULT_FAVOURITE_IDS, getFavourites } from "@/lib/favourites";
+import { scoreItem } from "@/lib/rank";
 import { monogramColor, monogramLetter } from "@/lib/monogram";
 import { UI } from "@/lib/ui-strings";
 import type { SnapshotItem, Source } from "@/lib/types";
 
 export const FAVOURITES_CHANGED = "potrika-favourites-changed";
 
+/** Global constant (spec §10.1): favourite-source items rank ×1.3 — applied
+ * here only, per plan line for U22. */
+const FAVOURITE_BOOST = 1.3;
+
 export function FavouritesSection({
-  items,
+  itemsById,
   srcById,
   now,
   panelSources,
 }: {
-  items: SnapshotItem[];
+  /** full snapshot item map — the section selects from it client-side */
+  itemsById: Record<string, SnapshotItem>;
   srcById: Record<string, Source>;
   now: Date;
   /** papers shown in the panel rows; defaults to the four default favourites */
@@ -40,7 +47,12 @@ export function FavouritesSection({
     return () => window.removeEventListener(FAVOURITES_CHANGED, read);
   }, []);
 
-  const shown = items.filter((it) => favs.includes(it.src)).slice(0, 8);
+  const scoreOf = (it: SnapshotItem): number =>
+    scoreItem(it, srcById[it.src] ?? ({} as Source), now) * FAVOURITE_BOOST;
+  const shown = Object.values(itemsById)
+    .filter((it) => favs.includes(it.src))
+    .sort((a, b) => scoreOf(b) - scoreOf(a))
+    .slice(0, 8);
 
   return (
     <div className="two-up fav-split">

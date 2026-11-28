@@ -1,7 +1,8 @@
 // /read?src=<id>&u=<article-url> — the ad-free server-side reader (spec §9),
 // rendered as a dynamic RSC page. src/middleware.ts attaches the strict nonce
-// CSP + noindex + s-maxage headers; this page only computes content.
+// CSP + noindex + no-store headers; this page only computes content.
 // Bad/foreign u → notFound() with zero outbound fetch (validateReaderUrl).
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReaderPage } from "./ReaderPage";
@@ -21,6 +22,9 @@ import type { SnapshotItem, Source } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 type SearchParams = Promise<{ src?: string; u?: string }>;
+
+// generateMetadata and the page both need the snapshot — memoize per request
+const readSnapshot = cache(loadSnapshot);
 
 const readerHref = (it: SnapshotItem): string =>
   `/read?src=${encodeURIComponent(it.src)}&u=${encodeURIComponent(it.link)}`;
@@ -45,7 +49,7 @@ export async function generateMetadata({
     return { title: "খবরটি পাওয়া যায়নি", robots: { index: false, follow: false } };
   }
   const { src, target } = found;
-  const item = loadSnapshot()?.items[itemIdFor(src.id, target.href)];
+  const item = readSnapshot()?.items[itemIdFor(src.id, target.href)];
   return {
     title: item ? `${item.title} — ${src.nameBn ?? src.name}` : src.nameBn ?? src.name,
     robots: { index: false, follow: false },
@@ -63,7 +67,7 @@ export default async function ReadPage({
   if (!found) notFound();
   const { src, target } = found;
 
-  const snapshot = loadSnapshot();
+  const snapshot = readSnapshot();
   const itemId = itemIdFor(src.id, target.href);
   const item = snapshot?.items[itemId] ?? null;
   const result = await resolveArticle(src, target.href, loadFullArticles(src.id));

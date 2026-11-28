@@ -43,6 +43,8 @@ Run: `npm run e2e` (boots `npm run e2e:start` automatically; the run replaces
 
 ## Still pending before merge
 
-- Whole-branch final review (fresh reviewer) + one fix pass
+- ~~Whole-branch final review + one fix pass~~ — done 2026-11-28 (see the
+  ledger: CSP `font-src`/`style-src`/`frame-ancestors`, `/read` `no-store`
+  replacing `s-maxage`, feed link scheme gate, favourites per plan U22)
 - First Vercel deploy + authoritative tier re-probe (blocked on Vercel login —
   checklist in `docs/phase0-exit.md`); production LCP re-measurement after that
