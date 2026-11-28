@@ -1,7 +1,6 @@
 // The brand masthead (U27): the app's own folded-newspaper P mark beside the
-// পত্রিকা wordmark. The mark is a CSS mask tinted with var(--ink), so it
-// always matches the wordmark exactly in both themes (a fixed cream PNG read
-// as muddy beige on dark — user round 3).
+// পত্রিকা wordmark — the original navy art in light mode, a recoloured cream
+// twin (transparent fold cutlines, `npm run brand`) in dark.
 import Link from "next/link";
 import { UI } from "@/lib/ui-strings";
 import { ThemeSwitch } from "./ThemeSwitch";
@@ -17,7 +16,10 @@ export function Masthead({ compact = false }: { compact?: boolean }) {
       </div>
       <Link className="nameplate brand" href="/">
         <span className="brand-mark">
-          <span className="mk" aria-hidden="true" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="mk-dark" src="/brand/mark-dark.png" alt={UI.bn.siteName} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="mk-light" src="/brand/mark-light.png" alt="" />
         </span>
         {UI.bn.siteName}
         <span className="dari">।</span>

@@ -8,6 +8,7 @@ import { render, screen, cleanup } from "@testing-library/react";
 import { SectionNav } from "../src/components/SectionNav";
 import { Masthead } from "../src/components/Masthead";
 import { Footer } from "../src/components/Footer";
+import { ReaderPage } from "../src/app/(reader)/read/ReaderPage";
 import { SourceLogo } from "../src/components/SourceLogo";
 import { LOGO_IDS } from "../src/lib/logo-manifest";
 import { ShelfView } from "../src/components/ShelfFilters";
@@ -74,10 +75,41 @@ describe("Footer", () => {
 });
 
 describe("Masthead — themed mark", () => {
-  it("renders the mark as a mask tinted with the theme ink, not a fixed-colour img", () => {
+  it("renders two themed images — the original navy art for light mode", () => {
     render(<Masthead compact />);
-    expect(document.querySelector(".brand-mark img")).toBeNull();
-    expect(document.querySelector(".brand-mark .mk")).toBeTruthy();
+    const imgs = [...document.querySelectorAll<HTMLImageElement>(".brand-mark img")];
+    expect(imgs.map((i) => i.getAttribute("src"))).toEqual([
+      "/brand/mark-dark.png", "/brand/mark-light.png",
+    ]);
+    expect(document.querySelector(".brand-mark .mk")).toBeNull(); // mask experiment is gone
+  });
+});
+
+describe("ReaderPage — nav and footer on /read", () => {
+  const src: Source = {
+    id: "prothom-alo", name: "Prothom Alo", nameBn: "প্রথম আলো", lang: "bn",
+    region: "bd", kind: "daily", tier: 1, website: "https://prothomalo.com/",
+    hosts: ["prothomalo.com"], reader: "full",
+  };
+
+  it("carries the sticky section nav and the shared professional footer", () => {
+    render(
+      <ReaderPage
+        kind="summary"
+        canonical="https://prothomalo.com/x"
+        src={src}
+        headline="শিরোনাম"
+        time={null}
+        heroImage={null}
+        now={new Date("2026-11-28T09:00:00Z")}
+        prev={null}
+        next={null}
+        relatedItems={[]}
+      />,
+    );
+    expect(document.querySelector(".section-nav")).toBeTruthy();
+    expect(document.querySelector(".footer-prof")).toBeTruthy();
+    expect(document.querySelector("footer.footer")).toBeNull(); // compact reader-foot replaced
   });
 });
 
