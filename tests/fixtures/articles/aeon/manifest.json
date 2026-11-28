@@ -1,0 +1,30 @@
+{
+  "id": "aeon",
+  "fetchedAt": "2026-11-28T13:02:21.566Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something",
+      "titleMarker": "পরীক্ষা-aeon-a",
+      "alteredTitle": "পরীক্ষা-aeon-a :: All our models of how the mind functions are missing something | Aeon Essays",
+      "navMarkers": [
+        "Society",
+        "Culture",
+        "Popular",
+        "DONATE",
+        "NEWSLETTER"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://aeon.co/videos/a-lebanese-architects-mission-to-build-structures-that-heal",
+      "titleMarker": "পরীক্ষা-aeon-b",
+      "alteredTitle": "পরীক্ষা-aeon-b :: A Lebanese architect’s mission to build structures that heal | Aeon Videos",
+      "navMarkers": [
+        "Popular",
+        "DONATE",
+        "NEWSLETTER"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "npr",
+  "fetchedAt": "2026-11-28T13:02:19.309Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.npr.org/2026/11/27/nx-s1-6010507/avengers-doomsday-dune-part-three-artificial-jumanji-the-debut-movies-in-theaters",
+      "titleMarker": "পরীক্ষা-npr-a",
+      "alteredTitle": "পরীক্ষা-npr-a :: 'Avengers: Doomsday,' 'Dune: Part Three' and more movies coming out this winter  : NPR",
+      "navMarkers": []
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.npr.org/2026/11/28/g-s1-155837/democratic-attorneys-general-justice-system-texas",
+      "titleMarker": "পরীক্ষা-npr-b",
+      "alteredTitle": "পরীক্ষা-npr-b :: New Democratic attorneys general may reshape justice system : NPR",
+      "navMarkers": []
+    }
+  ]
+}

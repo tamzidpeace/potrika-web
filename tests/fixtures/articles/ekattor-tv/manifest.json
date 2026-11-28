@@ -1,0 +1,20 @@
+{
+  "id": "ekattor-tv",
+  "fetchedAt": "2026-11-28T13:02:18.015Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://ekattor.tv/international/europe/98622/%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%81%E0%A6%B2%E0%A7%87-%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A6%95%E0%A6%BE-%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AC-%E0%A6%A8%E0%A6%BF%E0%A6%B7%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B0-%E0%A6%86%E0%A6%87%E0%A6%A8-%E0%A6%AA%E0%A6%BE%E0%A6%B8-%E0%A6%95%E0%A6%B0%E0%A6%B2%E0%A7%8B-%E0%A6%87%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%BF",
+      "titleMarker": "পরীক্ষা-ekattor-tv-a",
+      "alteredTitle": "পরীক্ষা-ekattor-tv-a :: স্কুলে বোরকা-হিজাব নিষিদ্ধের আইন পাস করলো ইতালি",
+      "navMarkers": []
+    },
+    {
+      "file": "b.html",
+      "url": "https://ekattor.tv/health/98642/%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A7%87-%E0%A6%A1%E0%A7%87%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%A4%E0%A7%87-%E0%A6%86%E0%A6%B0%E0%A6%93-%E0%A6%A4%E0%A6%BF%E0%A6%A8-%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A7%8D%E0%A6%AF%E0%A7%81-%E0%A6%A8%E0%A6%A4%E0%A7%81%E0%A6%A8-%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%A4-%E0%A7%AF%E0%A7%AA%E0%A7%AF",
+      "titleMarker": "পরীক্ষা-ekattor-tv-b",
+      "alteredTitle": "পরীক্ষা-ekattor-tv-b :: দেশে ডেঙ্গুতে আরও তিন মৃত্যু, নতুন শনাক্ত ৯৪৯",
+      "navMarkers": []
+    }
+  ]
+}

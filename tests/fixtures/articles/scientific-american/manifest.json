@@ -1,0 +1,43 @@
+{
+  "id": "scientific-american",
+  "fetchedAt": "2026-11-28T13:02:23.093Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.scientificamerican.com/article/the-scientific-quest-to-understand-alpha-gal-a-tick-borne-allergy-to-red-meat/",
+      "titleMarker": "পরীক্ষা-scientific-american-a",
+      "alteredTitle": "পরীক্ষা-scientific-american-a :: The scientific quest to understand alpha-gal, a tick-borne allergy to red meat | Scientific American",
+      "navMarkers": [
+        "Skip to main content",
+        "December Issue",
+        "Chemistry",
+        "Mind &amp; Brain",
+        "Space &amp; Physics",
+        "Latest News",
+        "Issue Archive",
+        "Discussions",
+        "Special Reports",
+        "Videos",
+        "Sign In"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.scientificamerican.com/article/how-a-fungus-that-survived-chernobyl-could-help-trap-and-destroy-toxic-chemicals/",
+      "titleMarker": "পরীক্ষা-scientific-american-b",
+      "alteredTitle": "পরীক্ষা-scientific-american-b :: How a fungus that survived Chernobyl could help trap and destroy toxic chemicals | Scientific American",
+      "navMarkers": [
+        "Skip to main content",
+        "December Issue",
+        "Mind &amp; Brain",
+        "Space &amp; Physics",
+        "Latest News",
+        "Issue Archive",
+        "Discussions",
+        "Special Reports",
+        "Videos",
+        "Sign In"
+      ]
+    }
+  ]
+}

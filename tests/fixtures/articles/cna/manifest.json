@@ -1,0 +1,46 @@
+{
+  "id": "cna",
+  "fetchedAt": "2026-11-28T13:02:19.952Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.channelnewsasia.com/asia/malaysia-sarawak-state-election-gps-abang-johari-openg-uncontested-6586651",
+      "titleMarker": "পরীক্ষা-cna-a",
+      "alteredTitle": "পরীক্ষা-cna-a :: Sarawak state election: GPS wins record 29 seats uncontested on nomination day, as major Peninsular Malaysia parties sit out polls - CNA",
+      "navMarkers": [
+        "Sign In",
+        "My Feed",
+        "Insider Spotlight",
+        "Shaping Tomorrow",
+        "Media Releases",
+        "CNA Insider",
+        "About Us",
+        "Mediacorp Network",
+        "Advertise With Us",
+        "Contact Us",
+        "Our Presenters",
+        "Our Correspondents"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.channelnewsasia.com/sport/figure-skating-malinin-wins-nhk-trophy-despite-error-in-opening-jump-6589466",
+      "titleMarker": "পরীক্ষা-cna-b",
+      "alteredTitle": "পরীক্ষা-cna-b :: Figure skating-Malinin wins NHK Trophy despite error in opening jump - CNA",
+      "navMarkers": [
+        "Sign In",
+        "My Feed",
+        "Insider Spotlight",
+        "Shaping Tomorrow",
+        "Games",
+        "Guess Word",
+        "Word Search",
+        "Mini Sudoku",
+        "Mini Crossword",
+        "Buzzword",
+        "More",
+        "Media Releases"
+      ]
+    }
+  ]
+}

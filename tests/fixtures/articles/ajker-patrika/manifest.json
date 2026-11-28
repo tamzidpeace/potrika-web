@@ -1,0 +1,26 @@
+{
+  "id": "ajker-patrika",
+  "fetchedAt": "2026-11-28T13:02:14.901Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.ajkerpatrika.com/national/ajp3xqczjf709",
+      "titleMarker": "পরীক্ষা-ajker-patrika-a",
+      "alteredTitle": "পরীক্ষা-ajker-patrika-a :: শিক্ষার্থীদের ইন্টার্নশিপের সুযোগ দিতে শিল্পোদ্যোক্তাদের প্রতি আহ্বান প্রধানমন্ত্রীর",
+      "navMarkers": [
+        "EnglishEn",
+        "ব্যাংক ও আর্থিক প্রতিষ্ঠান"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.ajkerpatrika.com/bangladesh/sunamganj/ajpejiv6tdj6a",
+      "titleMarker": "পরীক্ষা-ajker-patrika-b",
+      "alteredTitle": "পরীক্ষা-ajker-patrika-b :: সুনামগঞ্জে দুই পক্ষের সংঘর্ষ, টেঁটাবিদ্ধসহ আহত অর্ধশত",
+      "navMarkers": [
+        "EnglishEn",
+        "ব্যাংক ও আর্থিক প্রতিষ্ঠান"
+      ]
+    }
+  ]
+}

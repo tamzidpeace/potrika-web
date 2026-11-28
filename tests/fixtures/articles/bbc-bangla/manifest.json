@@ -1,0 +1,26 @@
+{
+  "id": "bbc-bangla",
+  "fetchedAt": "2026-11-28T13:02:18.134Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.bbc.com/bengali/articles/c6kgde905zeeo?at_medium=RSS&at_campaign=rss",
+      "titleMarker": "পরীক্ষা-bbc-bangla-a",
+      "alteredTitle": "পরীক্ষা-bbc-bangla-a :: ভারতে আওয়ামী লীগ নেতারা কেন বাংলাদেশের সাথে সীমান্ত এলাকায় ঘুরে বেড়াচ্ছেন? - BBC News বাংলা",
+      "navMarkers": [
+        "BBC News, বাংলা",
+        "সরাসরি কনটেন্টে যান"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.bbc.com/bengali/articles/cmvg2rnln0w1o?at_medium=RSS&at_campaign=rss",
+      "titleMarker": "পরীক্ষা-bbc-bangla-b",
+      "alteredTitle": "পরীক্ষা-bbc-bangla-b :: এলএনজি আমদানি ঘিরে &#x27;বড় সংকটের&#x27; আশঙ্কা গবেষণা প্রতিবেদনে - BBC News বাংলা",
+      "navMarkers": [
+        "BBC News, বাংলা",
+        "সরাসরি কনটেন্টে যান"
+      ]
+    }
+  ]
+}

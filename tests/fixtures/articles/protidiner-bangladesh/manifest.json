@@ -1,0 +1,24 @@
+{
+  "id": "protidiner-bangladesh",
+  "fetchedAt": "2026-11-28T13:02:16.563Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://protidinerbangladesh.com/national/189533",
+      "titleMarker": "পরীক্ষা-protidiner-bangladesh-a",
+      "alteredTitle": "পরীক্ষা-protidiner-bangladesh-a :: শিক্ষা প্রতিষ্ঠানকে গোষ্ঠীদ্বন্দ্ব ও ব্যক্তিস্বার্থের ঊর্ধ্বে রাখার আহ্বান প্রধানমন্ত্রীর",
+      "navMarkers": [
+        "ইউনিকোড কনভার্টার"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://protidinerbangladesh.com/crime/189560",
+      "titleMarker": "পরীক্ষা-protidiner-bangladesh-b",
+      "alteredTitle": "পরীক্ষা-protidiner-bangladesh-b :: খুলনায় অপহরণের সময় দুই যুবক গ্রেপ্তার, উদ্ধার ভিকটিম",
+      "navMarkers": [
+        "ইউনিকোড কনভার্টার"
+      ]
+    }
+  ]
+}

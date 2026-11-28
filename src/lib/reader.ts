@@ -69,10 +69,20 @@ function prepareDocument(src: Source, raw: string): Document | null {
   for (const sel of ov?.remove ?? []) {
     for (const el of Array.from(document.querySelectorAll(sel))) el.remove();
   }
-  // strip junk by class/id signature; keep <article> and text-bearing roots
+  // strip junk by class/id signature — but never remove a container that
+  // holds the article's own prose (publishers wrap bodies in "-ad" branded
+  // divs more often than you'd hope)
   for (const el of Array.from(document.querySelectorAll("[class],[id]"))) {
     const sig = `${el.getAttribute("class") ?? ""} ${el.getAttribute("id") ?? ""}`;
-    if (JUNK_CLASS.test(sig)) el.remove();
+    if (!JUNK_CLASS.test(sig)) continue;
+    let prose = false;
+    for (const p of Array.from(el.querySelectorAll("p"))) {
+      if ((p.textContent ?? "").trim().length > 200) {
+        prose = true;
+        break;
+      }
+    }
+    if (!prose) el.remove();
   }
   return document;
 }

@@ -1,0 +1,24 @@
+{
+  "id": "bhorer-kagoj",
+  "fetchedAt": "2026-11-28T13:02:16.676Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.bhorerkagoj.net/rangpur/804343",
+      "titleMarker": "পরীক্ষা-bhorer-kagoj-a",
+      "alteredTitle": "পরীক্ষা-bhorer-kagoj-a :: আওয়ামী সন্ত্রাসীদের বিরুদ্ধে বেরোবি ছাত্রশিবিরের বিক্ষোভ মিছিল",
+      "navMarkers": [
+        "বিশেষ সংখ্যা"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.bhorerkagoj.net/entertainment/804359",
+      "titleMarker": "পরীক্ষা-bhorer-kagoj-b",
+      "alteredTitle": "পরীক্ষা-bhorer-kagoj-b :: ডি এ তায়েব ফাউন্ডেশনের আহ্বায়ক কমিটির অভিষেক অনুষ্ঠিত",
+      "navMarkers": [
+        "বিশেষ সংখ্যা"
+      ]
+    }
+  ]
+}

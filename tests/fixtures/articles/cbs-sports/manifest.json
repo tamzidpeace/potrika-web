@@ -1,0 +1,46 @@
+{
+  "id": "cbs-sports",
+  "fetchedAt": "2026-11-28T13:02:29.540Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.cbssports.com/soccer/news/uswnt-vs-el-salvador-takeaways-ashley-sanchez-six-minute-hat-trick-helps-clinch-spot-in-2027-world-cup/",
+      "titleMarker": "পরীক্ষা-cbs-sports-a",
+      "alteredTitle": "পরীক্ষা-cbs-sports-a :: USWNT vs. El Salvador takeaways: Ashley Sanchez six-minute hat trick helps clinch spot in 2027 World Cup - CBS Sports",
+      "navMarkers": [
+        "NFL News",
+        "Scores",
+        "Schedule",
+        "Standings",
+        "Expert Picks",
+        "Picks",
+        "Odds",
+        "Props",
+        "Stats",
+        "Power Rankings",
+        "Prospect Rankings",
+        "Mock Drafts"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.cbssports.com/betting/news/notre-dame-syracuse-prediction-odds-time-2026-rivalry-week-college-football-picks-bets/",
+      "titleMarker": "পরীক্ষা-cbs-sports-b",
+      "alteredTitle": "পরীক্ষা-cbs-sports-b :: Notre Dame vs. Syracuse odds, prediction, time: Rivalry Week college football picks by proven model - CBS Sports",
+      "navMarkers": [
+        "NFL News",
+        "Scores",
+        "Schedule",
+        "Standings",
+        "Expert Picks",
+        "Picks",
+        "Odds",
+        "Props",
+        "Stats",
+        "Power Rankings",
+        "Prospect Rankings",
+        "Mock Drafts"
+      ]
+    }
+  ]
+}

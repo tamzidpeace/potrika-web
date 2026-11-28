@@ -1,0 +1,46 @@
+{
+  "id": "sky-sports",
+  "fetchedAt": "2026-11-28T13:02:24.049Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.skysports.com/football/news/12040/13617391/what-went-wrong-for-chelsea-as-xabi-alonsos-side-slip-to-new-low-following-dismal-defeat-at-nottingham-forest",
+      "titleMarker": "পরীক্ষা-sky-sports-a",
+      "alteredTitle": "পরীক্ষা-sky-sports-a :: What went wrong for Chelsea as Xabi Alonso&#x27;s side slip to new low following dismal defeat at Nottingham Forest | Football News | Sky Sports",
+      "navMarkers": [
+        "Sky Sports Homepage",
+        "Open menu",
+        "Rugby Union",
+        "Rugby League",
+        "NBA",
+        "Darts",
+        "Netball",
+        "MMA",
+        "More Sports",
+        "Upcoming on Sky",
+        "Sky Sports App",
+        "Kick It Out"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.skysports.com/rugby-league/news/12208/13617427/world-club-challenge-wakefield-to-take-on-sydney-roosters-at-headingley-on-february-19-in-england-vs-australia-clash",
+      "titleMarker": "পরীক্ষা-sky-sports-b",
+      "alteredTitle": "পরীক্ষা-sky-sports-b :: World Club Challenge: Wakefield to take on Sydney Roosters at Headingley on February 19 in England vs Australia clash | Rugby League News | Sky Sports",
+      "navMarkers": [
+        "Sky Sports Homepage",
+        "Open menu",
+        "Rugby Union",
+        "NBA",
+        "Darts",
+        "Netball",
+        "MMA",
+        "More Sports",
+        "Upcoming on Sky",
+        "Sky Sports App",
+        "Kick It Out",
+        "British South Asians in Football"
+      ]
+    }
+  ]
+}

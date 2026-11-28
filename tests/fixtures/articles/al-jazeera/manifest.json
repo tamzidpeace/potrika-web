@@ -1,0 +1,46 @@
+{
+  "id": "al-jazeera",
+  "fetchedAt": "2026-11-28T13:02:18.346Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.aljazeera.com/opinions/2026/11/28/trumps-tariffs-have-become-americas-new-normal?traffic_source=rss",
+      "titleMarker": "পরীক্ষা-al-jazeera-a",
+      "alteredTitle": "পরীক্ষা-al-jazeera-a :: Trump’s tariffs have become America’s new normal | Business and Economy | Al Jazeera",
+      "navMarkers": [
+        "Skip to Content",
+        "play Live",
+        "Middle East",
+        "Africa",
+        "Asia",
+        "US & Canada",
+        "Latin America",
+        "Asia Pacific",
+        "Explained",
+        "Sport",
+        "Interactives",
+        "Originals"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.aljazeera.com/news/2026/11/28/taiwan-opposition-party-wins-re-election-in-taipei-mayoral-race?traffic_source=rss",
+      "titleMarker": "পরীক্ষা-al-jazeera-b",
+      "alteredTitle": "পরীক্ষা-al-jazeera-b :: Taiwan opposition party wins re-election in Taipei mayoral race | Elections News | Al Jazeera",
+      "navMarkers": [
+        "Skip to Content",
+        "play Live",
+        "Middle East",
+        "Africa",
+        "US & Canada",
+        "Latin America",
+        "Europe",
+        "Explained",
+        "Sport",
+        "Opinion",
+        "Interactives",
+        "Originals"
+      ]
+    }
+  ]
+}

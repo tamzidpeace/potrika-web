@@ -1,0 +1,20 @@
+{
+  "id": "indian-express",
+  "fetchedAt": "2026-11-28T13:02:19.869Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://indianexpress.com/article/entertainment/bollywood/sai-pallavi-scrutiny-over-casting-sita-ramayana-shut-the-noise-out-10982129/",
+      "titleMarker": "পরীক্ষা-indian-express-a",
+      "alteredTitle": "পরীক্ষা-indian-express-a :: Sai Pallavi responds to scrutiny over her casting as Sita in Ramayana: ‘Shut the noise out’ | Bollywood News - The Indian Express",
+      "navMarkers": []
+    },
+    {
+      "file": "b.html",
+      "url": "https://indianexpress.com/article/upsc-current-affairs/upsc-delimitation-antimicrobial-resistance-womens-reservation-10982470/",
+      "titleMarker": "পরীক্ষা-indian-express-b",
+      "alteredTitle": "পরীক্ষা-indian-express-b :: UPSC Key: Delimitation, Women’s Reservation &amp; Tiger Conservation | UPSC Current Affairs News  - The Indian Express",
+      "navMarkers": []
+    }
+  ]
+}

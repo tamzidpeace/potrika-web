@@ -1,0 +1,46 @@
+{
+  "id": "daily-bangladesh",
+  "fetchedAt": "2026-11-28T13:02:17.378Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://daily-bangladesh.com/country/543314",
+      "titleMarker": "পরীক্ষা-daily-bangladesh-a",
+      "alteredTitle": "পরীক্ষা-daily-bangladesh-a :: কাজে ফিরেছেন শ্রমিকেরা, রাজেন্দ্রপুরে নতুন করে কারখানা বন্ধ | দেশজুড়ে | Daily Bangladesh",
+      "navMarkers": [
+        "ই-ম্যাগাজিন ই-বুক",
+        "জাতীয়",
+        "রাজনীতি",
+        "রাজধানী",
+        "স্পটলাইট",
+        "অর্থনীতি",
+        "আন্তর্জাতিক",
+        "দেশজুড়ে",
+        "চট্টগ্রাম",
+        "খুলনা",
+        "রাজশাহী",
+        "সিলেট"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://daily-bangladesh.com/sports/543343",
+      "titleMarker": "পরীক্ষা-daily-bangladesh-b",
+      "alteredTitle": "পরীক্ষা-daily-bangladesh-b :: টেস্ট ক্রিকেট থেকে অবসরের ঘোষণা মুশফিকের | খেলা | Daily Bangladesh",
+      "navMarkers": [
+        "ই-ম্যাগাজিন ই-বুক",
+        "জাতীয়",
+        "রাজনীতি",
+        "রাজধানী",
+        "স্পটলাইট",
+        "অর্থনীতি",
+        "আন্তর্জাতিক",
+        "দেশজুড়ে",
+        "চট্টগ্রাম",
+        "খুলনা",
+        "রাজশাহী",
+        "সিলেট"
+      ]
+    }
+  ]
+}
