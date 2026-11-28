@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { relativeTimeBn } from "@/lib/format";
 import { monogramColor, monogramLetter } from "@/lib/monogram";
+import { SourceLogo } from "./SourceLogo";
 import { UI } from "@/lib/ui-strings";
 import type { SnapshotItem, Source } from "@/lib/types";
 
@@ -88,6 +89,7 @@ function StoryOverlay({
         e.clientX - rect.left < rect.width / 3 ? prev() : next();
       }}
     >
+      <div className="story-stage">
       <div className="story-card">
         <div className="story-bars" aria-hidden="true">
           {items.map((_, n) => (
@@ -98,13 +100,7 @@ function StoryOverlay({
           ))}
         </div>
         <div className="story-head">
-          <span
-            className="logo-dot"
-            style={{ background: monogramColor(src.id) }}
-            aria-hidden="true"
-          >
-            {monogramLetter(src.name, src.nameBn)}
-          </span>
+          <SourceLogo src={src} size={26} fontPx={13} />
           <span className="nm">{src.nameBn ?? src.name}</span>
           <span className="when">{when}</span>
           <button
@@ -164,6 +160,7 @@ function StoryOverlay({
           <path d="M9 5l7 7-7 7" />
         </svg>
       </button>
+      </div>
     </div>,
     document.body,
   );
@@ -197,13 +194,7 @@ export function StoryRail({
                 <img className="bg" src={item.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
               ) : null}
               <span className="who">
-                <span
-                  className="logo-dot"
-                  style={{ background: monogramColor(src.id) }}
-                  aria-hidden="true"
-                >
-                  {monogramLetter(src.name, src.nameBn)}
-                </span>
+                <SourceLogo src={src} size={26} fontPx={13} />
               </span>
               {i === 0 ? <span className="fresh">নতুন</span> : null}
               <span className="t">{item.title}</span>

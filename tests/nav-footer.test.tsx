@@ -6,6 +6,7 @@
 import { describe, expect, it, beforeEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import { SectionNav } from "../src/components/SectionNav";
+import { Masthead } from "../src/components/Masthead";
 import { Footer } from "../src/components/Footer";
 import { SourceLogo } from "../src/components/SourceLogo";
 import { LOGO_IDS } from "../src/lib/logo-manifest";
@@ -45,7 +46,7 @@ describe("SectionNav", () => {
 describe("Footer", () => {
   it("renders brand, section links, project links and the disclaimer", () => {
     render(<Footer />);
-    expect(screen.getByText("পত্রিকা")).toBeTruthy();
+    expect(screen.getAllByText("পত্রিকা").length).toBeGreaterThan(0);
     expect(screen.getByText("বিভাগ")).toBeTruthy();
     expect(screen.getByText("প্রজেক্ট")).toBeTruthy();
     const hrefs = [...document.querySelectorAll(".footer-prof a")].map((a) =>
@@ -56,6 +57,27 @@ describe("Footer", () => {
     expect(hrefs).toContain("https://github.com/tamzidpeace/potrika-web");
     expect(screen.getByText(/স্বত্ব/)).toBeTruthy();
     expect(screen.getByText(/MIT/)).toBeTruthy();
+  });
+
+  it("runs a newspaper ticker strip and a giant wordmark", () => {
+    render(<Footer />);
+    const halves = document.querySelectorAll(".foot-ticker .ticker-half");
+    expect(halves.length).toBe(2); // duplicated track = seamless marquee loop
+    expect(halves[0].querySelectorAll("span").length).toBeGreaterThan(5);
+    expect(document.querySelector(".foot-word")).toBeTruthy();
+  });
+
+  it("offers a back-to-top control", () => {
+    render(<Footer />);
+    expect(screen.getByLabelText("উপরে ফিরুন")).toBeTruthy();
+  });
+});
+
+describe("Masthead — themed mark", () => {
+  it("renders the mark as a mask tinted with the theme ink, not a fixed-colour img", () => {
+    render(<Masthead compact />);
+    expect(document.querySelector(".brand-mark img")).toBeNull();
+    expect(document.querySelector(".brand-mark .mk")).toBeTruthy();
   });
 });
 

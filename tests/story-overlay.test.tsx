@@ -3,6 +3,7 @@ import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StoryRail } from "../src/components/StoryRail";
+import { LOGO_IDS } from "../src/lib/logo-manifest";
 import type { SnapshotItem, Source } from "../src/lib/types";
 
 const NOW = new Date("2026-11-28T09:00:00Z");
@@ -149,6 +150,25 @@ describe("StoryRail + StoryOverlay", () => {
     });
     expect(screen.getAllByText("শিরোনাম 1").length).toBeGreaterThan(0);
     vi.useRealTimers();
+  });
+
+  it("prev/next arrows hug the story card inside a shared stage", async () => {
+    const user = userEvent.setup();
+    render(<StoryRail items={ITEMS} sources={SOURCES} now={NOW} />);
+    await user.click(document.querySelectorAll(".story")[0]);
+    const stage = document.querySelector(".story-view .story-stage")!;
+    expect(stage).toBeTruthy();
+    expect(stage.querySelector(".story-card")).toBeTruthy();
+    expect(stage.querySelector(".story-arrow.prev")).toBeTruthy();
+    expect(stage.querySelector(".story-arrow.next")).toBeTruthy();
+  });
+
+  it("rail cards and the overlay head show the real harvested logo", () => {
+    if (!LOGO_IDS.includes("prothom-alo")) return; // manifest drift guard
+    render(<StoryRail items={ITEMS} sources={SOURCES} now={NOW} />);
+    expect(document.querySelector(".story .who .logo-dot.real img")).not.toBeNull();
+    fireEvent.click(document.querySelectorAll(".story")[0]);
+    expect(document.querySelector(".story-head .logo-dot.real img")).not.toBeNull();
   });
 
   it("the story body links to the reader", async () => {
