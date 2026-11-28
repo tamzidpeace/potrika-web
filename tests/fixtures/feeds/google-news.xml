@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>demo paper - Google News</title>
+    <item>
+      <title>গুগল নিউজ ডেমো - Demo Paper</title>
+      <link>https://news.google.com/rss/articles/CBMiKGh0dHBzOi8vZGVtby1leGFtcGxlLmNvbS9h0gEA?oc=5</link>
+      <pubDate>Sat, 28 Nov 2026 06:00:00 GMT</pubDate>
+      <source url="https://demo-google.example">Demo Google</source>
+    </item>
+  </channel>
+</rss>

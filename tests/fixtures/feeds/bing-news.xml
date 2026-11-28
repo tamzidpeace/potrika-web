@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>bing news search</title>
+    <item>
+      <title>ডেমো ক্লাউডফ্লেয়ার শিরোনাম - Demo Blocked</title>
+      <link>https://www.bing.com/news/search?q=demo+blocked&amp;url=https%3a%2f%2fwww.demo-blocked.example%2farticle-1&amp;format=rss</link>
+      <pubDate>Fri, 27 Nov 2026 18:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>দ্বিতীয় ডেমো - Demo Blocked</title>
+      <link>https://www.bing.com/news/search?q=demo+blocked&amp;url=https%3a%2f%2fwww.demo-blocked.example%2farticle-2&amp;format=rss</link>
+    </item>
+  </channel>
+</rss>

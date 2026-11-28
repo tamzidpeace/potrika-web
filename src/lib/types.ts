@@ -37,6 +37,8 @@ export interface RawFeedEntry {
   publishedAt: string | null;
   summaryHtml: string;
   imageCandidates: string[];
+  /** 1-based rank inside the feed */
+  position: number;
 }
 
 /** A normalised feed item (Task: normalisation). */

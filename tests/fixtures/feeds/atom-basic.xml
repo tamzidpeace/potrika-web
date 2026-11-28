@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Demo Wire</title>
+  <link href="https://demo-wire.example/"/>
+  <updated>2026-11-28T10:00:00Z</updated>
+  <id>urn:uuid:demo-wire</id>
+  <entry>
+    <title>অ্যাটম ডেমো খবর</title>
+    <link href="https://demo-wire.example/entry-1"/>
+    <id>urn:uuid:entry-1</id>
+    <updated>2026-11-28T09:30:00Z</updated>
+    <summary>অ্যাটম সারাংশ।</summary>
+  </entry>
+</feed>

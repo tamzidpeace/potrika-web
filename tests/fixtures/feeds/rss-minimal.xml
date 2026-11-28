@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Demo Paper</title>
+    <link>https://demo-paper.example/</link>
+    <description>demo</description>
+    <item>
+      <title>প্রথম ডেমো শিরোনাম</title>
+      <link>https://demo-paper.example/a</link>
+      <guid>https://demo-paper.example/a</guid>
+    </item>
+    <item>
+      <title>দ্বিতীয় ডেমো শিরোনাম</title>
+      <link>https://demo-paper.example/b</link>
+    </item>
+  </channel>
+</rss>
