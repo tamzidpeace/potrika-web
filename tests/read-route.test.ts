@@ -219,4 +219,14 @@ describe("read middleware — strict headers", () => {
       expect(res.headers.get("x-middleware-request-x-nonce") ?? "").toBe(nonce ?? "");
     }
   });
+
+  it("relaxes with unsafe-eval only in development (react-refresh)", () => {
+    // dev: hydration dies without it; prod/test: strict nonce only
+    vi.stubEnv("NODE_ENV", "development");
+    const devCsp = buildCsp("abc123");
+    expect(devCsp).toContain("'unsafe-eval'");
+    expect(devCsp).toMatch(/script-src 'nonce-abc123' 'strict-dynamic' 'unsafe-eval'/);
+    vi.unstubAllEnvs();
+    expect(buildCsp("abc123")).not.toContain("unsafe-eval");
+  });
 });
