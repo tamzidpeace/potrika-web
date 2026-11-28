@@ -11,7 +11,7 @@
     "dev": "next dev",
     "build": "next build",
     "snapshot": "tsx scripts/build-snapshot.ts",
-    "logos": "node scripts/build-logos.mjs",
+    "logos": "tsx scripts/build-logos.ts",
     "icons": "node scripts/build-icons.mjs",
     "test": "vitest run",
     "lint": "eslint .",
