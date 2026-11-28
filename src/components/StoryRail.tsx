@@ -5,6 +5,7 @@
 // segments, right-tap = next, left-tap = previous, Esc closes. Auto-advance
 // never runs under prefers-reduced-motion (spec §11 motion rule).
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { relativeTimeBn } from "@/lib/format";
 import { monogramColor, monogramLetter } from "@/lib/monogram";
 import { UI } from "@/lib/ui-strings";
@@ -62,7 +63,11 @@ function StoryOverlay({
   const src = sources[item.src];
   const when = relativeTimeBn(item.time, new Date());
 
-  return (
+  // Portal to document.body: the overlay must escape every ancestor, or a
+  // .rise section's filling transform animation becomes its containing block
+  // and position:fixed/inset:0 maps to the section box instead of the viewport
+  // (the fullscreen takeover renders as a floating box mid-page).
+  return createPortal(
     <div
       className="story-view open"
       role="dialog"
@@ -126,7 +131,8 @@ function StoryOverlay({
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

@@ -110,4 +110,20 @@ describe("StoryRail + StoryOverlay", () => {
     expect(document.querySelector(".story .fresh")).not.toBeNull();
     expect(screen.getByText(/ফুল-স্ক্রিন স্টোরি/)).toBeTruthy();
   });
+
+  it("portals the overlay to document.body — no ancestor can contain position:fixed", async () => {
+    // a .rise ancestor keeps a filling transform animation, which per spec makes
+    // it the containing block for fixed descendants — the overlay must escape
+    // the component tree entirely or inset:0 maps to the section, not viewport
+    const user = userEvent.setup();
+    render(
+      <section className="rise d3" id="lead">
+        <StoryRail items={ITEMS} sources={SOURCES} now={NOW} />
+      </section>,
+    );
+    await user.click(document.querySelectorAll(".story")[0]);
+    const ov = document.querySelector(".story-view.open")!;
+    expect(ov.parentElement).toBe(document.body);
+    expect(document.getElementById("lead")!.contains(ov)).toBe(false);
+  });
 });
