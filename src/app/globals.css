@@ -477,7 +477,9 @@ a.headline:hover { color: var(--red); text-decoration: underline; text-decoratio
   padding: 2px 2px 2px 8px; display: inline-flex;
 }
 .story-head .pause svg { width: 15px; height: 15px; display: block; }
-.story-stage { position: relative; flex: none; }
+/* mirror the card's width — intrinsic sizing (max-content) would stretch the
+   stage to the widest unwrapped Bangla line and throw the centered card left */
+.story-stage { position: relative; flex: none; width: min(430px, 100%); }
 .story-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 44px; height: 44px; border-radius: 999px;

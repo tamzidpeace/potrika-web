@@ -39,6 +39,16 @@ product. Read [the design spec](docs/superpowers/specs/2026-11-28-potrika-web-de
 - Light / dark / system theme, Bangla relative timestamps, fully responsive
 - No database: hourly static rebuild; `GET /api/health` reports snapshot age
 
+## Screenshots
+
+| Home (light) | Home (dark) |
+|---|---|
+| ![Home — light theme](docs/screenshots/home-light.png) | ![Home — dark theme](docs/screenshots/home-dark.png) |
+| **Story view** | **Ad-free reader** |
+| ![Story overlay](docs/screenshots/story-overlay.png) | ![Reader](docs/screenshots/read.png) |
+| **Paper shelf** | **Outlet page** |
+| ![Papers](docs/screenshots/papers.png) | ![Outlet](docs/screenshots/outlet.png) |
+
 ## How it works
 
 ```
@@ -104,6 +114,7 @@ time — no extra setup needed.
 | `npm run e2e` | Playwright smoke (9 checks; backs up your snapshot first and restores it after) |
 | `npm run e2e:start` | What the smoke boots: sample snapshot → `next build` → `next start` |
 | `npm run sample-snapshot` | Regenerate the committed sample fixture from a real snapshot |
+| `npm run shots` | Capture the README screenshots into `docs/screenshots/` (needs a running prod server, `SHOT_BASE`) |
 | `npm run reprobe` | Re-probe all outlet reachability (needs `BASE_URL`) |
 
 ## Project layout
