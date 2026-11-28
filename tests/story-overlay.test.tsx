@@ -126,4 +126,38 @@ describe("StoryRail + StoryOverlay", () => {
     expect(ov.parentElement).toBe(document.body);
     expect(document.getElementById("lead")!.contains(ov)).toBe(false);
   });
+
+  it("offers prev/next buttons and pause/resume controls the auto-advance", () => {
+    vi.useFakeTimers();
+    render(<StoryRail items={ITEMS} sources={SOURCES} now={NOW} />);
+    fireEvent.click(document.querySelectorAll(".story")[0]);
+    // next button advances, prev goes back
+    fireEvent.click(screen.getByLabelText("পরের গল্প"));
+    expect(screen.getAllByText("শিরোনাম 1").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByLabelText("আগের গল্প"));
+    expect(screen.getAllByText("শিরোনাম 0").length).toBeGreaterThan(0);
+    // pause halts the 7 s auto-advance
+    fireEvent.click(screen.getByLabelText("থামান"));
+    act(() => {
+      vi.advanceTimersByTime(7000);
+    });
+    expect(screen.getAllByText("শিরোনাম 0").length).toBeGreaterThan(0);
+    // resume restarts it
+    fireEvent.click(screen.getByLabelText("চালান"));
+    act(() => {
+      vi.advanceTimersByTime(7000);
+    });
+    expect(screen.getAllByText("শিরোনাম 1").length).toBeGreaterThan(0);
+    vi.useRealTimers();
+  });
+
+  it("the story body links to the reader", async () => {
+    const user = userEvent.setup();
+    render(<StoryRail items={ITEMS} sources={SOURCES} now={NOW} />);
+    await user.click(document.querySelectorAll(".story")[0]);
+    const link = document.querySelector<HTMLAnchorElement>("a.story-body-link");
+    expect(link).toBeTruthy();
+    expect(link?.getAttribute("href")).toContain("/read?src=prothom-alo");
+    expect(screen.getByLabelText("থামান")).toBeTruthy(); // playing by default
+  });
 });

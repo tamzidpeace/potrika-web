@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Masthead } from "@/components/Masthead";
+import { SectionNav } from "@/components/SectionNav";
+import { Footer } from "@/components/Footer";
 import { UI } from "@/lib/ui-strings";
 
 export const metadata: Metadata = {
@@ -47,12 +48,8 @@ export default function AboutPage() {
           </p>
         </div>
       </main>
-      <footer className="footer rise d4">
-        <div className="row">
-          <span>{UI.bn.footerDisclaimer}</span>
-          <span><Link href="/">{UI.bn.navLead}</Link> · <Link href="/papers">{UI.bn.allPapers}</Link></span>
-        </div>
-      </footer>
+      <SectionNav />
+      <Footer />
     </div>
   );
 }

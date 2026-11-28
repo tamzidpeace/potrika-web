@@ -22,13 +22,20 @@ beforeEach(() => {
 });
 
 describe("ShelfView", () => {
-  it("renders the categorised groups with capability cues", () => {
+  it("renders the categorised groups with clickable names (no badge chips)", () => {
     render(<ShelfView groups={GROUPS} />);
     for (const g of GROUPS) {
       expect(screen.getAllByText(g.title).length).toBeGreaterThan(0);
     }
-    expect(screen.getAllByText("পড়া যাবে").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("বাইরে ↗").length).toBeGreaterThan(0);
+    // the capability chips were removed in the 2026-11-28 redesign
+    expect(screen.queryByText("পড়া যাবে")).toBeNull();
+    expect(screen.queryByText("বাইরে ↗")).toBeNull();
+    // the paper's name is the official-site link, new tab
+    const link = document.querySelector<HTMLAnchorElement>(
+      '.dir-card a.names-link[href*="prothomalo.com"]',
+    );
+    expect(link).toBeTruthy();
+    expect(link?.getAttribute("target")).toBe("_blank");
   });
 
   it("searches by Latin and Bangla names", async () => {

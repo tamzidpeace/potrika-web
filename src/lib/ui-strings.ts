@@ -65,6 +65,13 @@ const bn = {
   themeModeLight: "লাইট মোড",
   themeModeDark: "ডার্ক মোড",
   themeModeSystem: "সিস্টেম অনুযায়ী",
+  storyPrev: "আগের গল্প",
+  storyNext: "পরের গল্প",
+  storyPause: "থামান",
+  storyPlay: "চালান",
+  footerSections: "বিভাগ",
+  footerProject: "প্রজেক্ট",
+  footerUpdated: "প্রতি ঘণ্টায় হালনাগাদ",
 };
 
 export type StringKey = keyof typeof bn;

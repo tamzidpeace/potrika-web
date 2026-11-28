@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { Masthead } from "@/components/Masthead";
 import { ItemRow } from "@/components/ItemRow";
 import { FavStar } from "@/components/FavStar";
-import { badgeLabel, SourceMonogram } from "@/components/ItemRow";
+import { badgeLabel } from "@/components/ItemRow";
+import { SectionNav } from "@/components/SectionNav";
+import { Footer } from "@/components/Footer";
+import { SourceLogo } from "@/components/SourceLogo";
 import { outletItems } from "@/lib/outlet";
 import { loadSnapshot } from "@/lib/page-data";
 import { getSource, SOURCES } from "@/lib/sources";
@@ -44,8 +47,9 @@ export default async function OutletPage({
   return (
     <div className="wrap">
       <Masthead compact />
+      <SectionNav />
       <div className="outlet-head rise d3">
-        <SourceMonogram src={s} />
+        <SourceLogo src={s} size={52} />
         <div>
           <h1>{s.nameBn ?? s.name}</h1>
           <div className="sub">
@@ -75,12 +79,7 @@ export default async function OutletPage({
         </p>
       </section>
 
-      <footer className="footer rise d5">
-        <div className="row">
-          <span>{UI.bn.footerDisclaimer}</span>
-          <span><Link href="/about">{UI.bn.howItWorks}</Link> · <Link href="/papers">{UI.bn.allPapers}</Link></span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
