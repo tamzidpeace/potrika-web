@@ -1,0 +1,34 @@
+"use client";
+
+// Floating back-to-top pill (footer redesign, user round 3): appears after a
+// page of scrolling, smooth-scrolls unless the visitor prefers reduced motion.
+import { useEffect, useState } from "react";
+import { UI } from "@/lib/ui-strings";
+
+export function BackToTop() {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > 600);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      className={`to-top${show ? " show" : ""}`}
+      aria-label={UI.bn.backToTop}
+      title={UI.bn.backToTop}
+      onClick={() => {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      }}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+  );
+}

@@ -1,4 +1,4 @@
-// One-off logo harvest (run manually: `npm run logos`, network needed).
+// Full logo harvest (run manually: `npm run logos`, network needed).
 // Task 17: for every source, try the site's apple-touch-icon / icon links /
 // og:image (then /favicon.ico if PNG-magic), normalise to padded transparent
 // squares at 96/192/512 px into public/logos/<id>-<size>.png — committed
@@ -6,95 +6,21 @@
 // (palette colour + first Bangla grapheme, same primitives as the UI).
 // Missing public/og.png is regenerated via `npm run icons`.
 // Failures land in docs/logo-harvest-<date>.md.
+// Regenerates src/lib/logo-manifest.ts (via manifestSource) so the UI never
+// drifts from what was actually harvested.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
 import sharp from "sharp";
 import { SOURCES } from "../data/sources";
 import { monogramColor, monogramLetter } from "../src/lib/monogram";
+import {
+  fetchImage, fetchText, iconCandidates, manifestSource, writeLogoSet,
+} from "./logo-shared";
 import type { Source } from "../src/lib/types";
 
 const OUT = "public/logos";
-const SIZES = [96, 192, 512];
-const TIMEOUT_MS = 8000;
 const CONCURRENCY = 6;
-const BROWSER_UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36";
-
-async function fetchText(url: string): Promise<string | null> {
-  try {
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { "user-agent": BROWSER_UA },
-    });
-    return res.ok ? await res.text() : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Buffer only when the bytes are something sharp reads (PNG/JPEG/WEBP). */
-async function fetchImage(url: string): Promise<Buffer | null> {
-  try {
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { "user-agent": BROWSER_UA },
-    });
-    if (!res.ok) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
-    const png = buf.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]));
-    const jpeg = buf[0] === 0xff && buf[1] === 0xd8;
-    const webp = buf.subarray(0, 4).toString("latin1") === "RIFF";
-    return png || jpeg || webp ? buf : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Icon/og candidates in priority order: apple-touch-icon → png icons → og → favicon.ico. */
-export function iconCandidates(src: Source, html: string): string[] {
-  let base: URL;
-  try {
-    base = new URL(src.website);
-  } catch {
-    return [];
-  }
-  const apple: string[] = [];
-  const icons: string[] = [];
-  const og: string[] = [];
-  const push = (raw: string | undefined, into: string[]) => {
-    if (!raw || raw.startsWith("data:")) return;
-    try {
-      into.push(new URL(raw, base).href);
-    } catch {
-      /* ignore malformed */
-    }
-  };
-  for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
-    const tag = m[0];
-    const rel = /rel=["']([^"']*)["']/i.exec(tag)?.[1] ?? "";
-    const href = /href=["']([^"']*)["']/i.exec(tag)?.[1];
-    if (!href) continue;
-    if (/apple-touch-icon/i.test(rel)) push(href, apple);
-    else if (/(^|\s)icon(\s|$)/i.test(rel)) push(href, icons);
-  }
-  const ogContent =
-    /<meta[^>]+property=["']og:image["'][^>]*content=["']([^"']+)["']/i.exec(html)?.[1] ??
-    /<meta[^>]+content=["']([^"']+)["'][^>]*property=["']og:image["']/i.exec(html)?.[1];
-  push(ogContent, og);
-  const rest = [...icons, ...og];
-  try {
-    rest.push(new URL("/favicon.ico", base).href); // only used if PNG-magic
-  } catch {
-    /* ignore */
-  }
-  // prefer raster-typed links inside `icons` before untyped ones
-  const rasterFirst = [
-    ...rest.filter((u) => /\.(png|jpe?g|webp)(\?|$)/i.test(u)),
-    ...rest.filter((u) => !/\.(png|jpe?g|webp)(\?|$)/i.test(u)),
-  ];
-  return [...new Set([...apple, ...rasterFirst])];
-}
 
 const escapeXml = (s: string): string =>
   s.replace(/[<>&"']/g, (c) =>
@@ -104,7 +30,7 @@ const escapeXml = (s: string): string =>
 async function writeMonogram(src: Source): Promise<void> {
   const letter = monogramLetter(src.name, src.nameBn);
   const colour = monogramColor(src.id);
-  for (const size of SIZES) {
+  for (const size of [96, 192, 512]) {
     const fontSize = Math.round(size * 0.42);
     const svg =
       `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">` +
@@ -120,20 +46,7 @@ async function harvest(src: Source): Promise<string> {
   for (const url of html ? iconCandidates(src, html) : []) {
     const buf = await fetchImage(url);
     if (!buf) continue;
-    try {
-      for (const size of SIZES) {
-        await sharp(buf)
-          .resize(size, size, {
-            fit: "contain",
-            background: { r: 0, g: 0, b: 0, alpha: 0 },
-          })
-          .png()
-          .toFile(join(OUT, `${src.id}-${size}.png`));
-      }
-      return url;
-    } catch {
-      /* unreadable image bytes — try the next candidate */
-    }
+    if (await writeLogoSet(buf, src.id, OUT)) return url;
   }
   await writeMonogram(src);
   return "monogram fallback";
@@ -178,6 +91,7 @@ async function main(): Promise<void> {
     "",
   ];
   writeFileSync(`docs/logo-harvest-${date}.md`, lines.join("\n"));
+  writeFileSync("src/lib/logo-manifest.ts", manifestSource(harvested.map((s) => s.id)));
   console.log(
     `done: ${harvested.length} harvested, ${fellBack.length} monogram fallbacks — see docs/logo-harvest-${date}.md`,
   );

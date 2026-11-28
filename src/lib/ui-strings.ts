@@ -72,6 +72,7 @@ const bn = {
   footerSections: "বিভাগ",
   footerProject: "প্রজেক্ট",
   footerUpdated: "প্রতি ঘণ্টায় হালনাগাদ",
+  backToTop: "উপরে ফিরুন",
 };
 
 export type StringKey = keyof typeof bn;
