@@ -14,7 +14,9 @@ export const SOURCES: Source[] = [
     "tier": 1,
     "website": "https://www.prothomalo.com/",
     "hosts": [
-      "prothomalo.com"
+      "prothomalo.com",
+      "bondhushava.com",
+      "bigganchinta.com"
     ],
     "feed": {
       "kind": "rss",
@@ -337,7 +339,10 @@ export const SOURCES: Source[] = [
     "tier": 2,
     "website": "https://kishoralo.com/",
     "hosts": [
-      "kishoralo.com"
+      "kishoralo.com",
+      "prothomalo.com",
+      "bondhushava.com",
+      "bigganchinta.com"
     ],
     "feed": {
       "kind": "rss",

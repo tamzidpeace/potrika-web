@@ -35,6 +35,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // /read reads the snapshot data from disk at request time (decided [B]);
+  // bundle the files into the serverless function so the fs reads survive on
+  // Vercel. They exist at build time because `npm run build` runs the
+  // snapshot pull first.
+  outputFileTracingIncludes: {
+    "/read": ["./public/data/**/*.json"],
+  },
 };
 
 export default nextConfig;

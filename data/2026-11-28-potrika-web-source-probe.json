@@ -18,7 +18,9 @@
    "tier": 1,
    "website": "https://www.prothomalo.com/",
    "hosts": [
-    "prothomalo.com"
+    "prothomalo.com",
+    "bondhushava.com",
+    "bigganchinta.com"
    ],
    "homeCode": "200",
    "feed": {
@@ -598,7 +600,10 @@
    "tier": 0,
    "website": "https://kishoralo.com/",
    "hosts": [
-    "kishoralo.com"
+    "kishoralo.com",
+    "prothomalo.com",
+    "bondhushava.com",
+    "bigganchinta.com"
    ],
    "homeCode": "200",
    "feed": {

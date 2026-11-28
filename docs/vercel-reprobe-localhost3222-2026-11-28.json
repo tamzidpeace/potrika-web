@@ -1,0 +1,408 @@
+{
+  "generatedAt": "2026-11-28T12:57:24.428Z",
+  "base": "http://localhost:3222",
+  "rows": [
+    {
+      "id": "aeon",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 19340
+    },
+    {
+      "id": "ajker-patrika",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 3731
+    },
+    {
+      "id": "al-jazeera",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 8509
+    },
+    {
+      "id": "amar-sangbad",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 1884
+    },
+    {
+      "id": "ars-technica",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 1228
+    },
+    {
+      "id": "axios",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 3188
+    },
+    {
+      "id": "bangla-tribune",
+      "before": "extract",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "bbc",
+      "before": "external",
+      "after": "feed-empty",
+      "textChars": 0
+    },
+    {
+      "id": "bbc-bangla",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 7699
+    },
+    {
+      "id": "bbc-sport",
+      "before": "external",
+      "after": "feed-empty",
+      "textChars": 0
+    },
+    {
+      "id": "bd24live",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 3414
+    },
+    {
+      "id": "bdnews24",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 3526
+    },
+    {
+      "id": "bhorer-kagoj",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 2287
+    },
+    {
+      "id": "business-standard",
+      "before": "extract",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "cbs-sports",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 8727
+    },
+    {
+      "id": "channel-24",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "channel-i",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 2079
+    },
+    {
+      "id": "cna",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 7937
+    },
+    {
+      "id": "cnn",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 13353
+    },
+    {
+      "id": "daily-bangladesh",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 3824
+    },
+    {
+      "id": "daily-observer",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "daily-star",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 2951
+    },
+    {
+      "id": "dainik-bangla",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 8156
+    },
+    {
+      "id": "dawn",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 7346
+    },
+    {
+      "id": "desh-rupantor",
+      "before": "extract",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "desh-tv",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "dhaka-tribune",
+      "before": "extract",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "dw",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 7481
+    },
+    {
+      "id": "dw-bangla",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 8623
+    },
+    {
+      "id": "ekattor-tv",
+      "before": "extract",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "espn-cricinfo",
+      "before": "external",
+      "after": "feed-empty",
+      "textChars": 0
+    },
+    {
+      "id": "fox-news",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 7151
+    },
+    {
+      "id": "hindustan-times",
+      "before": "external",
+      "after": "feed-empty",
+      "textChars": 0
+    },
+    {
+      "id": "independent-uk",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 4628
+    },
+    {
+      "id": "indian-express",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 3709
+    },
+    {
+      "id": "inqilab",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 2969
+    },
+    {
+      "id": "ittefaq",
+      "before": "extract",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "jago-news",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "jugantor",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "kishoralo",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 3650
+    },
+    {
+      "id": "live-science",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 7873
+    },
+    {
+      "id": "nature",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "ndtv",
+      "before": "external",
+      "after": "feed-empty",
+      "textChars": 0
+    },
+    {
+      "id": "news24",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "npr",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 6688
+    },
+    {
+      "id": "ntv",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "nytimes",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "orthosongbad",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 15757
+    },
+    {
+      "id": "popular-science",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 7752
+    },
+    {
+      "id": "prothom-alo",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 3650
+    },
+    {
+      "id": "protidiner-bangladesh",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 8157
+    },
+    {
+      "id": "quanta",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 12176
+    },
+    {
+      "id": "samakal",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 2074
+    },
+    {
+      "id": "sarabangla",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 2948
+    },
+    {
+      "id": "scientific-american",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 12702
+    },
+    {
+      "id": "scmp",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "sky-sports",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 6220
+    },
+    {
+      "id": "techcrunch",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 6616
+    },
+    {
+      "id": "techradar",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 8643
+    },
+    {
+      "id": "the-atlantic",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "the-economist",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "the-hindu",
+      "before": "external",
+      "after": "feed-empty",
+      "textChars": 0
+    },
+    {
+      "id": "the-verge",
+      "before": "extract",
+      "after": "full-ok",
+      "textChars": 29906
+    },
+    {
+      "id": "time",
+      "before": "full",
+      "after": "full-ok",
+      "textChars": 10162
+    },
+    {
+      "id": "times-of-india",
+      "before": "external",
+      "after": "feed-empty",
+      "textChars": 0
+    },
+    {
+      "id": "voa-bangla",
+      "before": "external",
+      "after": "summary",
+      "textChars": 0
+    },
+    {
+      "id": "wired",
+      "before": "extract",
+      "after": "summary",
+      "textChars": 0
+    }
+  ]
+}
