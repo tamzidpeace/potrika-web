@@ -272,6 +272,75 @@ a.headline:hover { color: var(--red); text-decoration: underline; text-decoratio
 }
 @media (max-width: 640px) { .story { width: 120px; } }
 
+/* ── v2 redesign round (newspaper-app references: Brink hero, Quartz ticker,
+   Apple News section panels) ──────────────────────────────────────────── */
+.flash { overflow: hidden; border-block: 1px solid var(--rule); margin-top: 14px; }
+.flash-track { animation-duration: 60s; }
+.fh {
+  display: inline-flex; align-items: baseline; gap: 8px; padding-right: 38px;
+  white-space: nowrap; font-size: 13px; color: var(--ink-soft);
+}
+.fh i { font-style: normal; font-weight: 700; font-size: 12px; color: var(--red); }
+
+.hero-card {
+  position: relative; display: block; overflow: hidden;
+  border-radius: 18px; margin-bottom: 20px;
+  color: #FAF7F2; text-decoration: none;
+  border: 1px solid var(--rule);
+  box-shadow: 0 2px 6px rgba(12,10,8,.12), 0 12px 32px rgba(12,10,8,.22);
+}
+/* the panel must stay dark in BOTH themes (var(--ink) flips to cream in dark
+   mode) — a literal ink, slightly deeper than the dark canvas */
+.hero-card, .hero-card.bare { background: #14110F; }
+.hero-media { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; }
+.hero-grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(12,10,8,0) 34%, rgba(12,10,8,.34) 56%, rgba(12,10,8,.9) 100%);
+}
+.hero-pills { position: absolute; z-index: 2; top: 16px; left: 16px; display: flex; gap: 8px; }
+.hero-pills .pill {
+  background: rgba(250,247,242,.16); border: 1px solid rgba(250,247,242,.3);
+  color: #FAF7F2; border-radius: 999px; font-size: 12px; font-weight: 600;
+  padding: 4px 13px; backdrop-filter: blur(6px);
+}
+.hero-copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 24px 28px; }
+.hero-copy h2 {
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(24px, 3.2vw, 34px); line-height: 1.42; margin-bottom: 8px;
+  text-wrap: balance;
+}
+.hero-copy p {
+  font-size: 14.5px; line-height: 1.8; color: rgba(250,247,242,.85); max-width: 760px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hero-go {
+  display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 700;
+  color: #FAF7F2; border-bottom: 2px solid var(--red); padding-bottom: 2px;
+}
+/* no image: the hero falls back to a dark typographic panel (NYT front style) */
+.hero-card.bare { padding: 36px 32px; }
+.hero-card.bare .hero-pills { position: static; margin-bottom: 16px; }
+.hero-card.bare .hero-copy { position: static; padding: 0; }
+@media (max-width: 640px) {
+  .hero-media { aspect-ratio: 4 / 3; }
+  .hero-copy { padding: 16px 18px; }
+  .hero-card.bare { padding: 24px 20px; }
+}
+
+.panel {
+  background: var(--paper-raised); border: 1px solid var(--rule);
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(20,16,12,.04), 0 6px 18px rgba(20,16,12,.05);
+}
+.panel .two-up { gap: 0; }
+.panel .two-up .col { padding: 6px 20px; min-width: 0; }
+.panel .two-up .col + .col { border-left: 1px solid var(--rule); }
+.panel .two-up .col .item { border-bottom: none; }
+.panel .two-up .col .item + .item { border-top: 1px solid var(--rule); }
+@media (max-width: 900px) {
+  .panel .two-up .col + .col { border-left: none; border-top: 1px solid var(--rule); }
+}
+
 .story-view { position: fixed; inset: 0; z-index: 300; display: none; background: rgba(12,10,8,.9); }
 .story-view.open { display: flex; align-items: center; justify-content: center; padding: 20px; }
 /* WhatsApp-style ambience: the story's own image fills the viewport, blurred

@@ -59,7 +59,7 @@ export function Badge({ reader }: { reader: ReaderTier | "headline" }) {
   return <span className={`badge${read ? " read" : ""}`}>{text}</span>;
 }
 
-function linkFor(item: SnapshotItem, s: Source): { href: string; external: boolean } {
+export function linkFor(item: SnapshotItem, s: Source): { href: string; external: boolean } {
   if (s.reader !== "external") {
     return {
       href: `/read?src=${encodeURIComponent(s.id)}&u=${encodeURIComponent(item.link)}`,
