@@ -1,31 +1,5 @@
 // @vitest-environment jsdom
 import { describe, expect, it, beforeEach } from "vitest";
-
-// vitest 3's jsdom env exposes window but does not copy localStorage to the
-// global scope — mirror it once so components and public/theme.js behave as
-// they do in a real browser.
-if (typeof localStorage === "undefined") {
-  const backing =
-    (window as unknown as { localStorage?: Storage }).localStorage ??
-    (() => {
-      const m = new Map<string, string>();
-      return {
-        getItem: (k: string) => m.get(k) ?? null,
-        setItem: (k: string, v: string) => void m.set(k, v),
-        removeItem: (k: string) => void m.delete(k),
-        clear: () => m.clear(),
-        key: (i: number) => [...m.keys()][i] ?? null,
-        get length() {
-          return m.size;
-        },
-      } as Storage;
-    })();
-  Object.defineProperty(globalThis, "localStorage", {
-    value: backing,
-    configurable: true,
-    writable: true,
-  });
-}
 import { readFileSync } from "node:fs";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";

@@ -12,6 +12,7 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.{ts,tsx}"],
     globals: false,
+    setupFiles: ["tests/setup.ts"],
     passWithNoTests: true,
   },
 });
