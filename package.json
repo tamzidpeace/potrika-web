@@ -17,6 +17,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
+    "e2e:start": "tsx scripts/prepare-e2e.ts && next build && next start --port 3311",
+    "sample-snapshot": "tsx scripts/make-sample-snapshot.ts",
     "reprobe": "tsx scripts/reprobe.ts",
     "fixtures": "tsx scripts/fetch-fixtures.ts",
     "tune-overrides": "tsx scripts/tune-overrides.ts"
