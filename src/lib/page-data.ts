@@ -13,3 +13,21 @@ export function loadSnapshot(path: string = SNAPSHOT_PATH): Snapshot | null {
     return null;
   }
 }
+
+/** Full-source article loader for /read: full/<srcId>.json → itemId → html. */
+export function loadFullArticles(
+  srcId: string,
+): (itemId: string) => string | undefined {
+  let articles: Record<string, string> | null = null;
+  try {
+    const raw = readFileSync(
+      join(process.cwd(), "public", "data", "full", `${srcId}.json`),
+      "utf8",
+    );
+    articles = (JSON.parse(raw) as { articles: Record<string, string> })
+      .articles;
+  } catch {
+    articles = null;
+  }
+  return (itemId) => articles?.[itemId];
+}

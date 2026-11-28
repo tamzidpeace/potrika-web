@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Bengali, Noto_Serif_Bengali } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 const serif = Noto_Serif_Bengali({
   subsets: ["bengali", "latin"],
