@@ -8,3 +8,4 @@ public/data/
 test-results/
 tsconfig.tsbuildinfo
 .e2e-data-backup/
+.video_agent/
