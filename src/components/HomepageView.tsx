@@ -2,6 +2,7 @@
 // refresh → story rail (U30) → favourites (U22) → latest with chips (U21) →
 // world → English → paper strip → footer. Server-rendered; the interactive
 // pieces are small client components.
+import Link from "next/link";
 import { CategoryChips } from "./CategoryChips";
 import { FavouritesSection } from "./FavouritesSection";
 import { ItemRow } from "./ItemRow";
@@ -26,7 +27,7 @@ function Footer() {
       <div className="row">
         <span>{UI.bn.footerDisclaimer}</span>
         <span>
-          <a href="/about">{UI.bn.howItWorks}</a> · <a href="https://github.com/tamzidpeace/potrika-web">{UI.bn.github}</a> · MIT
+          <Link href="/about">{UI.bn.howItWorks}</Link> · <a href="https://github.com/tamzidpeace/potrika-web">{UI.bn.github}</a> · MIT
         </span>
       </div>
     </footer>
@@ -94,7 +95,7 @@ export function HomepageView({
           <a href="#latest">{UI.bn.navLatest}</a>
           <a href="#world">{UI.bn.navWorld}</a>
           <a href="#english">{UI.bn.navEnglish}</a>
-          <a href="/papers">{UI.bn.navPapers}</a>
+          <Link href="/papers">{UI.bn.navPapers}</Link>
         </div>
       </nav>
 
