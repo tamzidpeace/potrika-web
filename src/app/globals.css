@@ -7,7 +7,7 @@
   --paper-raised: #FFFDF9;
   --ink: #1A1715;
   --ink-soft: #5D564E;
-  --ink-faint: #8B8278;
+  --ink-faint: #6F685F;
   --rule: rgba(26, 23, 21, .15);
   --rule-strong: #1A1715;
   --red: #B3261E;
@@ -22,7 +22,7 @@
   --paper-raised: #211D18;
   --ink: #E9E2D6;
   --ink-soft: #A79D91;
-  --ink-faint: #7A7166;
+  --ink-faint: #91897E;
   --rule: rgba(233, 226, 214, .16);
   --rule-strong: #E9E2D6;
   --red: #E05A50;
@@ -35,7 +35,7 @@
     --paper-raised: #211D18;
     --ink: #E9E2D6;
     --ink-soft: #A79D91;
-    --ink-faint: #7A7166;
+    --ink-faint: #91897E;
     --rule: rgba(233, 226, 214, .16);
     --rule-strong: #E9E2D6;
     --red: #E05A50;
