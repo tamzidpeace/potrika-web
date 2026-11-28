@@ -5,8 +5,10 @@
 // (ThemeSwitch, ReaderNav/ReadProgress); no inline scripts, so the page works
 // under the strict nonce CSP set by src/middleware.ts.
 import Link from "next/link";
+import { Footer } from "@/components/Footer";
 import { Masthead } from "@/components/Masthead";
 import { ReaderNav, ReadProgress } from "@/components/ReaderNav";
+import { SectionNav } from "@/components/SectionNav";
 import { SourceMonogram } from "@/components/ItemRow";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { relativeTimeBn } from "@/lib/format";
@@ -40,6 +42,7 @@ export function ReaderPage(p: ReaderPageProps) {
       <ReadProgress />
       <div className="wrap">
         <Masthead compact />
+        <SectionNav />
 
         <div className="reader-bar rise d2">
           <SourceMonogram src={p.src} />
@@ -127,14 +130,7 @@ export function ReaderPage(p: ReaderPageProps) {
           </section>
         )}
 
-        <footer className="footer rise d6">
-          <div className="row">
-            <span>{UI.bn.footerDisclaimer}</span>
-            <span>
-              <Link href="/">হোমপেজ</Link> · <Link href="/papers">{UI.bn.allPapers}</Link>
-            </span>
-          </div>
-        </footer>
+        <Footer />
       </div>
     </div>
   );

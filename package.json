@@ -11,6 +11,7 @@
     "dev": "next dev",
     "build": "npm run snapshot && next build",
     "snapshot": "tsx scripts/build-snapshot.ts",
+    "brand": "tsx scripts/build-brand.ts",
     "logos": "tsx scripts/build-logos.ts",
     "logos:fill": "tsx scripts/fill-logos.ts",
     "icons": "node scripts/build-icons.mjs",

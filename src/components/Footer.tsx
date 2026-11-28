@@ -40,7 +40,10 @@ export function Footer() {
         <div className="brand-col">
           <span className="brand-line">
             <span className="brand-mark">
-              <span className="mk" aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="mk-dark" src="/brand/mark-dark.png" alt={UI.bn.siteName} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="mk-light" src="/brand/mark-light.png" alt="" />
             </span>
             {UI.bn.siteName}
           </span>
