@@ -69,6 +69,8 @@ export interface SnapshotItem {
   image: string | null;
   topic: Topic;
   lang: Lang;
+  /** feed rank (scoring input, spec §10.1) */
+  position: number;
 }
 
 export interface Snapshot {
