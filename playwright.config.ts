@@ -4,6 +4,8 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "tests/e2e",
+  // puts the live snapshot back after prepare-e2e installs the sample
+  globalTeardown: "./scripts/e2e-restore.ts",
   timeout: 30_000,
   use: {
     baseURL: "http://localhost:3311",
