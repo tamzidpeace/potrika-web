@@ -5,10 +5,12 @@
 import Link from "next/link";
 import { CategoryChips } from "./CategoryChips";
 import { FavouritesSection } from "./FavouritesSection";
+import { Footer } from "./Footer";
 import { ItemRow } from "./ItemRow";
 import { ManualRefresh } from "./ManualRefresh";
 import { Masthead } from "./Masthead";
 import { PaperStrip } from "./PaperStrip";
+import { SectionNav } from "./SectionNav";
 import { StoryRail } from "./StoryRail";
 import { banglaClockTime, dhakaDateParts } from "@/lib/format";
 import { SOURCES } from "@/lib/sources";
@@ -20,19 +22,6 @@ const RAIL_SIZE = 8;
 const srcById: Record<string, Source> = Object.fromEntries(
   SOURCES.map((s) => [s.id, s]),
 );
-
-function Footer() {
-  return (
-    <footer className="footer rise d6">
-      <div className="row">
-        <span>{UI.bn.footerDisclaimer}</span>
-        <span>
-          <Link href="/about">{UI.bn.howItWorks}</Link> · <a href="https://github.com/tamzidpeace/potrika-web">{UI.bn.github}</a> · MIT
-        </span>
-      </div>
-    </footer>
-  );
-}
 
 export function HomepageView({
   snapshot,
@@ -88,16 +77,7 @@ export function HomepageView({
         </span>
       </div>
 
-      <nav className="section-nav rise d2" aria-label={UI.bn.navPapers}>
-        <div className="row">
-          <a className="active" href="#lead">{UI.bn.navLead}</a>
-          <a href="#fav">{UI.bn.navFav}</a>
-          <a href="#latest">{UI.bn.navLatest}</a>
-          <a href="#world">{UI.bn.navWorld}</a>
-          <a href="#english">{UI.bn.navEnglish}</a>
-          <Link href="/papers">{UI.bn.navPapers}</Link>
-        </div>
-      </nav>
+      <SectionNav isHome />
 
       <section className="section rise d3" id="lead">
         <div className="kicker">

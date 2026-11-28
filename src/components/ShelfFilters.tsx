@@ -4,9 +4,8 @@
 // (computed on the server); the kind/language chips and the dual-name search
 // are client-side.
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { FavStar } from "./FavStar";
-import { badgeLabel, SourceMonogram } from "./ItemRow";
+import { SourceLogo } from "./SourceLogo";
 import { SOURCES } from "@/lib/sources";
 import { UI } from "@/lib/ui-strings";
 import type { Source } from "@/lib/types";
@@ -83,36 +82,22 @@ export function ShelfView({ groups }: { groups: ShelfGroupData[] }) {
           <div className="dir-group" key={g.title}>
             <div className="kicker">{g.title}</div>
             <div className="dir-grid">
-              {items.map((s) => {
-                const { text, read } = badgeLabel(s);
-                return (
-                  <div className="dir-card" key={s.id}>
-                    <SourceMonogram src={s} />
-                    <span className="names">
-                      <span className="bn">{s.nameBn ?? s.name}</span>
-                      <br />
-                      <span className="en">
-                        {s.name} · {kindOf(s)}
-                      </span>
+              {items.map((s) => (
+                <div className="dir-card" key={s.id}>
+                  <SourceLogo src={s} size={44} />
+                  {/* the paper's own site opens from its name, in a new tab */}
+                  <a className="names names-link" href={s.website} target="_blank" rel="noopener noreferrer">
+                    <span className="bn">{s.nameBn ?? s.name}</span>
+                    <br />
+                    <span className="en">
+                      {s.name} · {kindOf(s)}
                     </span>
-                    <span className="cue" style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
-                      <span className={`badge${read ? " read" : ""}`}>{text}</span>
-                      <Link className="badge" href={`/papers/${s.id}`}>
-                        খবর
-                      </Link>
-                      <a
-                        className="badge"
-                        href={s.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {UI.bn.officialSite}
-                      </a>
-                      <FavStar sourceId={s.id} />
-                    </span>
-                  </div>
-                );
-              })}
+                  </a>
+                  <span className="cue">
+                    <FavStar sourceId={s.id} />
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         );

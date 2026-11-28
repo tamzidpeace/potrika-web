@@ -8,9 +8,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FavStar } from "./FavStar";
 import { ItemRow } from "./ItemRow";
+import { SourceLogo } from "./SourceLogo";
 import { DEFAULT_FAVOURITE_IDS, getFavourites } from "@/lib/favourites";
 import { scoreItem } from "@/lib/rank";
-import { monogramColor, monogramLetter } from "@/lib/monogram";
 import { UI } from "@/lib/ui-strings";
 import type { SnapshotItem, Source } from "@/lib/types";
 
@@ -76,14 +76,11 @@ export function FavouritesSection({
           <div className="fav-list">
             {rows.map((s) => (
               <div className="row" key={s.id}>
-                <span
-                  className="logo-dot"
-                  style={{ background: monogramColor(s.id), width: 24, height: 24, fontSize: 13 }}
-                  aria-hidden="true"
-                >
-                  {monogramLetter(s.name, s.nameBn)}
-                </span>
-                <span className="nm">{s.nameBn ?? s.name}</span>
+                <SourceLogo src={s} size={24} fontPx={13} />
+                {/* same rule as the shelf: the name opens the paper's site */}
+                <a className="nm names-link" href={s.website} target="_blank" rel="noopener noreferrer">
+                  {s.nameBn ?? s.name}
+                </a>
                 <span style={{ marginLeft: "auto" }}>
                   <FavStar sourceId={s.id} />
                 </span>

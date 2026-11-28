@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Masthead } from "@/components/Masthead";
+import { SectionNav } from "@/components/SectionNav";
+import { Footer } from "@/components/Footer";
 import { ShelfView } from "@/components/ShelfFilters";
 import { SHELF_GROUPS } from "@/lib/sources";
 import { UI } from "@/lib/ui-strings";
@@ -17,15 +19,11 @@ export default function PapersPage() {
         <span>{UI.bn.navPapers}, ক্যাটাগরি ধরে সাজানো</span>
         <span className="update">{UI.bn.searchHint}</span>
       </div>
+      <SectionNav />
       <main className="section rise d3">
         <ShelfView groups={SHELF_GROUPS} />
       </main>
-      <footer className="footer rise d4">
-        <div className="row">
-          <span>{UI.bn.footerDisclaimer}</span>
-          <span><a href="/about">{UI.bn.howItWorks}</a> · MIT</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

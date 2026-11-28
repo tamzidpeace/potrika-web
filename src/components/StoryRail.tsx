@@ -25,6 +25,7 @@ function StoryOverlay({
   onClose: () => void;
 }) {
   const [idx, setIdx] = useState(startAt);
+  const [paused, setPaused] = useState(false);
 
   const next = useCallback(() => {
     if (idx >= items.length - 1) onClose();
@@ -51,17 +52,19 @@ function StoryOverlay({
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev, onClose]);
 
-  // auto-advance, disabled under prefers-reduced-motion
+  // auto-advance, disabled under prefers-reduced-motion or when paused
   useEffect(() => {
+    if (paused) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const t = setTimeout(next, SEGMENT_MS);
     return () => clearTimeout(t);
-  }, [next]);
+  }, [next, paused]);
 
   const item = items[idx];
   const src = sources[item.src];
   const when = relativeTimeBn(item.time, new Date());
+  const readerHref = `/read?src=${encodeURIComponent(src.id)}&u=${encodeURIComponent(item.link)}`;
 
   // Portal to document.body: the overlay must escape every ancestor, or a
   // .rise section's filling transform animation becomes its containing block
@@ -74,6 +77,9 @@ function StoryOverlay({
       aria-modal="true"
       aria-label="স্টোরি ভিউ"
       onClick={(e) => {
+        // buttons and links own their clicks — the left/right tap zones only
+        // apply to bare taps on the overlay surface
+        if ((e.target as HTMLElement).closest("button, a")) return;
         if (e.target === e.currentTarget) {
           onClose();
           return;
@@ -101,6 +107,23 @@ function StoryOverlay({
           </span>
           <span className="nm">{src.nameBn ?? src.name}</span>
           <span className="when">{when}</span>
+          <button
+            type="button"
+            className="pause"
+            aria-label={paused ? UI.bn.storyPlay : UI.bn.storyPause}
+            onClick={() => setPaused((p) => !p)}
+          >
+            {paused ? (
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                <path d="M7 5l12 7-12 7z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            )}
+          </button>
           <button type="button" className="close" aria-label={UI.bn.closeStory} onClick={onClose}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M18 6L6 18M6 6l12 12" />
@@ -121,16 +144,26 @@ function StoryOverlay({
             </span>
           )}
         </div>
-        <div className="story-body">
+        <a className="story-body story-body-link" href={readerHref}>
           <h2>{item.title}</h2>
           <p>{item.summary}</p>
-        </div>
+        </a>
         <div className="story-foot">
-          <a className="btn primary" href={`/read?src=${encodeURIComponent(src.id)}&u=${encodeURIComponent(item.link)}`}>
+          <a className="btn primary" href={readerHref}>
             {UI.bn.storyRead}
           </a>
         </div>
       </div>
+      <button type="button" className="story-arrow prev" aria-label={UI.bn.storyPrev} onClick={prev}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+      </button>
+      <button type="button" className="story-arrow next" aria-label={UI.bn.storyNext} onClick={next}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
     </div>,
     document.body,
   );
