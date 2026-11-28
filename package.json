@@ -1,6 +1,6 @@
 {
   "name": "potrika-web",
-  "version": "0.1.0",
+  "version": "0.0.1-beta",
   "private": true,
   "description": "পত্রিকা — Bangladeshi newspaper directory with ad-free reading (web + PWA)",
   "license": "MIT",
