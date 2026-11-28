@@ -5,7 +5,9 @@
 import Link from "next/link";
 import { CategoryChips } from "./CategoryChips";
 import { FavouritesSection } from "./FavouritesSection";
+import { FlashTicker } from "./FlashTicker";
 import { Footer } from "./Footer";
+import { HeroLead } from "./HeroLead";
 import { ItemRow } from "./ItemRow";
 import { ManualRefresh } from "./ManualRefresh";
 import { Masthead } from "./Masthead";
@@ -48,6 +50,10 @@ export function HomepageView({
   const items = snapshot.items;
   const pick = (ids: string[]): SnapshotItem[] =>
     ids.map((id) => items[id]).filter(Boolean);
+  const rail = pick(snapshot.rail).slice(0, RAIL_SIZE);
+  // the hero spotlight wants a picture (U20 spirit): first image-bearing rail
+  // story wins, else the top story itself; the rail keeps all 8 cards
+  const lead = rail.find((it) => it.image) ?? rail[0] ?? null;
 
   // strip: flagship papers first, then the rest; counts from this snapshot
   const counts: Record<string, number> = {};
@@ -77,6 +83,8 @@ export function HomepageView({
         </span>
       </div>
 
+      <FlashTicker items={pick(snapshot.latest).slice(0, 12)} srcById={srcById} />
+
       <SectionNav isHome />
 
       <section className="section rise d3" id="lead">
@@ -84,11 +92,8 @@ export function HomepageView({
           {UI.bn.kickerLead}
           <span style={{ flex: "none" }} />
         </div>
-        <StoryRail
-          items={pick(snapshot.rail).slice(0, RAIL_SIZE)}
-          sources={srcById}
-          now={now}
-        />
+        {lead ? <HeroLead item={lead} s={srcById[lead.src]} now={now} /> : null}
+        <StoryRail items={rail} sources={srcById} now={now} />
       </section>
 
       <section className="section rise d4" id="fav">
@@ -117,16 +122,18 @@ export function HomepageView({
           {UI.bn.kickerWorld}
           <span style={{ flex: "none" }} />
         </div>
-        <div className="two-up">
-          <div className="col">
-            {pick(snapshot.world).slice(0, 4).map((it) => (
-              <ItemRow key={it.id} item={it} s={srcById[it.src]} now={now} />
-            ))}
-          </div>
-          <div className="col">
-            {pick(snapshot.world).slice(4, 8).map((it) => (
-              <ItemRow key={it.id} item={it} s={srcById[it.src]} now={now} />
-            ))}
+        <div className="panel">
+          <div className="two-up">
+            <div className="col">
+              {pick(snapshot.world).slice(0, 4).map((it) => (
+                <ItemRow key={it.id} item={it} s={srcById[it.src]} now={now} />
+              ))}
+            </div>
+            <div className="col">
+              {pick(snapshot.world).slice(4, 8).map((it) => (
+                <ItemRow key={it.id} item={it} s={srcById[it.src]} now={now} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -136,16 +143,18 @@ export function HomepageView({
           {UI.bn.kickerEnglish}
           <span style={{ flex: "none" }} />
         </div>
-        <div className="two-up">
-          <div className="col">
-            {pick(snapshot.english).slice(0, 4).map((it) => (
-              <ItemRow key={it.id} item={it} s={srcById[it.src]} now={now} />
-            ))}
-          </div>
-          <div className="col">
-            {pick(snapshot.english).slice(4, 8).map((it) => (
-              <ItemRow key={it.id} item={it} s={srcById[it.src]} now={now} />
-            ))}
+        <div className="panel">
+          <div className="two-up">
+            <div className="col">
+              {pick(snapshot.english).slice(0, 4).map((it) => (
+                <ItemRow key={it.id} item={it} s={srcById[it.src]} now={now} />
+              ))}
+            </div>
+            <div className="col">
+              {pick(snapshot.english).slice(4, 8).map((it) => (
+                <ItemRow key={it.id} item={it} s={srcById[it.src]} now={now} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

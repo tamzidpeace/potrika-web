@@ -72,12 +72,33 @@ describe("HomepageView", () => {
     for (const row of rows) expect(row.querySelector(".thumb")).not.toBeNull();
   });
 
-  it("shows the dateline, masthead and JSON-LD", () => {
-    render(<HomepageView snapshot={SNAPSHOT} now={NOW} />);
+  it("shows the dateline, masthead and JSON-LD", () => {    render(<HomepageView snapshot={SNAPSHOT} now={NOW} />);
     expect(document.querySelector(".dateline")).not.toBeNull();
     expect(screen.getAllByText("পত্রিকা").length).toBeGreaterThan(0);
     const ld = document.querySelector('script[type="application/ld+json"]');
     expect(ld?.textContent).toContain("WebSite");
+  });
+
+  it("v2: hero lead, flash ticker and section panels", () => {
+    render(<HomepageView snapshot={SNAPSHOT} now={NOW} />);
+    // hero = the rail's top story; the fixture has no images, so it renders
+    // the dark typographic (bare) variant with source/time pills
+    const hero = document.querySelector(".hero-card");
+    expect(hero).not.toBeNull();
+    expect(hero!.className).toContain("bare");
+    expect(screen.getAllByText("খবর r1").length).toBeGreaterThan(0);
+    expect(document.querySelector(".hero-pills .pill")).not.toBeNull();
+    // flash ticker repeats the latest headlines (decorative, aria-hidden)
+    expect(document.querySelector(".flash")).not.toBeNull();
+    expect(document.querySelector(".flash")!.getAttribute("aria-hidden")).toBe("true");
+    expect(document.querySelectorAll(".flash .fh").length).toBeGreaterThan(0);
+    // world/english rows sit inside raised panels
+    expect(document.querySelectorAll(".panel .item").length).toBeGreaterThan(0);
+    // no snapshot -> no hero/ticker either (empty state stays clean)
+    cleanup();
+    render(<HomepageView snapshot={null} now={NOW} />);
+    expect(document.querySelector(".hero-card")).toBeNull();
+    expect(document.querySelector(".flash")).toBeNull();
   });
 
   it("renders an empty state without a snapshot", () => {
