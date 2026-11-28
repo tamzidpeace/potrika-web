@@ -1,17 +1,24 @@
-// /read hardening (spec §9, Task 15): per-request nonce CSP — no unsafe-inline,
-// no frames, no forms — plus noindex and edge-caching headers. The CSP goes on
+// /read hardening (spec §9, Task 15): per-request nonce CSP — no unsafe-inline
+// scripts, no frames, no forms — plus noindex and no-store. The CSP goes on
 // the REQUEST headers too so Next stamps its own bootstrap scripts with the
 // nonce (documented nonce-propagation pattern); reader layout reads x-nonce
 // for theme.js.
+//
+// The page is strictly uncacheable: a per-request nonce can never share a CDN
+// cache entry, because a cached HTML body carries a stale nonce under a fresh
+// CSP header — which under 'strict-dynamic' blocks every script on the page.
+// This replaces the plan's s-maxage=900 (review 2026-11-28).
 import { NextResponse, type NextRequest } from "next/server";
 
 export function buildCsp(nonce: string): string {
   return [
     "default-src 'none'",
     "img-src https: data:",
-    "style-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
     `script-src 'nonce-${nonce}' 'strict-dynamic'`,
+    "font-src 'self'",
     "frame-src 'none'",
+    "frame-ancestors 'self'",
     "form-action 'none'",
     "base-uri 'none'",
     "object-src 'none'",
@@ -29,11 +36,13 @@ export function middleware(request: NextRequest): NextResponse {
   const res = NextResponse.next({ request: { headers: requestHeaders } });
   res.headers.set("content-security-policy", csp);
   res.headers.set("x-robots-tag", "noindex");
-  res.headers.set(
-    "cache-control",
-    "public, s-maxage=900, stale-while-revalidate=1800",
-  );
+  res.headers.set("cache-control", "private, no-store");
   res.headers.set("referrer-policy", "no-referrer");
+  res.headers.set(
+    "strict-transport-security",
+    "max-age=63072000; includeSubDomains; preload",
+  );
+  res.headers.set("x-content-type-options", "nosniff");
   return res;
 }
 

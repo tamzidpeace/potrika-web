@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { buildSnapshot } from "../src/lib/snapshot";
+import { buildSnapshot, itemIdFor } from "../src/lib/snapshot";
 import type { Source } from "../src/lib/types";
 
 const FIX = (name: string) =>
@@ -109,5 +109,33 @@ describe("buildSnapshot", () => {
       { fetchImpl: fetchSame, now },
     );
     expect(Object.values(snapshot.dupes).flat().length).toBeGreaterThan(0);
+  });
+
+  it("hashes ids from the normalized link so /read lookups hit", async () => {
+    // the reader hashes new URL(u).href (lowercased host, default port
+    // dropped, path percent-encoded); ids must be built from the same shape
+    const quirky = src({
+      id: "quirky",
+      feed: { kind: "rss", url: "https://quirky.example/feed" },
+    });
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Quirky Paper</title>
+    <link>https://quirky.example/</link>
+    <description>demo</description>
+    <item><title>কুইর্কি শিরোনাম এক</title><link>https://QUIRKY.Example.com:443/story/ক</link><description>পুরো কুইর্কি প্রতিবেদনের লেখা</description><pubDate>Sat, 28 Nov 2026 10:00:00 GMT</pubDate></item>
+  </channel>
+</rss>`;
+    const { snapshot, full: fullArticles } = await buildSnapshot([quirky], {
+      fetchImpl: fixtureFetcher({ "https://quirky.example/feed": xml }),
+      now,
+    });
+    const raw = "https://QUIRKY.Example.com:443/story/ক";
+    const expected = itemIdFor("quirky", new URL(raw).href);
+    expect(snapshot.items[expected]).toBeDefined();
+    // the stored link stays raw — readerHref carries it back into /read
+    expect(snapshot.items[expected].link).toBe(raw);
+    expect(fullArticles["quirky"][expected]).toBeDefined();
   });
 });

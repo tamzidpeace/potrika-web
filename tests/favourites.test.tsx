@@ -18,18 +18,27 @@ const SOURCES: Record<string, Source> = {
   "kaler-kantho": src("kaler-kantho", "কালের কণ্ঠ"),
 };
 
-const ITEMS: SnapshotItem[] = [0, 1, 2, 3, 4].map((k) => ({
-  id: `i${k}`,
-  src: k === 2 ? "kaler-kantho" : k === 3 ? "samakal" : "prothom-alo",
-  title: `শিরোনাম ${k}`,
-  link: `https://x.example/${k}`,
-  time: hoursAgo(1 + k),
-  summary: "",
-  image: null,
-  topic: "national",
-  lang: "bn",
-  position: 1,
-}));
+// full snapshot item map (plan U22 signature: `<FavouritesSection itemsById … />`)
+const ITEMS_BY_ID: Record<string, SnapshotItem> = Object.fromEntries(
+  [0, 1, 2, 3, 4].map((k) => {
+    const item: SnapshotItem = {
+      id: `i${k}`,
+      src: k === 2 ? "kaler-kantho" : k === 3 ? "samakal" : "prothom-alo",
+      title: `শিরোনাম ${k}`,
+      link: `https://x.example/${k}`,
+      time: hoursAgo(1 + k),
+      summary: "",
+      image: null,
+      topic: "national",
+      lang: "bn",
+      position: 1,
+    };
+    return [item.id, item];
+  }),
+);
+
+const shownTitles = () =>
+  [...document.querySelectorAll(".col .headline")].map((el) => el.textContent);
 
 beforeEach(() => {
   localStorage.clear();
@@ -43,7 +52,9 @@ describe("FavouritesSection", () => {
       src("daily-star", "দৈনিক স্টার"),
       src("bbc-bangla", "বিবিসি বাংলা"),
     ];
-    render(<FavouritesSection items={ITEMS} srcById={SOURCES} now={NOW} panelSources={panel} />);
+    render(
+      <FavouritesSection itemsById={ITEMS_BY_ID} srcById={SOURCES} now={NOW} panelSources={panel} />,
+    );
     // prothom-alo + samakal items visible, kaler-kantho (non-favourite) not
     expect(screen.getByText("শিরোনাম 0")).toBeTruthy();
     expect(screen.getByText("শিরোনাম 3")).toBeTruthy();
@@ -54,12 +65,29 @@ describe("FavouritesSection", () => {
     }
   });
 
+  it("surfaces a newly starred paper's items from the full item map", () => {
+    // a visitor who stars কালের কণ্ঠ (not a build-time default) still gets its
+    // items — selection happens client-side over snapshot.items
+    localStorage.setItem("potrika-favourites", JSON.stringify(["kaler-kantho"]));
+    render(<FavouritesSection itemsById={ITEMS_BY_ID} srcById={SOURCES} now={NOW} />);
+    expect(screen.getByText("শিরোনাম 2")).toBeTruthy();
+    expect(screen.queryByText("শিরোনাম 0")).toBeNull();
+  });
+
   it("drops a paper's items when it is unstarred in the panel", () => {
-    render(<FavouritesSection items={ITEMS} srcById={SOURCES} now={NOW} />);
+    render(<FavouritesSection itemsById={ITEMS_BY_ID} srcById={SOURCES} now={NOW} />);
     const rows = [...document.querySelectorAll(".fav-list .row")];
     const samakalRow = rows.find((r) => r.querySelector(".nm")?.textContent === "সমকাল")!;
     fireEvent.click(samakalRow.querySelector(".star")!);
     expect(screen.queryByText("শিরোনাম 3")).toBeNull();
     expect(JSON.parse(localStorage.getItem("potrika-favourites")!)).not.toContain("samakal");
+  });
+
+  it("sorts newest-first with the favourite boost applied, capped at 8", () => {
+    render(<FavouritesSection itemsById={ITEMS_BY_ID} srcById={SOURCES} now={NOW} />);
+    const titles = shownTitles();
+    expect(titles.indexOf("শিরোনাম 0")).toBeLessThan(titles.indexOf("শিরোনাম 3"));
+    expect(titles.length).toBeLessThanOrEqual(8);
+    expect(titles.length).toBeGreaterThan(0);
   });
 });

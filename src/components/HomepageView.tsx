@@ -116,7 +116,7 @@ export function HomepageView({
           {UI.bn.kickerFav}
           <span style={{ flex: "none" }} />
         </div>
-        <FavouritesSection items={pick(snapshot.favourites)} srcById={srcById} now={now} />
+        <FavouritesSection itemsById={items} srcById={srcById} now={now} />
       </section>
 
       <section className="section rise d5" id="latest">
