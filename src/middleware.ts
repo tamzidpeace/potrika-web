@@ -8,14 +8,22 @@
 // cache entry, because a cached HTML body carries a stale nonce under a fresh
 // CSP header — which under 'strict-dynamic' blocks every script on the page.
 // This replaces the plan's s-maxage=900 (review 2026-11-28).
+//
+// In development react-refresh evaluates strings, so 'unsafe-eval' is appended
+// to script-src (strict-dynamic keeps the nonce anchor) — without it no client
+// component hydrates under `next dev`. Production stays strict.
 import { NextResponse, type NextRequest } from "next/server";
 
 export function buildCsp(nonce: string): string {
+  const devEval =
+    process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
   return [
     "default-src 'none'",
-    "img-src https: data:",
+    // 'self' keeps same-origin images (logo, metadata icons) working on
+    // http origins (dev) where the bare https: scheme does not match
+    "img-src 'self' https: data:",
     "style-src 'self' 'unsafe-inline'",
-    `script-src 'nonce-${nonce}' 'strict-dynamic'`,
+    `script-src 'nonce-${nonce}' 'strict-dynamic'${devEval}`,
     "font-src 'self'",
     "frame-src 'none'",
     "frame-ancestors 'self'",
