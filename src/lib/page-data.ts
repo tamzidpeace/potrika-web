@@ -2,9 +2,20 @@
 // disk during `next build`; browsers never download snapshot.json.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Snapshot } from "./types";
+import type { Meta, Snapshot } from "./types";
 
 export const SNAPSHOT_PATH = join(process.cwd(), "public", "data", "snapshot.json");
+
+/** meta.json loader for /api/health. */
+export function loadMeta(): Meta | null {
+  try {
+    return JSON.parse(
+      readFileSync(join(process.cwd(), "public", "data", "meta.json"), "utf8"),
+    ) as Meta;
+  } catch {
+    return null;
+  }
+}
 
 export function loadSnapshot(path: string = SNAPSHOT_PATH): Snapshot | null {
   try {

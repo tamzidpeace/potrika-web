@@ -36,6 +36,27 @@ writes the static data files; a feed that fails never fails the build.
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
 | `npm run e2e` | Playwright smoke |
 
+## Hourly rebuild
+
+The site never serves stale content silently: every hour a rebuild pulls all
+feeds and redeploys. Two independent triggers do this (spec §7.1):
+
+1. **Vercel schedule (primary)** — Vercel dashboard → the `potrika-web`
+   project → **Cron Jobs** → hourly → `GET https://potrika-web.vercel.app/api/refresh`
+   with header `x-cron-secret: <CRON_SECRET>` (`CRON_SECRET` and
+   `VERCEL_DEPLOY_HOOK_URL` live in the project's Environment Variables; the
+   hook URL is created under Settings → Deploy Hooks).
+2. **GitHub Actions fallback** — [.github/workflows/refresh.yml](.github/workflows/refresh.yml)
+   pings the same endpoint hourly (plus manual runs via `workflow_dispatch`).
+   Add the `CRON_SECRET` repo secret (Settings → Secrets → Actions) so it can
+   authenticate.
+
+`GET /api/refresh` rejects anything without the exact secret (401), POSTs the
+deploy hook, and never echoes secret values. `GET /api/health` always answers
+200 with `{ generatedAt, failed: [{id, error}], ok }` — `ok:false` when the
+snapshot is older than 3 hours. `vercel.json` pins `ignoredBuildStep: null`:
+builds are never skipped, or the hourly pull would silently stop.
+
 ## Disclaimer
 
 All news content belongs to the respective publishers; logos are trademarks of

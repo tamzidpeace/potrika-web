@@ -1,0 +1,20 @@
+# Hourly refresh fallback (Task 16): Vercel's dashboard schedule is primary;
+# this workflow pings /api/refresh hourly too, so a missed Vercel cron still
+# triggers a rebuild. Requires the CRON_SECRET repo secret (Settings → Secrets
+# → Actions). Run manually any time via workflow_dispatch.
+name: hourly-refresh
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping refresh endpoint
+        run: |
+          curl -fsS --max-time 30 \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}" \
+            https://potrika-web.vercel.app/api/refresh
