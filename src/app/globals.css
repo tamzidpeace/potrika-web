@@ -187,6 +187,9 @@ html[data-theme="dark"] .mk-light, html[data-theme="dark"] .brand-mark .mk-light
 }
 .kicker::before { content: ""; width: 10px; height: 10px; background: var(--red); flex: none; }
 .kicker::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+/* Quartz-style "view all" trailing link inside a kicker row */
+.kicker-more { flex: none; font-size: 13px; font-weight: 600; color: var(--ink-soft); text-decoration: none; }
+.kicker-more:hover { color: var(--red); }
 
 /* ── headlines & items ─────────────────────────────────────────── */
 .headline {
@@ -207,8 +210,9 @@ a.headline:hover { color: var(--red); text-decoration: underline; text-decoratio
 
 .with-thumb { display: flex; gap: 14px; align-items: flex-start; }
 .with-thumb .content { flex: 1; min-width: 0; }
-.thumb { flex: none; width: 88px; border: 1px solid var(--rule); background: var(--paper-raised); }
-.thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.thumb { flex: none; width: 88px; border: 1px solid var(--rule); background: var(--paper-raised); overflow: hidden; }
+.thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .45s ease; }
+.item:hover .thumb img { transform: scale(1.06); }
 .thumb.mono {
   aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
   font-family: var(--serif); font-weight: 800; color: #FAF7F2; font-size: 22px;
@@ -248,7 +252,8 @@ a.headline:hover { color: var(--red); text-decoration: underline; text-decoratio
   font-family: var(--sans);
 }
 .story:hover { border-color: var(--ink-faint); }
-.story .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.story .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+.story:hover .bg { transform: scale(1.05); }
 .story::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(26,23,21,.22) 0%, rgba(26,23,21,.04) 40%, rgba(26,23,21,.9) 100%);
@@ -269,6 +274,35 @@ a.headline:hover { color: var(--red); text-decoration: underline; text-decoratio
 
 .story-view { position: fixed; inset: 0; z-index: 300; display: none; background: rgba(12,10,8,.9); }
 .story-view.open { display: flex; align-items: center; justify-content: center; padding: 20px; }
+/* WhatsApp-style ambience: the story's own image fills the viewport, blurred
+   and darkened, behind the card. Decorative — pointer-events stays none so
+   tap zones and outside-tap-to-close are untouched. */
+.story-backdrop {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  animation: storyfade .4s ease;
+}
+.story-backdrop img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: blur(46px) brightness(.45) saturate(1.15);
+  transform: scale(1.3); /* hide the blur's feathered edges */
+}
+.story-backdrop::after { content: ""; position: absolute; inset: 0; background: rgba(12,10,8,.28); }
+@keyframes storyfade { from { opacity: 0; } to { opacity: 1; } }
+/* Instagram-style neighbour peek (decorative, wide screens only): the
+   adjacent stories sit just beyond the arrows, dimmed and softened. */
+.story-ghost {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 164px; height: min(68vh, 620px); overflow: hidden;
+  border: 1px solid rgba(250,247,242,.16); pointer-events: none;
+  animation: storyfade .4s ease;
+}
+.story-ghost.left { right: calc(50% + 278px); }
+.story-ghost.right { left: calc(50% + 278px); }
+.story-ghost img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.5) saturate(.75) blur(2px);
+}
+@media (max-width: 1339px) { .story-ghost { display: none; } }
 .story-card {
   position: relative; width: min(430px, 100%); height: min(86vh, 760px);
   display: flex; flex-direction: column; overflow: hidden;
@@ -295,6 +329,9 @@ a.headline:hover { color: var(--red); text-decoration: underline; text-decoratio
 .story-foot .btn { width: 100%; text-align: center; }
 @media (prefers-reduced-motion: reduce) {
   .story-bars .seg.cur::after { animation: none; transform: scaleX(1); }
+  .story-backdrop, .story-ghost { animation: none; }
+  .thumb img, .story .bg { transition: none; }
+  .item:hover .thumb img, .story:hover .bg { transform: none; }
 }
 
 /* ── paper strip & favourites ──────────────────────────────────── */

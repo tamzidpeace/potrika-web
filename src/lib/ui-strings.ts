@@ -23,6 +23,7 @@ const bn = {
   kickerWorld: "বিশ্ব",
   kickerEnglish: "English",
   kickerPapers: "সব পত্রিকা",
+  viewAll: "সব দেখুন",
   kickerRelated: "এই খবরের সাথে সম্পর্কিত",
   storyHint: "ট্যাপ করলে ফুল-স্ক্রিন স্টোরি — ডান দিকে ট্যাপ করলে পরের খবর, বাঁ দিকে আগেরটা · Esc দিয়ে বন্ধ",
   storyRead: "পুরো খবর পড়ুন →",

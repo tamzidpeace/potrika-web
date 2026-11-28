@@ -180,4 +180,43 @@ describe("StoryRail + StoryOverlay", () => {
     expect(link?.getAttribute("href")).toContain("/read?src=prothom-alo");
     expect(screen.getByLabelText("থামান")).toBeTruthy(); // playing by default
   });
+
+  it("renders the ambience backdrop for the current story and neighbour ghosts", async () => {
+    const user = userEvent.setup();
+    const withImgs = [0, 1, 2].map((k) => ({
+      ...ITEMS[k % 2],
+      id: `g${k}`,
+      image: `https://img.example/g${k}.jpg`,
+      time: hoursAgo(1 + k),
+    }));
+    render(<StoryRail items={withImgs} sources={SOURCES} now={NOW} />);
+    const cards = document.querySelectorAll(".story");
+
+    // middle of an image-bearing run: backdrop = current image, ghosts = both neighbours
+    await user.click(cards[1]);
+    const back = document.querySelector<HTMLImageElement>(".story-backdrop img");
+    expect(back?.getAttribute("src")).toBe("https://img.example/g1.jpg");
+    expect(
+      document.querySelector<HTMLImageElement>(".story-ghost.left img")?.getAttribute("src"),
+    ).toBe("https://img.example/g0.jpg");
+    expect(
+      document.querySelector<HTMLImageElement>(".story-ghost.right img")?.getAttribute("src"),
+    ).toBe("https://img.example/g2.jpg");
+
+    // edges: the first card has no left ghost, the last has no right ghost
+    await user.keyboard("{ArrowLeft}");
+    expect(document.querySelector(".story-ghost.left")).toBeNull();
+    expect(document.querySelector(".story-ghost.right")).not.toBeNull();
+    await user.keyboard("{ArrowRight}");
+    await user.keyboard("{ArrowRight}");
+    expect(document.querySelector(".story-ghost.right")).toBeNull();
+    expect(document.querySelector(".story-ghost.left")).not.toBeNull();
+    await user.keyboard("{Escape}");
+
+    // a story without an image gets no backdrop — the flat dark surface stays
+    cleanup();
+    render(<StoryRail items={ITEMS} sources={SOURCES} now={NOW} />);
+    await user.click(document.querySelectorAll(".story")[1]); // ITEMS[1].image = null
+    expect(document.querySelector(".story-backdrop")).toBeNull();
+  });
 });

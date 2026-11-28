@@ -99,9 +99,10 @@ export function ItemRow({
           </span>
         </div>
         <h3>
+          {/* no inline text-decoration here — the .headline class already sets
+              none, and the inline form would defeat the hover underline rule */}
           <a
             className="headline"
-            style={{ textDecoration: "none" }}
             href={href}
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >

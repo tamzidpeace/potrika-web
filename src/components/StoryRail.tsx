@@ -66,6 +66,8 @@ function StoryOverlay({
   const src = sources[item.src];
   const when = relativeTimeBn(item.time, new Date());
   const readerHref = `/read?src=${encodeURIComponent(src.id)}&u=${encodeURIComponent(item.link)}`;
+  const prevImg = items[idx - 1]?.image ?? null;
+  const nextImg = items[idx + 1]?.image ?? null;
 
   // Portal to document.body: the overlay must escape every ancestor, or a
   // .rise section's filling transform animation becomes its containing block
@@ -89,6 +91,30 @@ function StoryOverlay({
         e.clientX - rect.left < rect.width / 3 ? prev() : next();
       }}
     >
+      {/* WhatsApp-style ambience: the current story's own image, blurred and
+          darkened, fills the viewport behind the card. Purely decorative
+          (pointer-events: none) so tap zones and outside-tap-to-close behave
+          exactly as before; keyed on idx for a quick crossfade on advance. */}
+      {item.image ? (
+        <div className="story-backdrop" key={idx} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={item.image} alt="" referrerPolicy="no-referrer" />
+        </div>
+      ) : null}
+      {/* Instagram-style neighbour peek: the adjacent stories, dimmed and
+          blurred, hint there is more rail beyond the card. Decorative only. */}
+      {prevImg ? (
+        <div className="story-ghost left" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={prevImg} alt="" referrerPolicy="no-referrer" />
+        </div>
+      ) : null}
+      {nextImg ? (
+        <div className="story-ghost right" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={nextImg} alt="" referrerPolicy="no-referrer" />
+        </div>
+      ) : null}
       <div className="story-stage">
       <div className="story-card">
         <div className="story-bars" aria-hidden="true">

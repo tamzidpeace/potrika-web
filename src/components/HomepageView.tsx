@@ -154,6 +154,9 @@ export function HomepageView({
         <div className="kicker">
           {UI.bn.kickerPapers}
           <span style={{ flex: "none" }} />
+          <Link className="kicker-more" href="/papers">
+            {UI.bn.viewAll} →
+          </Link>
         </div>
         <PaperStrip sources={strip} counts={counts} moreCount={moreCount} />
       </section>
