@@ -2,7 +2,7 @@
 import { describe, expect, it, beforeEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import { HomepageView } from "../src/components/HomepageView";
-import type { Snapshot } from "../src/lib/types";
+import type { Snapshot, SnapshotItem } from "../src/lib/types";
 
 const NOW = new Date("2026-11-28T09:00:00Z");
 
