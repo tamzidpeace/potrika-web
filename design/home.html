@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পত্রিকা — আজকের সব খবর, এক পাতায়</title>
+<link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topline rise d1">
+    <span>বাংলা সংস্করণ</span>
+    <span class="links">
+      <a href="#" class="strong">English</a>
+      <div class="theme-switch" role="group" aria-label="থিম নির্বাচন">
+        <button type="button" data-mode="light" title="লাইট মোড" aria-label="লাইট মোড"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-mode="dark" title="ডার্ক মোড" aria-label="ডার্ক মোড"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button type="button" data-mode="system" title="সিস্টেম অনুযায়ী" aria-label="সিস্টেম অনুযায়ী"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      </div>
+    </span>
+  </div>
+
+  <header class="masthead rise d2">
+    <a class="nameplate brand" href="index.html"><span class="brand-mark"><img class="mk-dark" src="assets/potrika-mark.png" alt="পত্রিকা লোগো"><img class="mk-light" src="assets/potrika-mark-light.png" alt=""></span>পত্রিকা<span class="dari">।</span></a>
+    <p class="tagline">৫০-র বেশি পত্রিকার খবর, বিজ্ঞাপন ছাড়া পড়ার নিশ্চয়তা</p>
+    <div class="dateline">
+      <span>শনিবার, ২৮ নভেম্বর ২০২৬ · অগ্রহায়ণ ১৪, ১৪৩৩</span>
+      <span class="update" style="display:inline-flex;align-items:center;gap:10px">
+        <span><span class="tick">●</span> সংবাদ সংগৃহীত ৩:০০ অপরাহ্ন</span>
+        <button class="icon-btn" title="এখনই সর্বশেষ খবর আনো" onclick="this.style.color='var(--red)';this.title='চেক করা হয়েছে — ৩:০০-র সংস্করণই সর্বশেষ'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 8 16 8"/></svg>
+        </button>
+      </span>
+    </div>
+  </header>
+
+  <nav class="section-nav rise d2">
+    <div class="row">
+      <a class="active" href="#lead">প্রধান খবর</a>
+      <a href="#fav">প্রিয় পত্রিকা</a>
+      <a href="#latest">সর্বশেষ</a>
+      <a href="#world">বিশ্ব</a>
+      <a href="#english">English</a>
+      <a href="papers.html">সব পত্রিকা</a>
+    </div>
+  </nav>
+
+  <!-- ১ · আজকের প্রধান খবর: স্টোরি রেইল (ফেসবুক/ইনস্টা স্টোরির মতো) -->
+  <section class="section rise d3" id="lead">
+    <div class="kicker">আজকের প্রধান খবর <span class="en">story rail · ট্যাপ করলে ফুল-স্ক্রিন · ৭ সেকেন্ডে পরেরটা</span></div>
+    <div class="story-rail" id="storyRail">
+      <button class="story" data-paper="প্রথম আলো" data-when="২ ঘণ্টা ৪৫ মিনিট আগে" data-ph="city" data-title="শীতের শুরুতেই রাজধানীর বাতাসে দূষণ চরমে, স্কুলের সময় বদলানোর পরামর্শ" data-text="গতকাল সন্ধ্যার পরিমাপে ঢাকা বিশ্বের সবচেয়ে দূষিত শহরের তালিকায় প্রথম। চিকিৎসকরা শিশু ও বয়স্কদের বাইরে বেরোনো এড়ানোর পরামর্শ দিয়েছেন, আর প্রাথমিক বিদ্যালয়ের সময় এক ঘণ্টা পিছিয়ে দেওয়ার প্রস্তাব উঠেছে বৈঠকে।">
+        <img class="bg" data-ph="city" alt="">
+        <span class="who"><span class="logo-dot" style="background:#B3261E">প</span></span>
+        <span class="fresh">নতুন</span>
+        <span class="t">শীতের শুরুতেই রাজধানীর বাতাসে দূষণ চরমে</span>
+      </button>
+      <button class="story" data-paper="সমকাল" data-when="১ ঘণ্টা আগে" data-ph="abstract" data-title="ডলারের রেট নিয়ে ডিসেম্বরেই আসছে নতুন নির্দেশনা" data-text="মূল্যস্ফীতি ও রেমিট্যান্সের চাপ মাথায় রেখে কেন্দ্রীয় ব্যাংক ডিসেম্বরের মধ্যে বিনিময় হারের নতুন নির্দেশনা দেবে বলে জানা গেছে। আমদানিকারকদের ওপর এর প্রভাব কী হবে, সেটাই এখন আলোচনায়।">
+        <img class="bg" data-ph="abstract" alt="">
+        <span class="who"><span class="logo-dot" style="background:#7A4A21">স</span></span>
+        <span class="t">ডলারের রেট নিয়ে ডিসেম্বরেই আসছে নতুন নির্দেশনা</span>
+      </button>
+      <button class="story" data-paper="bdnews24" data-when="৪৪ মিনিট আগে" data-ph="portrait" data-title="জাতীয় সংসদে আসছে তথ্য-অধিকার আইন সংশোধনী" data-text="তথ্য-অধিকার আইনের সংশোধনী বিল এই অধিবেশনেই সংসদে উঠবে। সংশ্লিষ্ট কমিটি বলছে, আবেদনের সময়সীমা ও জরিমানার ধারা দুটিতেই বড় বদল আসছে।">
+        <img class="bg" data-ph="portrait" alt="">
+        <span class="who"><span class="logo-dot" style="background:#1D6E5E">ব</span></span>
+        <span class="t">সংসদে আসছে তথ্য-অধিকার আইন সংশোধনী</span>
+      </button>
+      <button class="story" data-paper="ইত্তেফাক" data-when="১ ঘণ্টা ৪০ মিনিট আগে" data-ph="field" data-title="নৌ-অনুশীলনে যুক্ত হচ্ছে দুই নতুন ফ্রিগেট" data-text="দেশের নৌবাহিনীর বহরে যুক্ত হচ্ছে দুটি নতুন ফ্রিগেট। চলতি মাসেই পতাকা উত্তোলনের কথা বলা হচ্ছে প্রতিরক্ষা মন্ত্রণালয়ের সংবাদ বিজ্ঞপ্তিতে।">
+        <img class="bg" data-ph="field" alt="">
+        <span class="who"><span class="logo-dot" style="background:#3B5BA5">ই</span></span>
+        <span class="t">নৌ-অনুশীলনে যুক্ত হচ্ছে দুই নতুন ফ্রিগেট</span>
+      </button>
+      <button class="story" data-paper="বাংলা ট্রিবিউন" data-when="২ ঘণ্টা আগে" data-ph="city2" data-title="মেট্রোরেলের নতুন রুটে ভাড়া কত, ঘোষণা আসছে সোমবার" data-text="নতুন রুট চালুর আগেই ভাড়া নির্ধারণে সরেজমিন যাচাই চলছে। ডিটিসিএ বলছে, সোমবার ভাড়াকাঠামোসহ সময়সূচি ঘোষণা করা হবে।">
+        <img class="bg" data-ph="city2" alt="">
+        <span class="who"><span class="logo-dot" style="background:#6B2D5C">বা</span></span>
+        <span class="t">মেট্রোরেলের নতুন রুটে ভাড়া কত, ঘোষণা সোমবার</span>
+      </button>
+      <button class="story" data-paper="দৈনিক স্টার" data-when="১ ঘণ্টা ৪৮ মিনিট আগে" data-ph="portrait" data-title="Economy grows 5.8pc in first quarter, remittance hits record" data-text="The first-quarter growth was driven by agriculture and remittance-backed consumption, according to provisional estimates released this week. Export earnings also edged up in the same period.">
+        <img class="bg" data-ph="portrait" alt="">
+        <span class="who"><span class="logo-dot" style="background:#A03030">ড</span></span>
+        <span class="t">Economy grows 5.8pc, remittance hits record</span>
+      </button>
+      <button class="story" data-paper="বিবিসি বাংলা" data-when="৩ ঘণ্টা ৫ মিনিট আগে" data-ph="field" data-title="গবেষণায় বাংলাদেশের জেলে ধরা পড়ছে ১২ নতুন মাছের প্রজাতি" data-text="দেশের উপকূলীয় জলসীমায় দীর্ঘ জরিপে ১২টি অচিহ্নিত মাছের প্রজাতির সন্ধান মিলেছে বলে জানিয়েছেন গবেষকরা। মেরিন ফিশারিজ বিভাগ তালিকা হালনাগাদ করছে।">
+        <img class="bg" data-ph="field" alt="">
+        <span class="who"><span class="logo-dot" style="background:#2F6B33">বিবিসি</span></span>
+        <span class="t">জেলে ধরা পড়ছে ১২ নতুন মাছের প্রজাতি</span>
+      </button>
+      <button class="story" data-paper="কালের কণ্ঠ" data-when="১ ঘণ্টা আগে" data-ph="abstract" data-title="টি-টোয়েন্টি সিরিজের দ্বিতীয় ম্যাচেও জয়ী বাংলাদেশ" data-text="শেষ ওভারের নাটকীয়তায় জিতে সিরিজ নিশ্চিত করল স্বাগতিকরা। ম্যাচের নায়ক মিডল-অর্ডারের সেই অলরাউন্ডার, যিনি ৩৯ বলে অপরাজিত ৫৮ রান করেন।">
+        <img class="bg" data-ph="abstract" alt="">
+        <span class="who"><span class="logo-dot" style="background:#5C3A80">ক</span></span>
+        <span class="t">দ্বিতীয় ম্যাচেও জয়ী বাংলাদেশ</span>
+      </button>
+    </div>
+    <p class="hintline">ট্যাপ করলে ফুল-স্ক্রিন স্টোরি — ডান দিকে ট্যাপ করলে পরের খবর, বাঁ দিকে আগেরটা · Esc দিয়ে বন্ধ</p>
+  </section>
+
+  <!-- ২ · প্রিয় পত্রিকার খবর (পার্সোনালাইজড) -->
+  <section class="section rise d4" id="fav">
+    <div class="kicker">প্রিয় পত্রিকার খবর <span class="en">your picks first · ডিফল্ট তালিকা আছে, বদলানো যায়</span></div>
+    <div class="two-up fav-split">
+      <div class="col">
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">প্রথম আলো</span><span class="when">১ ঘণ্টা ৫২ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">শিক্ষা-মন্ত্রণালয়ের নতুন পাঠ্যক্রমে ৯ম-১০মে কোডিং</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="city" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">দৈনিক স্টার</span><span class="when">১ ঘণ্টা ৪৮ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">Economy grows 5.8pc in first quarter, remittance hits record</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="portrait" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">বিবিসি বাংলা</span><span class="when">৩ ঘণ্টা ৫ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">গবেষণায় বাংলাদেশের জেলে ধরা পড়ছে ১২ নতুন মাছের প্রজাতি</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="field" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">সমকাল</span><span class="when">১ ঘণ্টা ১৮ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">ডেঙ্গুতে নতুন ভর্তি ২১৪, মৃত্যু আরও তিন</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="abstract" alt=""></span>
+        </div>
+      </div>
+      <div>
+        <div class="fav-panel">
+          <h3>আপনার প্রিয় তালিকা</h3>
+          <p class="note">ডিফল্ট ৪টা পত্রিকা রাখা আছে — তারা-চিহ্ন বদলালে এই অংশ আর হোমপেজের সাজানো বদলে যাবে।</p>
+          <div class="fav-list">
+            <div class="row"><span class="logo-dot" style="background:#B3261E;width:24px;height:24px;font-size:13px">প</span><span class="nm">প্রথম আলো</span><button class="star fav" style="margin-left:auto" aria-label="প্রিয় বাদ"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></button></div>
+            <div class="row"><span class="logo-dot" style="background:#7A4A21;width:24px;height:24px;font-size:13px">স</span><span class="nm">সমকাল</span><button class="star fav" style="margin-left:auto" aria-label="প্রিয় বাদ"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></button></div>
+            <div class="row"><span class="logo-dot" style="background:#A03030;width:24px;height:24px;font-size:13px">ড</span><span class="nm">দৈনিক স্টার</span><button class="star fav" style="margin-left:auto" aria-label="প্রিয় বাদ"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></button></div>
+            <div class="row"><span class="logo-dot" style="background:#2F6B33;width:24px;height:24px;font-size:13px">বিবিসি</span><span class="nm">বিবিসি বাংলা</span><button class="star fav" style="margin-left:auto" aria-label="প্রিয় বাদ"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></button></div>
+          </div>
+          <p style="margin-top:14px"><a class="btn" href="papers.html">সব পত্রিকা থেকে যোগ করুন</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৩ · সর্বশেষ: ক্যাটাগরি ফিল্টার + থাম্বনেইল -->
+  <section class="section rise d5" id="latest">
+    <div class="kicker">সর্বশেষ <span class="en">newest first · mixed across papers · one copy per story</span></div>
+    <div class="chiprow" style="margin:0 0 6px" id="catFilter">
+      <button class="chip active" data-cat="all">সব</button>
+      <button class="chip" data-cat="জাতীয়">জাতীয়</button>
+      <button class="chip" data-cat="অর্থনীতি">অর্থনীতি</button>
+      <button class="chip" data-cat="খেলা">খেলা</button>
+      <button class="chip" data-cat="বিশ্ব">বিশ্ব</button>
+      <button class="chip" data-cat="প্রযুক্তি">প্রযুক্তি</button>
+    </div>
+    <div class="latest-cols" id="latestList">
+      <div class="item with-thumb" data-cat="জাতীয়">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">জাগো নিউজ</span><span class="when">২৬ মিনিট আগে <a class="badge" href="#">শুধু শিরোনাম</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="#">ভারী বর্ষণে সিলেট-চট্টগ্রাম মহাসড়কে যান চলাচল ঝুঁকিতে</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="field" alt=""></span>
+      </div>
+      <div class="item with-thumb" data-cat="জাতীয়">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">bdnews24</span><span class="when">৪৪ মিনিট আগে <a class="badge read" href="read.html">পড়া যাবে</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="read.html">জাতীয় সংসদে আসছে তথ্য-অধিকার আইন সংশোধনী</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="portrait" alt=""></span>
+      </div>
+      <div class="item with-thumb" data-cat="খেলা">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">কালের কণ্ঠ</span><span class="when">১ ঘণ্টা আগে <a class="badge" href="#">বাইরে ↗</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="#">টি-টোয়েন্টি সিরিজের দ্বিতীয় ম্যাচেও জয়ী বাংলাদেশ</a></h3>
+        </div>
+        <span class="thumb mono" style="background:#5C3A80">ক</span>
+      </div>
+      <div class="item with-thumb" data-cat="জাতীয়">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">সমকাল</span><span class="when">১ ঘণ্টা ১৮ মিনিট আগে <a class="badge read" href="read.html">পড়া যাবে</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="read.html">ডেঙ্গুতে নতুন ভর্তি ২১৪, মৃত্যু আরও তিন</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="abstract" alt=""></span>
+      </div>
+      <div class="item with-thumb" data-cat="অর্থনীতি">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">বাংলানিউজ২৪</span><span class="when">১ ঘণ্টা ৩৫ মিনিট আগে <a class="badge" href="#">বাইরে ↗</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="#">পদ্মা সেতুর রাজস্বে নতুন রেকর্ড, দৈনিক আদায় ২.১ কোটি</a></h3>
+        </div>
+        <span class="thumb mono" style="background:#8B4513">বা</span>
+      </div>
+      <div class="item with-thumb" data-cat="জাতীয়">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">প্রথম আলো</span><span class="when">১ ঘণ্টা ৫২ মিনিট আগে <a class="badge read" href="read.html">পড়া যাবে</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="read.html">শিক্ষা-মন্ত্রণালয়ের নতুন পাঠ্যক্রমে ৯ম-১০মে কোডিং</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="city" alt=""></span>
+      </div>
+      <div class="item with-thumb" data-cat="অর্থনীতি">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">আজকের পত্রিকা</span><span class="when">২ ঘণ্টা ১০ মিনিট আগে <a class="badge read" href="read.html">পড়া যাবে</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="read.html">চালের বাজারে স্বস্তি, সয়তায় আরও টানা</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="field" alt=""></span>
+      </div>
+      <div class="item with-thumb" data-cat="অর্থনীতি">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">দেশ রূপান্তর</span><span class="when">২ ঘণ্টা ৩০ মিনিট আগে <a class="badge read" href="read.html">পড়া যাবে</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="read.html">বিশ্ববাজারে তেলের দাম কমলেও দেশে কমছে না পরিবহন ভাড়া</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="portrait" alt=""></span>
+      </div>
+      <div class="item with-thumb" data-cat="প্রযুক্তি">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">ঢাকা পোস্ট</span><span class="when">২ ঘণ্টা ৪৮ মিনিট আগে <a class="badge" href="#">বাইরে ↗</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="#">ভূমি সেবায় ডিজিটাল নামজারি, পাইলট শুরু ৬ জেলায়</a></h3>
+        </div>
+        <span class="thumb mono" style="background:#444F8A">ঢ</span>
+      </div>
+      <div class="item with-thumb" data-cat="বিশ্ব">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">বিবিসি বাংলা</span><span class="when">৩ ঘণ্টা ৫ মিনিট আগে <a class="badge read" href="read.html">পড়া যাবে</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="read.html">গবেষণায় বাংলাদেশের জেলে ধরা পড়ছে ১২ নতুন মাছের প্রজাতি</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="field" alt=""></span>
+      </div>
+      <div class="item with-thumb" data-cat="অর্থনীতি">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">নিউজ২৪</span><span class="when">৩ ঘণ্টা ২০ মিনিট আগে <a class="badge" href="#">শুধু শিরোনাম</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="#">শীতের পোশাকে রপ্তানি বাড়ছে, অর্ডার বেড়েছে ১৮ শতাংশ</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="abstract" alt=""></span>
+      </div>
+      <div class="item with-thumb" data-cat="জাতীয়">
+        <div class="content">
+          <div class="erow"><span class="eyebrow">প্রথম আলো</span><span class="when">৩ ঘণ্টা ৪০ মিনিট আগে <span class="badge">একই খবর: ইত্তেফাক, সমকাল</span> <a class="badge read" href="read.html">পড়া যাবে</a></span></div>
+          <h3><a class="headline" style="text-decoration:none" href="read.html">বিমানবন্দরের তৃতীয় টার্মিনালের আন্তর্জাতিক অংশ খুলছে জানুয়ারিতে</a></h3>
+        </div>
+        <span class="thumb"><img data-ph="city2" alt=""></span>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-faint);margin-top:12px" id="filterNote"></p>
+  </section>
+
+  <!-- ৪ · বিশ্ব -->
+  <section class="section rise d5" id="world">
+    <div class="kicker">বিশ্ব <span class="en">bangla services + international</span></div>
+    <div class="two-up">
+      <div class="col">
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">বিবিসি বাংলা</span><span class="when">১ ঘণ্টা ৩০ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">গাজায় যুদ্ধবিরতির প্রস্তাব নিয়ে আবারও দৌড়ঝাঁপ, রাফাহ সীমান্তে অনিশ্চয়তা</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="portrait" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">ডয়চে ভেলে বাংলা</span><span class="when">২ ঘণ্টা ৫০ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">ইউরোপে তাপমাত্রা রেকর্ড ছুঁইছুঁয়, শীতকালীন ঝড়ের সতর্কবার্তা</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="field" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">ভিওএ বাংলা</span><span class="when">৪ ঘণ্টা আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="#">আফগানিস্তানে শিক্ষিকাদের ওপর নতুন বিধিনিষেধ</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge" href="#">শুধু শিরোনাম</a></div>
+          </div>
+          <span class="thumb mono" style="background:#8C1F1F">ভ</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">Al Jazeera</span><span class="when">১ ঘণ্টা ১৫ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">Middle East talks resume as ceasefire deadline nears</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="abstract" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">CNN</span><span class="when">২ ঘণ্টা ৫ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">Global markets steady as central banks signal slower rate path</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="city2" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">The Guardian</span><span class="when">৩ ঘণ্টা ৩০ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="#">UN climate summit opens with finance on the table</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge" href="#">বাইরে ↗</a></div>
+          </div>
+          <span class="thumb mono" style="background:#05496B">গ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৫ · English -->
+  <section class="section rise d6" id="english">
+    <div class="kicker">English <span class="en">bd english + world press</span></div>
+    <div class="two-up">
+      <div class="col">
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">The Daily Star</span><span class="when">১ ঘণ্টা ৪৮ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">Economy grows 5.8pc in first quarter, remittance inflow hits record</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="portrait" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">The Business Standard</span><span class="when">২ ঘণ্টা ২০ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">Gas crisis: industries asked to shift to weekend holidays</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="abstract" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">Dhaka Tribune</span><span class="when">৩ ঘণ্টা আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">City corporation polls: 12 parties get symbols today</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="field" alt=""></span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">The New York Times</span><span class="when">৫ ঘণ্টা আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">The 100-Year Storm: How Coastal Cities Are Rethinking Flood Defence</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge" href="#">শুধু শিরোনাম</a></div>
+          </div>
+          <span class="thumb"><img data-ph="city" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0;border-bottom:1px solid var(--rule)">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">BBC News</span><span class="when">১ ঘণ্টা ৫৫ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="read.html">Chip war escalates as new export controls take effect</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge read" href="read.html">পড়া যাবে</a></div>
+          </div>
+          <span class="thumb"><img data-ph="portrait" alt=""></span>
+        </div>
+        <div class="item with-thumb" style="padding:13px 0">
+          <div class="content">
+            <div class="erow"><span class="eyebrow">ESPNcricinfo</span><span class="when">৩ ঘণ্টা ১০ মিনিট আগে</span></div>
+            <h3><a class="headline" style="text-decoration:none" href="#">Cricket: Bangladesh seal series with 4-wicket win</a></h3>
+            <div class="meta" style="margin-top:6px"><a class="badge" href="#">বাইরে ↗</a></div>
+          </div>
+          <span class="thumb mono" style="background:#B54F2E">ই</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৬ · সব পত্রিকা -->
+  <section class="section rise d6" id="papers">
+    <div class="kicker">সব পত্রিকা <span class="en">the full shelf · তারা-চিহ্ন দিয়ে প্রিয় বানান</span></div>
+    <div class="paper-strip">
+      <a class="paper-pill" href="paper.html"><span class="logo-dot" style="background:#B3261E">প</span><span><span class="nm">প্রথম আলো</span> <span class="cnt">২১</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#1D6E5E">ব</span><span><span class="nm">bdnews24</span> <span class="cnt">১৮</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#7A4A21">স</span><span><span class="nm">সমকাল</span> <span class="cnt">১৬</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#3B5BA5">ই</span><span><span class="nm">ইত্তেফাক</span> <span class="cnt">১৪</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#8A2BE2;opacity:.85">য</span><span><span class="nm">যুগান্তর</span> <span class="cnt">১২</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#B3261E;opacity:.75">জ</span><span><span class="nm">জাগো নিউজ</span> <span class="cnt">১১</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#2F6B33">বিবিসি</span><span><span class="nm">বিবিসি বাংলা</span> <span class="cnt">৯</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#A03030">ড</span><span><span class="nm">দৈনিক স্টার</span> <span class="cnt">৮</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#205072">টি</span><span><span class="nm">টিবিএস</span> <span class="cnt">৭</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#5C3A80">ক</span><span><span class="nm">কালের কণ্ঠ</span> <span class="cnt">৫</span></span></a>
+      <a class="paper-pill" href="#"><span class="logo-dot" style="background:#946A2E">ন</span><span><span class="nm">নয়া দিগন্ত</span> <span class="cnt">৪</span></span></a>
+      <a class="paper-pill" href="papers.html"><span class="logo-dot" style="background:#1A1715">+</span><span><span class="nm">আরও ৭০ পত্রিকা</span></span></a>
+    </div>
+  </section>
+
+  <footer class="footer rise d6">
+    <div class="row">
+      <span>প্রতিটি সংবাদের স্বত্ব সংশ্লিষ্ট পত্রিকার · লোগো তাদের মালিকদের · প্রকাশক চাইলে তালিকা থেকে বাদ দেওয়া হবে</span>
+      <span><a href="#">কীভাবে কাজ করে</a> · <a href="#">GitHub</a> · MIT · <span style="color:var(--ink-faint)">ডেমো শিরোনাম, ঘণ্টায় বদলাবে</span></span>
+    </div>
+  </footer>
+
+</div>
+
+<div class="story-view" id="storyView" aria-hidden="true">
+  <div class="story-card" role="dialog" aria-modal="true" aria-label="স্টোরি ভিউ">
+    <div class="story-bars" id="storyBars"></div>
+    <div class="story-head">
+      <span class="logo-dot" id="svDot">প</span>
+      <span class="nm" id="svPaper">প্রথম আলো</span>
+      <span class="when" id="svWhen"></span>
+      <button class="close" id="svClose" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="story-media"><img id="svImg" alt=""></div>
+    <div class="story-body">
+      <h2 id="svTitle"></h2>
+      <p id="svText"></p>
+    </div>
+    <div class="story-foot">
+      <a class="btn primary" href="read.html">পুরো খবর পড়ুন →</a>
+    </div>
+  </div>
+</div>
+<script>
+  // থিম: লাইট / ডার্ক / সিস্টেম — পছন্দ localStorage-এ থাকে
+  (function () {
+    const KEY = 'potrika-theme';
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    function apply(mode) {
+      if (mode === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      document.querySelectorAll('.theme-switch [data-mode]').forEach(b =>
+        b.classList.toggle('active', b.dataset.mode === mode));
+    }
+    let mode = localStorage.getItem(KEY) || 'system';
+    apply(mode);
+    document.querySelectorAll('.theme-switch [data-mode]').forEach(b =>
+      b.addEventListener('click', () => { mode = b.dataset.mode; localStorage.setItem(KEY, mode); apply(mode); }));
+    mq.addEventListener('change', () => { if (mode === 'system') apply('system'); });
+  })();
+
+  // ডেমো থাম্বনেইল (মকআপে স্থলাভাস; আসল ফিডের ছবি বসবে)
+  const PH = {
+    city: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect width='1200' height='675' fill='%23EDE3D2'/%3E%3Ccircle cx='850' cy='210' r='120' fill='%23B3261E' opacity='.9'/%3E%3Crect x='0' y='430' width='1200' height='245' fill='%231A1715' opacity='.92'/%3E%3Crect x='70' y='330' width='130' height='345' fill='%23241F1B'/%3E%3Crect x='230' y='270' width='95' height='405' fill='%232E2823'/%3E%3Crect x='360' y='360' width='150' height='315' fill='%231A1715'/%3E%3Crect x='545' y='300' width='110' height='375' fill='%23332C25'/%3E%3Crect x='690' y='390' width='170' height='285' fill='%231A1715'/%3E%3Crect x='895' y='330' width='120' height='345' fill='%23241F1B'/%3E%3Crect x='1050' y='410' width='150' height='265' fill='%23332C25'/%3E%3C/svg%3E",
+    city2: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect width='1200' height='675' fill='%23E7DDC9'/%3E%3Ccircle cx='320' cy='190' r='105' fill='%23B3261E' opacity='.75'/%3E%3Crect x='0' y='440' width='1200' height='235' fill='%231A1715' opacity='.9'/%3E%3Crect x='90' y='350' width='150' height='325' fill='%23241F1B'/%3E%3Crect x='280' y='290' width='120' height='385' fill='%23332C25'/%3E%3Crect x='440' y='380' width='170' height='295' fill='%231A1715'/%3E%3Crect x='650' y='320' width='115' height='355' fill='%23241F1B'/%3E%3Crect x='800' y='400' width='180' height='275' fill='%23332C25'/%3E%3Crect x='1020' y='340' width='140' height='335' fill='%231A1715'/%3E%3C/svg%3E",
+    portrait: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect width='1200' height='675' fill='%23E5DCCB'/%3E%3Ccircle cx='600' cy='300' r='150' fill='%231A1715' opacity='.85'/%3E%3Ccircle cx='600' cy='640' r='260' fill='%231A1715' opacity='.9'/%3E%3Ccircle cx='880' cy='170' r='70' fill='%23B3261E' opacity='.7'/%3E%3C/svg%3E",
+    field: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect width='1200' height='675' fill='%23EAE0CC'/%3E%3Ccircle cx='300' cy='190' r='95' fill='%23B3261E' opacity='.85'/%3E%3Crect x='0' y='430' width='1200' height='55' fill='%23241F1B' opacity='.75'/%3E%3Crect x='0' y='520' width='1200' height='40' fill='%23241F1B' opacity='.5'/%3E%3Crect x='0' y='600' width='1200' height='75' fill='%231A1715' opacity='.85'/%3E%3C/svg%3E",
+    abstract: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect width='1200' height='675' fill='%23EFE7D8'/%3E%3Crect x='-200' y='210' width='1600' height='85' fill='%23B3261E' opacity='.72' transform='rotate(-8 600 340)'/%3E%3Crect x='-200' y='350' width='1600' height='55' fill='%231A1715' opacity='.85' transform='rotate(-8 600 340)'/%3E%3Crect x='-200' y='450' width='1600' height='70' fill='%231A1715' opacity='.45' transform='rotate(-8 600 340)'/%3E%3C/svg%3E"
+  };
+  document.querySelectorAll('img[data-ph]').forEach(i => { i.src = PH[i.dataset.ph]; });
+
+  // স্টোরি রেইল → ফুল-স্ক্রিন স্টোরি ভিউ: ডানে ট্যাপ = পরের, বাঁয়ে = আগের;
+  // ৭ সেকেন্ডে অটো-অগ্রগতি; prefers-reduced-motion হলে অটো বন্ধ
+  const BN = ['১','২','৩','৪','৫','৬','৭','৮','৯','১০'];
+  const stories = [...document.querySelectorAll('#storyRail .story')];
+  const storyView = document.getElementById('storyView');
+  const svBars = document.getElementById('storyBars');
+  const svDot = document.getElementById('svDot');
+  const svPaper = document.getElementById('svPaper');
+  const svWhen = document.getElementById('svWhen');
+  const svImg = document.getElementById('svImg');
+  const svTitle = document.getElementById('svTitle');
+  const svText = document.getElementById('svText');
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let si = 0, stimer = null;
+  stories.forEach((st, i) => st.addEventListener('click', () => openStory(i)));
+  function openStory(i) {
+    si = (i + stories.length) % stories.length;
+    const s = stories[si], sd = s.querySelector('.logo-dot');
+    svDot.textContent = sd.textContent;
+    svDot.style.background = sd.style.background;
+    svPaper.textContent = s.dataset.paper;
+    svWhen.textContent = s.dataset.when;
+    svImg.src = PH[s.dataset.ph];
+    svTitle.textContent = s.dataset.title;
+    svText.textContent = s.dataset.text;
+    svBars.innerHTML = stories.map((_, n) =>
+      `<span class="seg${n < si ? ' done' : n === si ? ' cur' : ''}"></span>`).join('');
+    storyView.classList.add('open');
+    storyView.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    clearTimeout(stimer);
+    if (!REDUCED) stimer = setTimeout(nextStory, 7000);
+  }
+  function nextStory() { si === stories.length - 1 ? closeStory() : openStory(si + 1); }
+  function closeStory() {
+    clearTimeout(stimer);
+    storyView.classList.remove('open');
+    storyView.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('svClose').addEventListener('click', closeStory);
+  storyView.addEventListener('click', e => {
+    if (e.target === storyView) { closeStory(); return; }
+    if (e.target.closest('a, .story-head, .story-foot')) return;
+    const r = storyView.getBoundingClientRect();
+    (e.clientX - r.left) < r.width / 3 ? openStory(si - 1) : nextStory();
+  });
+  addEventListener('keydown', e => {
+    if (!storyView.classList.contains('open')) return;
+    if (e.key === 'Escape') closeStory();
+    if (e.key === 'ArrowRight') nextStory();
+    if (e.key === 'ArrowLeft') openStory(si - 1);
+  });
+
+  // ক্যাটাগরি ফিল্টার (সর্বশেষ তালিকায়)
+  const chips = document.querySelectorAll('#catFilter .chip');
+  const items = [...document.querySelectorAll('#latestList .item')];
+  const note = document.getElementById('filterNote');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    const cat = c.dataset.cat;
+    let shown = 0;
+    items.forEach(it => {
+      const on = cat === 'all' || it.dataset.cat === cat;
+      it.style.display = on ? '' : 'none';
+      if (on) shown++;
+    });
+    note.textContent = cat === 'all' ? '' : `${c.textContent} — ${BN[shown - 1] || shown}টি খবর দেখানো হচ্ছে`;
+  }));
+
+  // তারা-চিহ্ন (প্রিয়): স্ট্রিপের পিলগুলোতে যোগ করা — ক্লিকে বদলায়
+  const STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>';
+  const favByDefault = ['প্রথম আলো', 'সমকাল', 'দৈনিক স্টার', 'বিবিসি বাংলা'];
+  document.querySelectorAll('.paper-pill').forEach(p => {
+    if (p.querySelector('.logo-dot') && p.querySelector('.nm')?.textContent === 'আরও ৭০ পত্রিকা') return;
+    const nm = p.querySelector('.nm')?.textContent || '';
+    const s = document.createElement('button');
+    s.className = 'star' + (favByDefault.includes(nm) ? ' fav' : '');
+    s.innerHTML = STAR;
+    s.setAttribute('aria-label', 'প্রিয় বদলান');
+    s.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); s.classList.toggle('fav'); });
+    p.appendChild(s);
+    s.style.marginLeft = '2px';
+  });
+</script>
+</body>
+</html>

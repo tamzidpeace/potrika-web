@@ -1,0 +1,7 @@
+public/data/
+node_modules/
+.next/
+.vercel/
+.superpowers/
+test-results/
+playwright-report/

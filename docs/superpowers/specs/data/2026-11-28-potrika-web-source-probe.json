@@ -1,0 +1,2894 @@
+{
+ "title": "Potrika Web — source probe, 2026-11-28",
+ "origin": "Dhaka, Bangladesh (home network). Re-verify from the Vercel deployment before relying on it.",
+ "method": "Plain HTTP client with a browser user agent; Googlebot user agent as a second attempt for article pages; news-sitemap discovery via robots.txt and well-known paths; headless Chrome for Cloudflare-protected homepages. Aggregator coverage: Bing News RSS and Google News RSS per domain.",
+ "readerTiers": {
+  "full": "the feed carries the article HTML",
+  "extract": "page fetch + extraction verified (>= 900 chars of article text)",
+  "external": "no verified reader; headlines and/or an outbound link"
+ },
+ "sources": [
+  {
+   "id": "prothom-alo",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Prothom Alo",
+   "nameBn": "প্রথম আলো",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://www.prothomalo.com/",
+   "hosts": [
+    "prothomalo.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.prothomalo.com/feed/",
+    "code": "200",
+    "items": 71,
+    "itemsWithFullHtml": 71,
+    "avgFullHtmlChars": 3220,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 71,
+    "datedItems": 71,
+    "sampleLinks": [
+     "https://www.prothomalo.com/bangladesh/district/q4qqeazhpu",
+     "https://www.prothomalo.com/education/admission/f8jjv5jwuq"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.prothomalo.com/bangladesh/district/q4qqeazhpu",
+    "code": "200",
+    "textChars": 2164,
+    "jsonLdArticleBodyChars": 2167,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "bdnews24",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "bdnews24.com",
+   "nameBn": "বিডিনিউজ২৪",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://bdnews24.com/",
+   "hosts": [
+    "bangla.bdnews24.com",
+    "bdnews24.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://bdnews24.com/news_sitemap.xml",
+    "code": "200",
+    "items": 138,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 138,
+    "sampleLinks": [
+     "https://bdnews24.com/bangladesh/is0cf1tycc",
+     "https://bdnews24.com/business/9ju595cuj1"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://bdnews24.com/business/9ju595cuj1",
+    "code": "200",
+    "textChars": 3166,
+    "jsonLdArticleBodyChars": 51,
+    "challengePage": false
+   },
+   "note": "English news sitemap verified; a Bangla edition exists at bangla.bdnews24.com (not probed)."
+  },
+  {
+   "id": "dhaka-post",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "Dhaka Post",
+   "nameBn": "ঢাকা পোস্ট",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://www.dhakapost.com/",
+   "hosts": [
+    "dhakapost.com"
+   ],
+   "homeCode": "403",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   },
+   "note": "Cloudflare bot protection ('Just a moment' even in headless Chrome)."
+  },
+  {
+   "id": "jago-news",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "Jago News",
+   "nameBn": "যাগো নিউজ",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://www.jagonews24.com/",
+   "hosts": [
+    "jagonews24.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.jagonews24.com/rss/rss.xml",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 100,
+    "sampleLinks": [
+     "https://www.jagonews24.com/politics/news/1184564",
+     "https://www.jagonews24.com/economy/news/1184563"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.jagonews24.com/politics/news/1184564",
+    "code": "403",
+    "textChars": 482,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": true
+   },
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   },
+   "note": "Feed works; article pages return 403 (Cloudflare)."
+  },
+  {
+   "id": "manab-zamin",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Manab Zamin",
+   "nameBn": "মানবজমিন",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://mzamin.com/",
+   "hosts": [
+    "mzamin.com"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 1,
+    "googleItems": 100
+   }
+  },
+  {
+   "id": "jugantor",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Jugantor",
+   "nameBn": "যুগান্তর",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://www.jugantor.com/",
+   "hosts": [
+    "jugantor.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.jugantor.com/news_sitemap.xml",
+    "code": "200",
+    "items": 500,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 500,
+    "sampleLinks": [
+     "https://www.jugantor.com/international/1191155",
+     "https://www.jugantor.com/country-news/1191154"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.jugantor.com/international/1191155",
+    "code": "403",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": true
+   },
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   },
+   "note": "News sitemap works; article pages return 403."
+  },
+  {
+   "id": "ittefaq",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "The Daily Ittefaq",
+   "nameBn": "ইত্তেফাক",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://www.ittefaq.com.bd/",
+   "hosts": [
+    "ittefaq.com.bd"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.ittefaq.com.bd/feed/",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 348,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": [
+     "https://www.ittefaq.com.bd/823399/%E0%A6%AB%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%AA%E0%A7%81%E0%A6%B0-%E0%A6%95%E0%A7%8B%E0%A6%A4%E0%A7%8B%E0%A7%9F%E0%A6%BE%E0%A6%B2%E0%A6%BF-%E0%A6%A5%E0%A6%BE%E0%A6%A8%E0%A6%BE-%E0%A6%B2%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AF-%E0%A6%95%E0%A6%B0%E0%A7%87-%E0%A6%95%E0%A6%95%E0%A6%9F%E0%A7%87%E0%A6%B2-%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%AA",
+     "https://www.ittefaq.com.bd/823398/%E0%A6%AC%E0%A7%88%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%95-%E0%A6%A7%E0%A6%B0%E0%A7%8D%E0%A6%B7%E0%A6%A3%E0%A7%87-%E0%A6%85%E0%A6%AA%E0%A6%B0%E0%A6%BE%E0%A6%A7-%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A7%87-%E0%A6%A8%E0%A6%BE"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.ittefaq.com.bd/823398/%E0%A6%AC%E0%A7%88%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%95-%E0%A6%A7%E0%A6%B0%E0%A7%8D%E0%A6%B7%E0%A6%A3%E0%A7%87-%E0%A6%85%E0%A6%AA%E0%A6%B0%E0%A6%BE%E0%A6%A7-%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A7%87-%E0%A6%A8%E0%A6%BE",
+    "code": "200",
+    "textChars": 4006,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "kaler-kantho",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Kaler Kantho",
+   "nameBn": "কালের কণ্ঠ",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://www.kalerkantho.com/",
+   "hosts": [
+    "kalerkantho.com"
+   ],
+   "homeCode": "403",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 0,
+    "googleItems": 100
+   },
+   "note": "Cloudflare bot protection (Access denied)."
+  },
+  {
+   "id": "news24",
+   "group": "bd-bangla",
+   "kind": "tv",
+   "name": "News24",
+   "nameBn": "নিউজ২৪",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.news24bd.tv/",
+   "hosts": [
+    "news24bd.tv"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.news24bd.tv/rss.xml",
+    "code": "200",
+    "items": 55,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 55,
+    "sampleLinks": [
+     "https://www.news24bd.tv/details/308538",
+     "https://www.news24bd.tv/details/308537"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.news24bd.tv/details/308538",
+    "code": "200",
+    "textChars": 729,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   },
+   "note": "Feed works; article page had little text in <p> tags."
+  },
+  {
+   "id": "bangladesh-pratidin",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Bangladesh Pratidin",
+   "nameBn": "বাংলাদেশ প্রতিদিন",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://www.bd-pratidin.com/",
+   "hosts": [
+    "bd-pratidin.com"
+   ],
+   "homeCode": "403",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 0,
+    "googleItems": 100
+   },
+   "note": "Cloudflare bot protection; its RSS URL also returns 403."
+  },
+  {
+   "id": "bangla-news-24",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "BanglaNews24",
+   "nameBn": "বাংলানিউজ২৪",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.banglanews24.com/",
+   "hosts": [
+    "banglanews24.com"
+   ],
+   "homeCode": "403",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   },
+   "note": "Cloudflare bot protection."
+  },
+  {
+   "id": "samakal",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Samakal",
+   "nameBn": "সমকাল",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://samakal.com/",
+   "hosts": [
+    "samakal.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://samakal.com/rss",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 100,
+    "avgFullHtmlChars": 2611,
+    "avgSummaryChars": 2621,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": [
+     "https://samakal.com/bangladesh/article/385474/%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6-%E0%A6%B9%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AB%E0%A7%87%E0%A6%B0-%E0%A7%A8%E0%A7%A6%E0%A6%A4%E0%A6%AE-%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%AC%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%95%E0%A7%80-%E0%A6%86%E0%A6%9C",
+     "https://samakal.com/bangladesh/article/385473/%E0%A6%8F%E0%A6%B2%E0%A6%8F%E0%A6%A8%E0%A6%9C%E0%A6%BF-%E0%A6%86%E0%A6%AE%E0%A6%A6%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%E0%A6%87-%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87-%E0%A6%B2%E0%A6%BE%E0%A6%97%E0%A6%A4%E0%A7%87-%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87-%E0%A7%A8%E0%A7%AB-%E0%A7%AE-%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BF%E0%A7%9F%E0%A6%A8-%E0%A6%A1%E0%A6%B2%E0%A6%BE%E0%A6%B0"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://samakal.com/bangladesh/article/385473/%E0%A6%8F%E0%A6%B2%E0%A6%8F%E0%A6%A8%E0%A6%9C%E0%A6%BF-%E0%A6%86%E0%A6%AE%E0%A6%A6%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%E0%A6%87-%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87-%E0%A6%B2%E0%A6%BE%E0%A6%97%E0%A6%A4%E0%A7%87-%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87-%E0%A7%A8%E0%A7%AB-%E0%A7%AE-%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A6%BF%E0%A7%9F%E0%A6%A8-%E0%A6%A1%E0%A6%B2%E0%A6%BE%E0%A6%B0",
+    "code": "200",
+    "textChars": 3203,
+    "jsonLdArticleBodyChars": 161,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "inqilab",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Daily Inqilab",
+   "nameBn": "ইনকিলাব",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.dailyinqilab.com/",
+   "hosts": [
+    "dailyinqilab.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.dailyinqilab.com/news-sitemap.xml",
+    "code": "200",
+    "items": 1000,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 1000,
+    "sampleLinks": [
+     "https://dailyinqilab.com/sports/cricket/968102",
+     "https://dailyinqilab.com/bangladesh/news/968101"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://dailyinqilab.com/sports/cricket/968102",
+    "code": "200",
+    "textChars": 3783,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "kalbela",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Kalbela",
+   "nameBn": "কালবেলা",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.kalbela.com/",
+   "hosts": [
+    "kalbela.com"
+   ],
+   "homeCode": "403",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   },
+   "note": "Cloudflare bot protection."
+  },
+  {
+   "id": "naya-diganta",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Naya Diganta",
+   "nameBn": "নয়াদিগন্ত",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.dailynayadiganta.com/",
+   "hosts": [
+    "dailynayadiganta.com"
+   ],
+   "homeCode": "000",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   },
+   "note": "Homepage unreachable from Dhaka. Aggregator links resolve to the site."
+  },
+  {
+   "id": "ajker-patrika",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Ajker Patrika",
+   "nameBn": "আজকের পত্রিকা",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.ajkerpatrika.com/",
+   "hosts": [
+    "ajkerpatrika.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.ajkerpatrika.com/feed",
+    "code": "200",
+    "items": 20,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 218,
+    "itemsWithImage": 20,
+    "datedItems": 20,
+    "sampleLinks": [
+     "https://www.ajkerpatrika.com/sports/football/ajplxgotyz3wi",
+     "https://www.ajkerpatrika.com/national/ajp3xqczjf709"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.ajkerpatrika.com/national/ajp3xqczjf709",
+    "code": "200",
+    "textChars": 3813,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "bangla-tribune",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "Bangla Tribune",
+   "nameBn": "বাংলা ট্রিবিউন",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.banglatribune.com/",
+   "hosts": [
+    "banglatribune.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.banglatribune.com/feed/",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 347,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": [
+     "https://www.banglatribune.com/country/sylhet/983752/%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A7%87%E0%A6%9F%E0%A7%87-%E0%A6%8F%E0%A6%AE%E0%A6%AA%E0%A6%BF-%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B0-%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%A4%E0%A7%87-%E0%A6%AA%E0%A7%87%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%B2-%E0%A6%AC%E0%A7%8B%E0%A6%AE%E0%A6%BE-%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%AA",
+     "https://www.banglatribune.com/country/dhaka/983751/%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%87-%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%95-%E0%A6%95%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A6%B0%E0%A6%95%E0%A7%87-%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%AB%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%B0-%E0%A6%8F%E0%A6%95-%E0%A6%A6%E0%A6%BF%E0%A6%A8-%E0%A6%AA%E0%A6%B0"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.banglatribune.com/country/dhaka/983751/%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%87-%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%95-%E0%A6%95%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%B2%E0%A6%B0%E0%A6%95%E0%A7%87-%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%AB%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%B0-%E0%A6%8F%E0%A6%95-%E0%A6%A6%E0%A6%BF%E0%A6%A8-%E0%A6%AA%E0%A6%B0",
+    "code": "200",
+    "textChars": 1522,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "amader-shomoy",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Amader Shomoy",
+   "nameBn": "আমাদের সময়",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.dainikamadershomoy.com/",
+   "hosts": [
+    "amadershomoy.com",
+    "dainikamadershomoy.com"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   },
+   "note": "Two domains (dainikamadershomoy.com, amadershomoy.com); neither reachable from Dhaka."
+  },
+  {
+   "id": "desh-rupantor",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Desh Rupantor",
+   "nameBn": "দেশ রূপান্তর",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.deshrupantor.com/",
+   "hosts": [
+    "deshrupantor.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.deshrupantor.com/feed/",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 310,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": [
+     "https://www.deshrupantor.com/738514/%E0%A6%AE%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A7%8B%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%B0-%E0%A6%87%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A7%87-%E0%A6%B2%E0%A7%81%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8B-%E0%A6%87%E0%A7%9F%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B9-%E0%A6%9A%E0%A6%BE%E0%A6%B2%E0%A6%95-%E0%A6%86%E0%A6%9F%E0%A6%95",
+     "https://www.deshrupantor.com/738513/%E0%A6%A8%E0%A7%9C%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A7%87-%E0%A6%97%E0%A6%B0%E0%A7%81%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A7%80-%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%B2%E0%A6%BF-%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A7%87-%E0%A6%AA%E0%A7%9C%E0%A7%87-%E0%A6%9A%E0%A6%BE%E0%A6%B2%E0%A6%95-%E0%A6%A8%E0%A6%BF%E0%A6%B9%E0%A6%A4"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.deshrupantor.com/738514/%E0%A6%AE%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A7%8B%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%B0-%E0%A6%87%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A7%87-%E0%A6%B2%E0%A7%81%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8B-%E0%A6%87%E0%A7%9F%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%B9-%E0%A6%9A%E0%A6%BE%E0%A6%B2%E0%A6%95-%E0%A6%86%E0%A6%9F%E0%A6%95",
+    "code": "200",
+    "textChars": 1153,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "kishoralo",
+   "group": "bd-bangla",
+   "kind": "magazine",
+   "name": "Kishor Alo",
+   "nameBn": "কিশোর আলো",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://kishoralo.com/",
+   "hosts": [
+    "kishoralo.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.kishoralo.com/stories.rss",
+    "code": "200",
+    "items": 69,
+    "itemsWithFullHtml": 69,
+    "avgFullHtmlChars": 3156,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 69,
+    "datedItems": 69,
+    "sampleLinks": [
+     "https://www.kishoralo.com/feature/qb7mofqgzi"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.kishoralo.com/feature/qb7mofqgzi",
+    "code": "200",
+    "textChars": 2099,
+    "jsonLdArticleBodyChars": 2174,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "protidiner-bangladesh",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "Protidiner Bangladesh",
+   "nameBn": "প্রতিদিনের বাংলাদেশ",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.protidinerbangladesh.com/",
+   "hosts": [
+    "protidinerbangladesh.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://protidinerbangladesh.com/news_sitemap.xml",
+    "code": "200",
+    "items": 500,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 500,
+    "sampleLinks": [
+     "https://protidinerbangladesh.com/country/189534",
+     "https://protidinerbangladesh.com/national/189533"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://protidinerbangladesh.com/national/189533",
+    "code": "200",
+    "textChars": 7764,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "bd24live",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "BD24Live",
+   "nameBn": null,
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.bd24live.com/",
+   "hosts": [
+    "bd24live.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.bd24live.com/feed/",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 10,
+    "avgFullHtmlChars": 2355,
+    "avgSummaryChars": 258,
+    "itemsWithImage": 0,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://www.bd24live.com/education-system-destroyed-in-the-past-prime-minister/",
+     "https://www.bd24live.com/120-platoons-of-bgb-deployed-in-7-districts-including-dhaka/"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.bd24live.com/120-platoons-of-bgb-deployed-in-7-districts-including-dhaka/",
+    "code": "200",
+    "textChars": 1728,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "bhorer-kagoj",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Bhorer Kagoj",
+   "nameBn": "ভোরের কাগজ",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.bhorerkagoj.net/",
+   "hosts": [
+    "bhorerkagoj.net"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.bhorerkagoj.net/news_sitemap.xml",
+    "code": "200",
+    "items": 67,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 67,
+    "sampleLinks": [
+     "https://www.bhorerkagoj.net/barisal/804344",
+     "https://www.bhorerkagoj.net/rangpur/804343"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.bhorerkagoj.net/rangpur/804343",
+    "code": "200",
+    "textChars": 4469,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "sarabangla",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "Sarabangla",
+   "nameBn": "সারাবাংলা",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.sarabangla.net/",
+   "hosts": [
+    "sarabangla.net"
+   ],
+   "homeCode": "525",
+   "feed": {
+    "kind": "rss",
+    "url": "https://sarabangla.net/feed",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 10,
+    "avgFullHtmlChars": 3026,
+    "avgSummaryChars": 448,
+    "itemsWithImage": 10,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://sarabangla.net/news/post-1226738/",
+     "https://sarabangla.net/news/post-1226732/"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://sarabangla.net/news/post-1226738/",
+    "code": "200",
+    "textChars": 4222,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   },
+   "note": "Homepage failed (SSL 525) but the feed and article pages work on sarabangla.net."
+  },
+  {
+   "id": "amar-sangbad",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "Amar Sangbad",
+   "nameBn": "আমার সংবাদ",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.amarsangbad.com/",
+   "hosts": [
+    "amarsangbad.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.amarsangbad.com/sitemaps/news-sitemap.xml",
+    "code": "200",
+    "items": 50,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 50,
+    "sampleLinks": [
+     "https://www.amarsangbad.com/country/news/366191",
+     "https://www.amarsangbad.com/country/news/366190"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.amarsangbad.com/country/news/366191",
+    "code": "200",
+    "textChars": 1986,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "orthosongbad",
+   "group": "bd-bangla",
+   "kind": "magazine",
+   "name": "Orthosongbad",
+   "nameBn": "অর্থসংবাদ",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.orthosongbad.com/",
+   "hosts": [
+    "orthosongbad.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://orthosongbad.com/feed/",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 412,
+    "itemsWithImage": 0,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://orthosongbad.com/428757/%e0%a6%85%e0%a6%a8%e0%a6%bf%e0%a6%af%e0%a6%bc%e0%a6%ae-%e0%a6%a6%e0%a7%81%e0%a6%b0%e0%a7%8d%e0%a6%a8%e0%a7%80%e0%a6%a4%e0%a6%bf%e0%a6%a4%e0%a7%87-%e0%a6%a6%e0%a7%81%e0%a6%b0%e0%a7%8d%e0%a6%ac%e0%a6%b2/",
+     "https://orthosongbad.com/428760/%e0%a6%85%e0%a6%b2%e0%a6%bf%e0%a6%97%e0%a6%be%e0%a6%b0%e0%a7%8d%e0%a6%95%e0%a6%bf%e0%a6%95-%e0%a6%ac%e0%a7%8d%e0%a6%af%e0%a6%ac%e0%a6%b8%e0%a7%8d%e0%a6%a5%e0%a6%be%e0%a6%af%e0%a6%bc-%e0%a6%a7%e0%a7%8d/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://orthosongbad.com/428760/%e0%a6%85%e0%a6%b2%e0%a6%bf%e0%a6%97%e0%a6%be%e0%a6%b0%e0%a7%8d%e0%a6%95%e0%a6%bf%e0%a6%95-%e0%a6%ac%e0%a7%8d%e0%a6%af%e0%a6%ac%e0%a6%b8%e0%a7%8d%e0%a6%a5%e0%a6%be%e0%a6%af%e0%a6%bc-%e0%a6%a7%e0%a7%8d/",
+    "code": "200",
+    "textChars": 21490,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "dainik-bangla",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Dainik Bangla",
+   "nameBn": "দৈনিক বাংলা",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.dainikbangla.com.bd/",
+   "hosts": [
+    "dainikbangla.com.bd"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.dainikbangla.com.bd/news-sitemap.xml",
+    "code": "200",
+    "items": 139,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 139,
+    "sampleLinks": [
+     "https://www.dainikbangla.com.bd/law-courts/90190/",
+     "https://www.dainikbangla.com.bd/national/90191/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.dainikbangla.com.bd/national/90191/",
+    "code": "200",
+    "textChars": 32167,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "daily-bangladesh",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "Daily Bangladesh",
+   "nameBn": "ডেইলি বাংলাদেশ",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.daily-bangladesh.com/",
+   "hosts": [
+    "daily-bangladesh.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.daily-bangladesh.com/rss",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 10,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://daily-bangladesh.com/country/543314",
+     "https://daily-bangladesh.com/national/543313"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://daily-bangladesh.com/country/543314",
+    "code": "200",
+    "textChars": 3468,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "janakantha",
+   "group": "bd-bangla",
+   "kind": "daily",
+   "name": "Daily Janakantha",
+   "nameBn": "জনকণ্ঠ",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.dailyjanakantha.com/",
+   "hosts": [
+    "dailyjanakantha.com"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 0,
+    "googleItems": 0
+   },
+   "note": "Homepage loads (headless Chrome) but advertises no feed; no aggregator coverage."
+  },
+  {
+   "id": "bonik-barta",
+   "group": "bd-bangla",
+   "kind": "magazine",
+   "name": "Bonik Barta",
+   "nameBn": "বণিক বার্তা",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://bonikbarta.net/",
+   "hosts": [
+    "bonikbarta.net"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 0,
+    "googleItems": 0
+   },
+   "note": "Homepage loads (headless Chrome) but advertises no feed; no aggregator coverage."
+  },
+  {
+   "id": "barta24",
+   "group": "bd-bangla",
+   "kind": "online",
+   "name": "Barta24",
+   "nameBn": "বার্তা২৪",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.barta24.com/",
+   "hosts": [
+    "barta24.com"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "note": "Homepage loads (headless Chrome) but advertises no feed; no aggregator coverage."
+  },
+  {
+   "id": "rtv",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "RTV",
+   "nameBn": "আরটিভি",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://rtvonline.com/",
+   "hosts": [
+    "rtvonline.com"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   }
+  },
+  {
+   "id": "channel-24",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "Channel 24",
+   "nameBn": "চ্যানেল ২৪",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.channel24bd.tv/",
+   "hosts": [
+    "channel24bd.tv"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.channel24bd.tv/news-sitemap.xml",
+    "code": "200",
+    "items": 500,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 500,
+    "sampleLinks": [
+     "https://www.channel24bd.tv/countries/article/361679/সাবেক-তথ্যমন্ত্রী-হাছান-মাহমুদের-চাচাতো-ভাই-গ্রেপ্তার",
+     "https://www.channel24bd.tv/politics/article/361678/বন্দী-মায়ের-কাছে-পৌঁছাল-সন্তানের-মৃত্যুর-খবর-শেষ-দেখার-ব্যবস্থা-কারাফটকে"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.channel24bd.tv/countries/article/361679/সাবেক-তথ্যমন্ত্রী-হাছান-মাহমুদের-চাচাতো-ভাই-গ্রেপ্তার",
+    "code": "200",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   },
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   },
+   "note": "News sitemap works; article page is client-rendered (no text in HTML)."
+  },
+  {
+   "id": "ntv",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "NTV",
+   "nameBn": "এনটিভি",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.ntvbd.com/",
+   "hosts": [
+    "ntvbd.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.ntvbd.com/rss.xml",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 3210,
+    "itemsWithImage": 0,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://www.ntvbd.com/video/off-the-record/sports-talk/sports-talks/sports-talk-ep-1",
+     "https://www.ntvbd.com/video/off-the-record/sports-talk/sports-talks"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.ntvbd.com/video/off-the-record/sports-talk/sports-talks/sports-talk-ep-1",
+    "code": "200",
+    "textChars": 114,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   },
+   "note": "Feed has only 10 items but ~3,200-character summaries."
+  },
+  {
+   "id": "ekattor-tv",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "Ekattor TV",
+   "nameBn": "একাত্তর টিভি",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.ekattor.tv/",
+   "hosts": [
+    "ekattor.tv"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://ekattor.tv/feed/",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 217,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": [
+     "https://ekattor.tv/international/europe/98622/%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%81%E0%A6%B2%E0%A7%87-%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A6%95%E0%A6%BE-%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AC-%E0%A6%A8%E0%A6%BF%E0%A6%B7%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B0-%E0%A6%86%E0%A6%87%E0%A6%A8-%E0%A6%AA%E0%A6%BE%E0%A6%B8-%E0%A6%95%E0%A6%B0%E0%A6%B2%E0%A7%8B-%E0%A6%87%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%BF",
+     "https://ekattor.tv/international/america/98621/%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A7%87%E0%A6%B0-%E0%A6%A6%E0%A7%82%E0%A6%A4%E0%A6%95%E0%A7%87-%E0%A6%AC%E0%A6%B9%E0%A6%BF%E0%A6%B7%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%B0-%E0%A6%A6%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%A4%E0%A7%87-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A7%9F-%E0%A6%A4%E0%A6%BF%E0%A6%A8-%E0%A6%B2%E0%A6%BE%E0%A6%96"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://ekattor.tv/international/europe/98622/%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%81%E0%A6%B2%E0%A7%87-%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A6%95%E0%A6%BE-%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AC-%E0%A6%A8%E0%A6%BF%E0%A6%B7%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B0-%E0%A6%86%E0%A6%87%E0%A6%A8-%E0%A6%AA%E0%A6%BE%E0%A6%B8-%E0%A6%95%E0%A6%B0%E0%A6%B2%E0%A7%8B-%E0%A6%87%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%BF",
+    "code": "200",
+    "textChars": 2129,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "ekushey-tv",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "Ekushey TV",
+   "nameBn": "একুশে টিভি",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.ekushey-tv.com/",
+   "hosts": [
+    "ekushey-tv.com"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   }
+  },
+  {
+   "id": "channel-i",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "Channel i",
+   "nameBn": "চ্যানেল আই",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.channelionline.com/",
+   "hosts": [
+    "channelionline.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.channelionline.com/rss.xml",
+    "code": "200",
+    "items": 30,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 30,
+    "sampleLinks": [
+     "https://www.channelionline.com/trump-new-tariff-policy-china/",
+     "https://www.channelionline.com/home-minister-visits-injured-bgb-members/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.channelionline.com/home-minister-visits-injured-bgb-members/",
+    "code": "200",
+    "textChars": 1922,
+    "jsonLdArticleBodyChars": 1561,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "dbc-news",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "DBC News",
+   "nameBn": "ডিবিসি নিউজ",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://dbcnews.tv/",
+   "hosts": [
+    "dbcnews.tv"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 0,
+    "googleItems": 100
+   },
+   "note": "Reachable, no feed; Google News returned 100 items, Bing 0."
+  },
+  {
+   "id": "desh-tv",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "Desh TV",
+   "nameBn": "দেশ টিভি",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.desh.tv/",
+   "hosts": [
+    "desh.tv"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.desh.tv/sitemap/news-sitemap.xml",
+    "code": "200",
+    "items": 157,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 157,
+    "sampleLinks": [
+     "https://www.desh.tv/sports/107519/আর্জেন্টিনা ফুটবল ফেডারেশনকে মেসির আইনি নোটিশ",
+     "https://www.desh.tv/national/107518/ফ্যাসিবাদ আমলে শিক্ষাব্যবস্থাকে ধ্বংস করা হয়েছে: প্রধানমন্ত্রী"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.desh.tv/sports/107519/আর্জেন্টিনা ফুটবল ফেডারেশনকে মেসির আইনি নোটিশ",
+    "code": "000",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "somoy-tv",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "Somoy TV",
+   "nameBn": "সময় টিভি",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.somoynews.tv/",
+   "hosts": [
+    "somoynews.tv"
+   ],
+   "homeCode": "403",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 0,
+    "googleItems": 1
+   },
+   "note": "Cloudflare-protected; Google News returned 1 item, Bing 0."
+  },
+  {
+   "id": "jamuna-tv",
+   "group": "bd-tv",
+   "kind": "tv",
+   "name": "Jamuna TV",
+   "nameBn": "যমুনা টিভি",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://jamuna.tv/",
+   "hosts": [
+    "jamuna.tv",
+    "jamunatelevision.com"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 0,
+    "googleItems": 0
+   },
+   "note": "jamuna.tv sits behind Cloudflare; jamunatelevision.com loads but advertises no feed."
+  },
+  {
+   "id": "daily-star",
+   "group": "bd-english",
+   "kind": "daily",
+   "name": "The Daily Star",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.thedailystar.net/",
+   "hosts": [
+    "thedailystar.net"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.thedailystar.net/frontpage/rss.xml",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 148,
+    "itemsWithImage": 0,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://www.thedailystar.net/youth/education/campus/news/cu-admin-identifies-2-molesters-3076956",
+     "https://www.thedailystar.net/rohingya-influx/news/rohingya-genocide-case-proceed-3076971"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.thedailystar.net/rohingya-influx/news/rohingya-genocide-case-proceed-3076971",
+    "code": "200",
+    "textChars": 2427,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "business-standard",
+   "group": "bd-english",
+   "kind": "daily",
+   "name": "The Business Standard",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.tbsnews.net/",
+   "hosts": [
+    "tbsnews.net"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.tbsnews.net/rss.xml",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 5845,
+    "itemsWithImage": 0,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://www.tbsnews.net/economy/bazaar/commodities-continue-be-dearer-328855",
+     "https://www.tbsnews.net/sports/mithun-mushfiqur-fifties-guide-tigers-win-warm"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.tbsnews.net/economy/bazaar/commodities-continue-be-dearer-328855",
+    "code": "200",
+    "textChars": 3919,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "dhaka-tribune",
+   "group": "bd-english",
+   "kind": "daily",
+   "name": "Dhaka Tribune",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.dhakatribune.com/",
+   "hosts": [
+    "dhakatribune.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.dhakatribune.com/feed/",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 127,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": [
+     "https://www.dhakatribune.com/bangladesh/425961/normalcy-returns-to-savar-ashulia-industrial-belt",
+     "https://www.dhakatribune.com/opinion/editorial/425963/a-dangerous-regression"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.dhakatribune.com/opinion/editorial/425963/a-dangerous-regression",
+    "code": "200",
+    "textChars": 1809,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "financial-express",
+   "group": "bd-english",
+   "kind": "daily",
+   "name": "The Financial Express",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://thefinancialexpress.com.bd/",
+   "hosts": [
+    "thefinancialexpress.com.bd"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   }
+  },
+  {
+   "id": "new-age",
+   "group": "bd-english",
+   "kind": "daily",
+   "name": "New Age",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.newagebd.net/",
+   "hosts": [
+    "newagebd.net"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 2
+   }
+  },
+  {
+   "id": "daily-observer",
+   "group": "bd-english",
+   "kind": "daily",
+   "name": "The Daily Observer",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.observerbd.com/",
+   "hosts": [
+    "observerbd.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.observerbd.com/rss",
+    "code": "200",
+    "items": 15,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 15,
+    "datedItems": 15,
+    "sampleLinks": [
+     "https://observerbd.com/news/609461",
+     "https://observerbd.com/news/609460"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://observerbd.com/news/609461",
+    "code": "200",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   },
+   "note": "Feed works; article page returned no text."
+  },
+  {
+   "id": "daily-sun",
+   "group": "bd-english",
+   "kind": "daily",
+   "name": "Daily Sun",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.daily-sun.com/",
+   "hosts": [
+    "daily-sun.com"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 58
+   }
+  },
+  {
+   "id": "bss",
+   "group": "bd-english",
+   "kind": "agency",
+   "name": "BSS",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.bssnews.net/",
+   "hosts": [
+    "bssnews.net"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   }
+  },
+  {
+   "id": "unb",
+   "group": "bd-english",
+   "kind": "agency",
+   "name": "UNB",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.unb.com.bd/",
+   "hosts": [
+    "unb.com.bd"
+   ],
+   "homeCode": "200",
+   "reader": "external",
+   "aggregatorCoverage": {
+    "bingItems": 12,
+    "googleItems": 100
+   }
+  },
+  {
+   "id": "bbc-bangla",
+   "group": "bn-intl",
+   "kind": "international",
+   "name": "BBC Bangla",
+   "nameBn": "বিবিসি বাংলা",
+   "lang": "bn",
+   "tier": 1,
+   "website": "https://www.bbc.com/bengali",
+   "hosts": [
+    "bbc.co.uk",
+    "bbc.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://feeds.bbci.co.uk/bengali/rss.xml",
+    "code": "200",
+    "items": 13,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 13,
+    "datedItems": 13,
+    "sampleLinks": [
+     "https://www.bbc.com/bengali/articles/c6kgde905zeeo?at_medium=RSS&at_campaign=rss",
+     "https://www.bbc.com/bengali/articles/c6y80r9m433mo?at_medium=RSS&at_campaign=rss"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.bbc.com/bengali/articles/c6kgde905zeeo?at_medium=RSS&at_campaign=rss",
+    "code": "200",
+    "textChars": 5971,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   },
+   "note": "Article page verified on bbc.com; bbc.co.uk is allowed too because BBC News feeds link there."
+  },
+  {
+   "id": "dw-bangla",
+   "group": "bn-intl",
+   "kind": "international",
+   "name": "DW Bangla",
+   "nameBn": "ডয়চে ভেলে বাংলা",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.dw.com/bn/",
+   "hosts": [
+    "dw.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.dw.com/de/news-sitemap.xml",
+    "code": "200",
+    "items": 25,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 25,
+    "sampleLinks": [
+     "https://www.dw.com/de/citro%C3%ABn-fabrik-wird-zum-kunstmuseum-in-br%C3%BCssel-er%C3%B6ffnet-das-mit-spannung-erwartete-kanal-centre-pompidou/a-80075866",
+     "https://www.dw.com/de/der-generationenvertrag-sicherte-jahrzehnte-lang-die-rente-nun-bringen-alterung-und-niedrige-geburtenzahlen-das-system-an-grenzen/a-80072457"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.dw.com/de/der-generationenvertrag-sicherte-jahrzehnte-lang-die-rente-nun-bringen-alterung-und-niedrige-geburtenzahlen-das-system-an-grenzen/a-80072457",
+    "code": "200",
+    "textChars": 7046,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "voa-bangla",
+   "group": "bn-intl",
+   "kind": "international",
+   "name": "VOA Bangla",
+   "nameBn": "ভিওএ বাংলা",
+   "lang": "bn",
+   "tier": 0,
+   "website": "https://www.voabangla.com/",
+   "hosts": [
+    "voabangla.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.voabangla.com/api/",
+    "code": "200",
+    "items": 20,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 199,
+    "itemsWithImage": 20,
+    "datedItems": 20,
+    "sampleLinks": [
+     "https://www.voabangla.com/a/8012002.html",
+     "https://www.voabangla.com/a/8010170.html"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.voabangla.com/a/8012002.html",
+    "code": "200",
+    "textChars": 74,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   },
+   "note": "Feed works; article page returned no text (client-rendered or bot-gated)."
+  },
+  {
+   "id": "bbc",
+   "group": "intl",
+   "kind": "international",
+   "name": "BBC News",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.bbc.com/news",
+   "hosts": [
+    "bbc.co.uk",
+    "bbc.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://feeds.bbci.co.uk/news/rss.xml",
+    "code": "200",
+    "items": 34,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 34,
+    "datedItems": 34,
+    "sampleLinks": []
+   },
+   "reader": "external",
+   "note": "Article page not tested: feed links point to bbc.co.uk while the homepage is bbc.com."
+  },
+  {
+   "id": "cnn",
+   "group": "intl",
+   "kind": "international",
+   "name": "CNN",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.cnn.com/",
+   "hosts": [
+    "cnn.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "http://rss.cnn.com/rss/cnn_topstories.rss",
+    "code": "200",
+    "items": 69,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 69,
+    "datedItems": 53,
+    "sampleLinks": [
+     "https://www.cnn.com/business/live-news/fox-news-dominion-trial-04-18-23/index.html",
+     "https://www.cnn.com/business/live-news/fox-news-dominion-trial-04-18-23/h_8d51e3ae2714edaa0dace837305d03b8"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.cnn.com/business/live-news/fox-news-dominion-trial-04-18-23/index.html",
+    "code": "200",
+    "textChars": 13778,
+    "jsonLdArticleBodyChars": 3337,
+    "challengePage": false
+   },
+   "note": "Feed URL is http (https did not resolve from Dhaka). CNN is metered in some regions."
+  },
+  {
+   "id": "nytimes",
+   "group": "intl",
+   "kind": "international",
+   "name": "The New York Times",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.nytimes.com/",
+   "hosts": [
+    "nytimes.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "rss",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+    "code": "200",
+    "items": 17,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 121,
+    "itemsWithImage": 15,
+    "datedItems": 17,
+    "sampleLinks": [
+     "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html",
+     "https://www.nytimes.com/2026/11/28/us/politics/trump-china-critics-nvidia.html"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html",
+    "code": "403",
+    "textChars": 36,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": true
+   }
+  },
+  {
+   "id": "the-guardian",
+   "group": "intl",
+   "kind": "international",
+   "name": "The Guardian",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.theguardian.com/",
+   "hosts": [
+    "theguardian.com"
+   ],
+   "homeCode": "403",
+   "reader": "external",
+   "note": "Feed and homepage returned 403 from Dhaka. Re-test from Vercel."
+  },
+  {
+   "id": "reuters",
+   "group": "intl",
+   "kind": "international",
+   "name": "Reuters",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.reuters.com/",
+   "hosts": [
+    "reuters.com"
+   ],
+   "homeCode": "401",
+   "reader": "external",
+   "note": "No feed found; homepage returned 401. Include only via an aggregator, or drop."
+  },
+  {
+   "id": "al-jazeera",
+   "group": "intl",
+   "kind": "international",
+   "name": "Al Jazeera",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 1,
+   "website": "https://www.aljazeera.com/",
+   "hosts": [
+    "aljazeera.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "code": "200",
+    "items": 25,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 25,
+    "sampleLinks": [
+     "https://www.aljazeera.com/opinions/2026/11/28/trumps-tariffs-have-become-americas-new-normal?traffic_source=rss",
+     "https://www.aljazeera.com/opinions/2026/11/28/elon-musk-can-afford-a-little-maga-amnesia?traffic_source=rss"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.aljazeera.com/opinions/2026/11/28/trumps-tariffs-have-become-americas-new-normal?traffic_source=rss",
+    "code": "200",
+    "textChars": 7190,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "time",
+   "group": "intl",
+   "kind": "international",
+   "name": "TIME",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://time.com/",
+   "hosts": [
+    "time.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://time.com/feed/",
+    "code": "200",
+    "items": 25,
+    "itemsWithFullHtml": 25,
+    "avgFullHtmlChars": 7155,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 25,
+    "datedItems": 25,
+    "sampleLinks": [
+     "https://time.com/article/2026/11/27/russian-exclave-kaliningrad-threat-nato-tensions-ukraine-war/",
+     "https://time.com/article/2026/11/27/denis-villeneuve-dune-part-three-james-bond/"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://time.com/article/2026/11/27/russian-exclave-kaliningrad-threat-nato-tensions-ukraine-war/",
+    "code": "200",
+    "textChars": 8367,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "axios",
+   "group": "intl",
+   "kind": "international",
+   "name": "Axios",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.axios.com/",
+   "hosts": [
+    "axios.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "rss",
+    "url": "https://api.axios.com/feed/",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 100,
+    "avgFullHtmlChars": 2844,
+    "avgSummaryChars": 4132,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": [
+     "https://www.axios.com/2026/11/27/vance-rubio-trump-downside-2028",
+     "https://www.axios.com/2026/11/27/consumer-spending-cheap-retail"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.axios.com/2026/11/27/vance-rubio-trump-downside-2028",
+    "code": "403",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": true
+   }
+  },
+  {
+   "id": "fox-news",
+   "group": "intl",
+   "kind": "international",
+   "name": "Fox News",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.foxnews.com/",
+   "hosts": [
+    "foxnews.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+    "code": "200",
+    "items": 25,
+    "itemsWithFullHtml": 25,
+    "avgFullHtmlChars": 4965,
+    "avgSummaryChars": 131,
+    "itemsWithImage": 25,
+    "datedItems": 25,
+    "sampleLinks": [
+     "https://www.foxnews.com/outkick-sports/arch-manning-longhorns-avoid-scare-against-texas-am-punch-ticket-sec-championship-game",
+     "https://www.foxnews.com/outkick-sports/former-sec-head-coach-landed-group-5-abruptly-steps-down-underwhelming-five-year-run"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.foxnews.com/outkick-sports/former-sec-head-coach-landed-group-5-abruptly-steps-down-underwhelming-five-year-run",
+    "code": "200",
+    "textChars": 3435,
+    "jsonLdArticleBodyChars": 2163,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "npr",
+   "group": "intl",
+   "kind": "international",
+   "name": "NPR",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.npr.org/",
+   "hosts": [
+    "npr.org"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://feeds.npr.org/1002/rss.xml",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 10,
+    "avgFullHtmlChars": 188,
+    "avgSummaryChars": 151,
+    "itemsWithImage": 10,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://www.npr.org/2026/11/27/nx-s1-6010507/avengers-doomsday-dune-part-three-artificial-jumanji-the-debut-movies-in-theaters",
+     "https://www.npr.org/2026/11/27/nx-s1-6055559/gerard-depardieu-trial-rape-france"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.npr.org/2026/11/27/nx-s1-6010507/avengers-doomsday-dune-part-three-artificial-jumanji-the-debut-movies-in-theaters",
+    "code": "200",
+    "textChars": 5340,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "independent-uk",
+   "group": "intl",
+   "kind": "international",
+   "name": "The Independent",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.independent.co.uk/",
+   "hosts": [
+    "independent.co.uk"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.independent.co.uk/asia/rss",
+    "code": "200",
+    "items": 7,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 91,
+    "itemsWithImage": 7,
+    "datedItems": 7,
+    "sampleLinks": [
+     "https://www.independent.co.uk/asia/india/noida-cyberfraud-scam-centre-malaysia-indonesia-b3093117.html",
+     "https://www.independent.co.uk/asia/east-asia/binance-hack-north-korea-crypto-laundering-thorchain-b3092882.html"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.independent.co.uk/asia/east-asia/binance-hack-north-korea-crypto-laundering-thorchain-b3092882.html",
+    "code": "200",
+    "textChars": 4068,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "dw",
+   "group": "intl",
+   "kind": "international",
+   "name": "DW",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.dw.com/en/",
+   "hosts": [
+    "dw.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://rss.dw.com/rdf/rss-en-world",
+    "code": "200",
+    "items": 11,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 171,
+    "itemsWithImage": 0,
+    "datedItems": 11,
+    "sampleLinks": [
+     "https://www.dw.com/en/indian-workers-fill-germany-s-labor-gaps-but-face-hurdles-and-risks/a-80072882?maca=en-rss-en-world-4025-rdf",
+     "https://www.dw.com/en/canada-supreme-court-largely-upholds-quebec-secularism-bill/a-80082571?maca=en-rss-en-world-4025-rdf"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.dw.com/en/indian-workers-fill-germany-s-labor-gaps-but-face-hurdles-and-risks/a-80072882?maca=en-rss-en-world-4025-rdf",
+    "code": "200",
+    "textChars": 6198,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "the-economist",
+   "group": "intl",
+   "kind": "international",
+   "name": "The Economist",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.economist.com/",
+   "hosts": [
+    "economist.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.economist.com/the-world-this-week/rss.xml",
+    "code": "200",
+    "items": 300,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 300,
+    "sampleLinks": [
+     "https://www.economist.com/the-world-this-week/2026/11/26/business",
+     "https://www.economist.com/the-world-this-week/2026/11/26/cartoon-donald-trump-helps-jensen-huang-retake-the-wheel-at-nvidia"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.economist.com/the-world-this-week/2026/11/26/business",
+    "code": "403",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": true
+   }
+  },
+  {
+   "id": "the-atlantic",
+   "group": "intl",
+   "kind": "international",
+   "name": "The Atlantic",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.theatlantic.com/",
+   "hosts": [
+    "theatlantic.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "atom",
+    "url": "https://www.theatlantic.com/feed/all/",
+    "code": "200",
+    "items": 25,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 72,
+    "itemsWithImage": 25,
+    "datedItems": 25,
+    "sampleLinks": [
+     "https://www.theatlantic.com/ideas/2026/11/kushner-ukraine/689599/?utm_source=feed",
+     "https://www.theatlantic.com/newsletters/2026/11/old-new-spy-movies-tv/689594/?utm_source=feed"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.theatlantic.com/ideas/2026/11/kushner-ukraine/689599/?utm_source=feed",
+    "code": "403",
+    "textChars": 311,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "scmp",
+   "group": "intl",
+   "kind": "international",
+   "name": "South China Morning Post",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.scmp.com/",
+   "hosts": [
+    "scmp.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.scmp.com/rss/feed",
+    "code": "200",
+    "items": 50,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 421,
+    "itemsWithImage": 50,
+    "datedItems": 50,
+    "sampleLinks": [
+     "https://www.scmp.com/news/hong-kong/law-and-crime/article/3376114/abby-chois-ex-husband-deflects-blame-he-defends-claim-his-father-killed-her",
+     "https://www.scmp.com/business/china-business/article/3376048/chinese-heavy-machinery-giants-xcmg-sany-deploy-driverless-electric-fleets-global-push"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.scmp.com/news/hong-kong/law-and-crime/article/3376114/abby-chois-ex-husband-deflects-blame-he-defends-claim-his-father-killed-her",
+    "code": "403",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": true
+   }
+  },
+  {
+   "id": "times-of-india",
+   "group": "intl",
+   "kind": "international",
+   "name": "The Times of India",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://timesofindia.indiatimes.com/",
+   "hosts": [
+    "timesofindia.indiatimes.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+    "code": "200",
+    "items": 47,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 47,
+    "datedItems": 47,
+    "sampleLinks": []
+   },
+   "reader": "external",
+   "note": "Article page not tested: feed item links are on another host."
+  },
+  {
+   "id": "ndtv",
+   "group": "intl",
+   "kind": "international",
+   "name": "NDTV",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.ndtv.com/",
+   "hosts": [
+    "ndtv.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "rss",
+    "url": "https://feeds.feedburner.com/ndtvnews-top-stories",
+    "code": "200",
+    "items": 20,
+    "itemsWithFullHtml": 20,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 20,
+    "datedItems": 20,
+    "sampleLinks": []
+   },
+   "reader": "external"
+  },
+  {
+   "id": "the-hindu",
+   "group": "intl",
+   "kind": "international",
+   "name": "The Hindu",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.thehindu.com/",
+   "hosts": [
+    "thehindu.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.thehindu.com/feeder/default.rss",
+    "code": "200",
+    "items": 60,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 56,
+    "datedItems": 60,
+    "sampleLinks": []
+   },
+   "reader": "external",
+   "note": "Article page not tested: feed item links are on another host."
+  },
+  {
+   "id": "hindustan-times",
+   "group": "intl",
+   "kind": "international",
+   "name": "Hindustan Times",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.hindustantimes.com/",
+   "hosts": [
+    "hindustantimes.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": []
+   },
+   "reader": "external",
+   "note": "Article page not tested: feed item links are on another host."
+  },
+  {
+   "id": "indian-express",
+   "group": "intl",
+   "kind": "international",
+   "name": "The Indian Express",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://indianexpress.com/",
+   "hosts": [
+    "indianexpress.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://indianexpress.com/feed/",
+    "code": "200",
+    "items": 200,
+    "itemsWithFullHtml": 200,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 199,
+    "datedItems": 200,
+    "sampleLinks": [
+     "https://indianexpress.com/article/entertainment/bollywood/sai-pallavi-scrutiny-over-casting-sita-ramayana-shut-the-noise-out-10982129/",
+     "https://indianexpress.com/article/lifestyle/pets-animals/5-destinations-to-see-reindeer-in-their-natural-habitat-10972871/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://indianexpress.com/article/entertainment/bollywood/sai-pallavi-scrutiny-over-casting-sita-ramayana-shut-the-noise-out-10982129/",
+    "code": "200",
+    "textChars": 3010,
+    "jsonLdArticleBodyChars": 2987,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "dawn",
+   "group": "intl",
+   "kind": "international",
+   "name": "Dawn",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.dawn.com/",
+   "hosts": [
+    "dawn.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.dawn.com/feeds/home",
+    "code": "200",
+    "items": 28,
+    "itemsWithFullHtml": 28,
+    "avgFullHtmlChars": 3825,
+    "avgSummaryChars": 4954,
+    "itemsWithImage": 28,
+    "datedItems": 28,
+    "sampleLinks": [
+     "https://www.dawn.com/news/2047647/death-toll-in-baloch-colony-building-collapse-rises-to-11-as-rescuers-recover-three-more-bodies",
+     "https://www.dawn.com/news/2047568/ajk-pm-extends-olive-branch-to-protesters-in-rawalakot"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.dawn.com/news/2047647/death-toll-in-baloch-colony-building-collapse-rises-to-11-as-rescuers-recover-three-more-bodies",
+    "code": "403",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": true
+   }
+  },
+  {
+   "id": "cna",
+   "group": "intl",
+   "kind": "international",
+   "name": "CNA",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.channelnewsasia.com/",
+   "hosts": [
+    "channelnewsasia.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+    "code": "200",
+    "items": 20,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 64,
+    "itemsWithImage": 20,
+    "datedItems": 20,
+    "sampleLinks": [
+     "https://www.channelnewsasia.com/east-asia/seoul-north-korea-kim-jong-un-visit-china-6589236",
+     "https://www.channelnewsasia.com/asia/malaysia-sarawak-state-election-gps-abang-johari-openg-uncontested-6586651"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.channelnewsasia.com/asia/malaysia-sarawak-state-election-gps-abang-johari-openg-uncontested-6586651",
+    "code": "200",
+    "textChars": 7016,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "techcrunch",
+   "group": "intl",
+   "kind": "international",
+   "name": "TechCrunch",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://techcrunch.com/",
+   "hosts": [
+    "techcrunch.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://techcrunch.com/feed/",
+    "code": "200",
+    "items": 20,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 20,
+    "sampleLinks": [
+     "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+     "https://techcrunch.com/2026/11/26/is-alice-huang-a-spy-or-not/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://techcrunch.com/2026/11/26/is-alice-huang-a-spy-or-not/",
+    "code": "200",
+    "textChars": 5440,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "the-verge",
+   "group": "intl",
+   "kind": "international",
+   "name": "The Verge",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.theverge.com/",
+   "hosts": [
+    "theverge.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "atom",
+    "url": "https://www.theverge.com/rss/index.xml",
+    "code": "200",
+    "items": 10,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 10,
+    "datedItems": 10,
+    "sampleLinks": [
+     "https://www.theverge.com/gadgets/1044771/m5-macbook-air-black-friday-2026-deal-sale",
+     "https://www.theverge.com/gadgets/1039190/best-black-friday-2026-deals-tech-gadgets-gift-ideas"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.theverge.com/gadgets/1039190/best-black-friday-2026-deals-tech-gadgets-gift-ideas",
+    "code": "200",
+    "textChars": 27178,
+    "jsonLdArticleBodyChars": 36815,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "wired",
+   "group": "intl",
+   "kind": "international",
+   "name": "WIRED",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.wired.com/",
+   "hosts": [
+    "wired.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.wired.com/feed/rss",
+    "code": "200",
+    "items": 50,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 97,
+    "itemsWithImage": 50,
+    "datedItems": 50,
+    "sampleLinks": [
+     "https://www.wired.com/story/top-walmart-promo-codes/",
+     "https://www.wired.com/story/govee-discount-code/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.wired.com/story/top-walmart-promo-codes/",
+    "code": "200",
+    "textChars": 4929,
+    "jsonLdArticleBodyChars": 4279,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "techradar",
+   "group": "intl",
+   "kind": "international",
+   "name": "TechRadar",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.techradar.com/",
+   "hosts": [
+    "techradar.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.techradar.com/feeds.xml",
+    "code": "200",
+    "items": 50,
+    "itemsWithFullHtml": 50,
+    "avgFullHtmlChars": 4173,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 50,
+    "datedItems": 50,
+    "sampleLinks": [
+     "https://www.techradar.com/vpn/vpn-services/this-vpn-includes-antivirus-scam-protection-and-personal-data-protection",
+     "https://www.techradar.com/vpn/vpn-services/expressvpn-just-undercut-nordvpns-black-friday-deal-again"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.techradar.com/vpn/vpn-services/expressvpn-just-undercut-nordvpns-black-friday-deal-again",
+    "code": "200",
+    "textChars": 4424,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "ars-technica",
+   "group": "intl",
+   "kind": "international",
+   "name": "Ars Technica",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://arstechnica.com/",
+   "hosts": [
+    "arstechnica.com"
+   ],
+   "homeCode": "405",
+   "feed": {
+    "kind": "rss",
+    "url": "https://feeds.arstechnica.com/arstechnica/index",
+    "code": "200",
+    "items": 20,
+    "itemsWithFullHtml": 20,
+    "avgFullHtmlChars": 941,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 20,
+    "datedItems": 20,
+    "sampleLinks": [
+     "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
+     "https://arstechnica.com/tech-policy/2026/11/intel-faced-a-choice-give-trump-10-or-face-the-consequences/"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
+    "code": "405",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": true
+   }
+  },
+  {
+   "id": "scientific-american",
+   "group": "intl",
+   "kind": "international",
+   "name": "Scientific American",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.scientificamerican.com/",
+   "hosts": [
+    "scientificamerican.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.scientificamerican.com/platform/syndication/rss/",
+    "code": "200",
+    "items": 50,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 112,
+    "itemsWithImage": 0,
+    "datedItems": 50,
+    "sampleLinks": [
+     "https://www.scientificamerican.com/article/math-puzzle-disagreeable-drive/",
+     "https://www.scientificamerican.com/article/the-scientific-quest-to-understand-alpha-gal-a-tick-borne-allergy-to-red-meat/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.scientificamerican.com/article/the-scientific-quest-to-understand-alpha-gal-a-tick-borne-allergy-to-red-meat/",
+    "code": "200",
+    "textChars": 12477,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "live-science",
+   "group": "intl",
+   "kind": "international",
+   "name": "Live Science",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.livescience.com/",
+   "hosts": [
+    "livescience.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.livescience.com/feeds.xml",
+    "code": "200",
+    "items": 50,
+    "itemsWithFullHtml": 50,
+    "avgFullHtmlChars": 5198,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 50,
+    "datedItems": 50,
+    "sampleLinks": [
+     "https://www.livescience.com/archaeology/neanderthals/why-are-we-the-last-humans-standing-what-interbreeding-with-neanderthals-reveals-about-the-differences-between-us",
+     "https://www.livescience.com/space/astronomy/james-webb-telescope-discovers-earliest-little-red-dot-candidate-yet-just-450-million-years-after-the-big-bang"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.livescience.com/space/astronomy/james-webb-telescope-discovers-earliest-little-red-dot-candidate-yet-just-450-million-years-after-the-big-bang",
+    "code": "200",
+    "textChars": 8343,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "popular-science",
+   "group": "intl",
+   "kind": "international",
+   "name": "Popular Science",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.popsci.com/",
+   "hosts": [
+    "popsci.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.popsci.com/feed/",
+    "code": "200",
+    "items": 92,
+    "itemsWithFullHtml": 92,
+    "avgFullHtmlChars": 6157,
+    "avgSummaryChars": 172,
+    "itemsWithImage": 92,
+    "datedItems": 92,
+    "sampleLinks": [
+     "https://www.popsci.com/gear/amazon-black-friday-2026-ember-mug-apple-airpods-everyday-desk-home-office-deals/",
+     "https://www.popsci.com/gear/best-black-friday-deals-2026/"
+    ]
+   },
+   "reader": "full",
+   "articleProbe": {
+    "url": "https://www.popsci.com/gear/best-black-friday-deals-2026/",
+    "code": "200",
+    "textChars": 6899,
+    "jsonLdArticleBodyChars": 1196,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "quanta",
+   "group": "intl",
+   "kind": "international",
+   "name": "Quanta Magazine",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.quantamagazine.org/",
+   "hosts": [
+    "quantamagazine.org"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://api.quantamagazine.org/feed/",
+    "code": "200",
+    "items": 5,
+    "itemsWithFullHtml": 5,
+    "avgFullHtmlChars": 337,
+    "avgSummaryChars": 94,
+    "itemsWithImage": 5,
+    "datedItems": 5,
+    "sampleLinks": [
+     "https://www.quantamagazine.org/novel-experiments-expand-the-hunt-for-ultralight-dark-matter-20261125/",
+     "https://www.quantamagazine.org/the-incredible-elegant-dna-repair-system-makes-gene-editing-work-20261123/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.quantamagazine.org/novel-experiments-expand-the-hunt-for-ultralight-dark-matter-20261125/",
+    "code": "200",
+    "textChars": 11475,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "aeon",
+   "group": "intl",
+   "kind": "international",
+   "name": "Aeon",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://aeon.co/",
+   "hosts": [
+    "aeon.co"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://aeon.co/feed.rss",
+    "code": "200",
+    "items": 20,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 129,
+    "itemsWithImage": 20,
+    "datedItems": 20,
+    "sampleLinks": [
+     "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something",
+     "https://aeon.co/videos/a-lebanese-architects-mission-to-build-structures-that-heal"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something",
+    "code": "200",
+    "textChars": 17757,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "nature",
+   "group": "intl",
+   "kind": "international",
+   "name": "Nature",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.nature.com/",
+   "hosts": [
+    "nature.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.nature.com/nature.rss",
+    "code": "200",
+    "items": 75,
+    "itemsWithFullHtml": 75,
+    "avgFullHtmlChars": 204,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 75,
+    "sampleLinks": [
+     "https://www.nature.com/articles/d41586-026-03885-4",
+     "https://www.nature.com/articles/d41586-026-03800-x"
+    ]
+   },
+   "reader": "external",
+   "articleProbe": {
+    "url": "https://www.nature.com/articles/d41586-026-03885-4",
+    "code": "200",
+    "textChars": 0,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "espn-cricinfo",
+   "group": "intl",
+   "kind": "international",
+   "name": "ESPNcricinfo",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.espncricinfo.com/",
+   "hosts": [
+    "espncricinfo.com"
+   ],
+   "homeCode": "403",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
+    "code": "200",
+    "items": 100,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 94,
+    "itemsWithImage": 100,
+    "datedItems": 100,
+    "sampleLinks": []
+   },
+   "reader": "external"
+  },
+  {
+   "id": "bbc-sport",
+   "group": "intl",
+   "kind": "international",
+   "name": "BBC Sport",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.bbc.com/sport",
+   "hosts": [
+    "bbc.co.uk",
+    "bbc.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+    "code": "200",
+    "items": 66,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 66,
+    "datedItems": 66,
+    "sampleLinks": []
+   },
+   "reader": "external",
+   "note": "Article page not tested (feed links on bbc.co.uk)."
+  },
+  {
+   "id": "sky-sports",
+   "group": "intl",
+   "kind": "international",
+   "name": "Sky Sports",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.skysports.com/",
+   "hosts": [
+    "skysports.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "sitemap",
+    "url": "https://www.skysports.com/sitemap/sitemap-news.xml",
+    "code": "200",
+    "items": 58,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 0,
+    "itemsWithImage": 0,
+    "datedItems": 58,
+    "sampleLinks": [
+     "https://www.skysports.com/boxing/news/12183/13616847/tyson-fury-vs-wladimir-klitschko-revisit-the-furious-canvas-row-that-changed-the-course-of-the-heavyweight-division",
+     "https://www.skysports.com/football/news/12040/13617391/what-went-wrong-for-chelsea-as-xabi-alonsos-side-slip-to-new-low-following-dismal-defeat-at-nottingham-forest"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.skysports.com/football/news/12040/13617391/what-went-wrong-for-chelsea-as-xabi-alonsos-side-slip-to-new-low-following-dismal-defeat-at-nottingham-forest",
+    "code": "200",
+    "textChars": 4988,
+    "jsonLdArticleBodyChars": 4805,
+    "challengePage": false
+   }
+  },
+  {
+   "id": "cbs-sports",
+   "group": "intl",
+   "kind": "international",
+   "name": "CBS Sports",
+   "nameBn": null,
+   "lang": "en",
+   "tier": 0,
+   "website": "https://www.cbssports.com/",
+   "hosts": [
+    "cbssports.com"
+   ],
+   "homeCode": "200",
+   "feed": {
+    "kind": "rss",
+    "url": "https://www.cbssports.com/rss/headlines/",
+    "code": "200",
+    "items": 36,
+    "itemsWithFullHtml": 0,
+    "avgFullHtmlChars": 0,
+    "avgSummaryChars": 87,
+    "itemsWithImage": 35,
+    "datedItems": 36,
+    "sampleLinks": [
+     "https://www.cbssports.com/nba/news/fan-shoves-luka-doncic-after-he-flings-his-wristband-at-a-woman-in-crowd/",
+     "https://www.cbssports.com/soccer/news/uswnt-vs-el-salvador-takeaways-ashley-sanchez-six-minute-hat-trick-helps-clinch-spot-in-2027-world-cup/"
+    ]
+   },
+   "reader": "extract",
+   "articleProbe": {
+    "url": "https://www.cbssports.com/soccer/news/uswnt-vs-el-salvador-takeaways-ashley-sanchez-six-minute-hat-trick-helps-clinch-spot-in-2027-world-cup/",
+    "code": "200",
+    "textChars": 7602,
+    "jsonLdArticleBodyChars": 0,
+    "challengePage": false
+   }
+  }
+ ]
+}

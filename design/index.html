@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পত্রিকা ওয়েব — UI ডিজাইন (মকআপ)</title>
+<link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+<main class="cover">
+
+  <div class="topline rise d1">
+    <span>পত্রিকা ওয়েব · ডিজাইন মকআপ</span>
+    <span class="links">
+      <span>স্ট্যাটাস: <b class="strong">রিভিউ চলছে</b></span>
+      <div class="theme-switch" role="group" aria-label="থিম নির্বাচন">
+        <button type="button" data-mode="light" title="লাইট মোড" aria-label="লাইট মোড"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-mode="dark" title="ডার্ক মোড" aria-label="ডার্ক মোড"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button type="button" data-mode="system" title="সিস্টেম অনুযায়ী" aria-label="সিস্টেম অনুযায়ী"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      </div>
+    </span>
+  </div>
+
+  <header class="masthead rise d2">
+    <a class="nameplate brand" href="index.html"><span class="brand-mark"><img class="mk-dark" src="assets/potrika-mark.png" alt="পত্রিকা লোগো"><img class="mk-light" src="assets/potrika-mark-light.png" alt=""></span>পত্রিকা<span class="dari">।</span></a>
+    <p class="tagline">ডিজিটাল ব্রডশিট — কাগজে-কালিতে ওয়েব, একটার পর একটা শিরোনাম</p>
+    <div class="dateline">
+      <span>শনিবার, ২৮ নভেম্বর ২০২৬ · অগ্রহায়ণ ১৪, ১৪৩৩</span>
+      <span class="update"><span class="tick">●</span> সর্বশেষ হালনাগাদ ৩:০০ অপরাহ্ন</span>
+    </div>
+  </header>
+
+  <section class="section rise d3" style="border-bottom:none">
+    <div class="kicker">চারটা পেজ, সবগুলোই রেসপনসিভ</div>
+    <p class="standfirst" style="margin-bottom:6px">
+      প্রতিটা মকআপ আসল মাপে-জোপে বানানো — ব্রাউজারের উইন্ডো ছোট করলেই মোবাইল ভিউ দেখা যাবে,
+      আর ডান-উপরের <b>থিম সুইচে</b> (লাইট / ডার্ক / সিস্টেম) পছন্দের মোড। মোবাইলে এক কলাম,
+      ডেস্কটপে ১২-কলাম গ্রিডের ব্রডশিট লেআউট।
+    </p>
+    <div class="links">
+      <a href="home.html">
+        <div class="t">১ · হোমপেজ</div>
+        <div class="s">স্টোরি রেইল (টপ ৮, ট্যাপে ফুল-স্ক্রিন) → প্রিয় পত্রিকার খবর → সর্বশেষ + ক্যাটাগরি ফিল্টার → বিশ্ব → English → সব পত্রিকা · প্রতিটা খবরে থাম্বনেইল</div>
+      </a>
+      <a href="papers.html">
+        <div class="t">২ · সব পত্রিকা</div>
+        <div class="s">ক্যাটাগরি-গ্রুপ ডিরেক্টরি, ফিল্টার + সার্চ + প্রিয় (তারা) চিহ্ন</div>
+      </a>
+      <a href="paper.html">
+        <div class="t">৩ · একটা পত্রিকার পেজ</div>
+        <div class="s">প্রথম আলোর মেস্টহেড, থাম্বনেইলসহ সর্বশেষ খবর, প্রিয় টগল</div>
+      </a>
+      <a href="read.html">
+        <div class="t">৪ · রিডার (অ্যাড-ফ্রি পড়া)</div>
+        <div class="s">পুরো আর্টিকেল + আগের/পরের খবর (পাশে অ্যারো, কীবোর্ড ←/→) + রিলেটেড ছোট তালিকা + সামারি-কার্ড ফলব্যাক</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section rise d4" style="border-bottom:none">
+    <div class="kicker">রঙ — কাগজ ও কালি, লাল শুধু জোর দিতে</div>
+    <div class="swatches">
+      <div class="swatch"><div class="c" style="background:#FAF7F2"></div><div class="l">কাগজ<br>#FAF7F2</div></div>
+      <div class="swatch"><div class="c" style="background:#1A1715"></div><div class="l">কালি<br>#1A1715</div></div>
+      <div class="swatch"><div class="c" style="background:#B3261E"></div><div class="l">সংবাদ-লাল<br>#B3261E</div></div>
+      <div class="swatch"><div class="c" style="background:#5D564E"></div><div class="l">হালকা কালি<br>#5D564E</div></div>
+      <div class="swatch"><div class="c" style="background:#141110;border-bottom:6px solid #F26B5B"></div><div class="l">ডার্ক কাগজ<br>#141110 / #F26B5B</div></div>
+    </div>
+    <div class="specimen">
+      <div style="font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.3">শিরোনাম — Noto Serif Bengali ৯০০</div>
+      <div style="font-family:var(--serif);font-weight:700;font-size:24px;margin-top:10px">উপশিরোনাম — Serif ৭০০</div>
+      <p style="font-size:17px;line-height:1.85;margin-top:12px">
+        বডি টেক্সট — Noto Sans Bengali, ১৭–১৮px, লাইন-হাইট ১.৮। বাংলা যুক্তাক্ষর ঠিক রাখতে
+        letter-spacing কখনো বদলানো হয় না, আর সংখ্যা বাংলায় দেখানো হয় (৩:০০, ২৪)।
+      </p>
+    </div>
+  </section>
+
+  <section class="section rise d5" style="border-bottom:none">
+    <div class="kicker">যেসব নিয়তি মেনে বানানো হয়েছে <span class="en">v2 — রিভিউ-ফিডব্যাক অনুযায়ী</span></div>
+    <ul style="list-style:none;font-size:14.5px;color:var(--ink-soft);line-height:2.1">
+      <li>— <b>প্রতিটা খবরে ছোট থাম্বনেইল</b> (ডান পাশে); ছবি না থাকলে পত্রিকার লোগো-টাইল</li>
+      <li>— মেস্টহেডে <b>পত্রিকা অ্যাপের লোগো</b> (লাইটে নেভি, ডার্কে ক্রিম)</li>
+      <li>— থিম টগল এখন <b>তিন আইকন</b>: লাইট / ডার্ক / সিস্টেম — পছন্দ মনে থাকে</li>
+      <li>— হিরো এখন <b>স্টোরি রেইল</b> (ফেসবুক/ইনস্টা স্টোরির মতো): ট্যাপে ফুল-স্ক্রিন, ৭ সেকেন্ডে পরেরটা</li>
+      <li>— রিডারে <b>আগের/পরের খবর</b> (পাশে অ্যারো + নিচে কার্ড) আর <b>রিলেটেড</b> ছোট তালিকা</li>
+      <li>— <b>প্রিয় পত্রিকা</b>: ডিফল্ট ৪টার তালিকা, তারা-চিহ্নে বদলায় — হোমপেজ তার অনুযায়ী সাজে</li>
+      <li>— সর্বশেষ তালিকায় <b>ক্যাটাগরি ফিল্টার</b> (জাতীয় / অর্থনীতি / খেলা / বিশ্ব / প্রযুক্তি)</li>
+      <li>— ডেটলাইনে <b>ম্যানুয়াল রিফ্রেশ</b> বোতাম (ডিফল্ট ঘণ্টায় স্বয়ংক্রিয়)</li>
+      <li>— কার্ডের স্তূপ নেই; পাতলা রেখায় ভাগ করা ব্রডশিট ঘরানা</li>
+      <li>— পড়া যাবে / শুধু শিরোনাম / বাইরে — প্রতিটা আইটেমে ছোট ব্যাজে সংকেত</li>
+    </ul>
+  </section>
+
+  <footer class="footer rise d6">
+    <div class="row">
+      <span>পত্রিকা ওয়েব — ডিজাইন মকআপ v3 · স্পেক: docs/superpowers/specs/2026-11-28-potrika-web-design.md</span>
+      <span>ছবি ও শিরোনাম এখানে ডেমো-হাসিতে বানানো; আসল ডেটা ঘণ্টায় ফিড থেকে আসবে</span>
+    </div>
+  </footer>
+
+</main>
+<script>
+  // থিম: লাইট / ডার্ক / সিস্টেম — পছন্দ localStorage-এ থাকে
+  (function () {
+    const KEY = 'potrika-theme';
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    function apply(mode) {
+      if (mode === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      document.querySelectorAll('.theme-switch [data-mode]').forEach(b =>
+        b.classList.toggle('active', b.dataset.mode === mode));
+    }
+    let mode = localStorage.getItem(KEY) || 'system';
+    apply(mode);
+    document.querySelectorAll('.theme-switch [data-mode]').forEach(b =>
+      b.addEventListener('click', () => { mode = b.dataset.mode; localStorage.setItem(KEY, mode); apply(mode); }));
+    mq.addEventListener('change', () => { if (mode === 'system') apply('system'); });
+  })();
+</script>
+</body>
+</html>
