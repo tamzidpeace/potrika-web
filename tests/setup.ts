@@ -25,4 +25,20 @@ if (typeof window !== "undefined") {
     configurable: true,
     writable: true,
   });
+
+  // jsdom has no matchMedia; components must still read prefers-reduced-motion
+  if (typeof window.matchMedia !== "function") {
+    const stub = (query: string) => ({
+      matches: false, media: query,
+      addEventListener() {}, removeEventListener() {},
+      addListener() {}, removeListener() {},
+      onchange: null, dispatchEvent: () => false,
+    });
+    Object.defineProperty(window, "matchMedia", {
+      value: stub, configurable: true, writable: true,
+    });
+    Object.defineProperty(globalThis, "matchMedia", {
+      value: stub, configurable: true, writable: true,
+    });
+  }
 }

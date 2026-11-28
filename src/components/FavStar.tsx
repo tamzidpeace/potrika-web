@@ -2,9 +2,11 @@
 
 // The favourite star (U22): toggles the paper in localStorage; the server
 // render starts neutral and the effect syncs to the stored state (no
-// hydration mismatch).
+// hydration mismatch). Other components listen to FAVOURITES_CHANGED to
+// re-read the list.
 import { useEffect, useState } from "react";
 import { getFavourites, toggleFavourite } from "@/lib/favourites";
+import { FAVOURITES_CHANGED } from "./FavouritesSection";
 import { UI } from "@/lib/ui-strings";
 
 const STAR = (
@@ -26,7 +28,11 @@ export function FavStar({ sourceId }: { sourceId: string }) {
       className={`star${fav ? " fav" : ""}`}
       aria-label={fav ? UI.bn.starRemove : UI.bn.starAdd}
       title={fav ? UI.bn.starRemove : UI.bn.starAdd}
-      onClick={() => setFav(toggleFavourite(sourceId))}
+      onClick={() => {
+        const next = toggleFavourite(sourceId);
+        setFav(next);
+        window.dispatchEvent(new Event(FAVOURITES_CHANGED));
+      }}
     >
       {STAR}
     </button>
