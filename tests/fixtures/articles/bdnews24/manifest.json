@@ -1,0 +1,24 @@
+{
+  "id": "bdnews24",
+  "fetchedAt": "2026-11-28T13:02:15.923Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://bdnews24.com/business/9ju595cuj1",
+      "titleMarker": "পরীক্ষা-bdnews24-a",
+      "alteredTitle": "পরীক্ষা-bdnews24-a :: Gold rallies past Tk 200,000 per Bhori after steep price cuts",
+      "navMarkers": [
+        "Features and Analysis"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://bdnews24.com/sport/hwq6vr3kq2",
+      "titleMarker": "পরীক্ষা-bdnews24-b",
+      "alteredTitle": "পরীক্ষা-bdnews24-b :: Lack of Italian players in Serie A forces Mancini to turn to youth",
+      "navMarkers": [
+        "Features and Analysis"
+      ]
+    }
+  ]
+}

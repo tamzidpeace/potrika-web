@@ -17,7 +17,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
-    "reprobe": "tsx scripts/reprobe.ts"
+    "reprobe": "tsx scripts/reprobe.ts",
+    "fixtures": "tsx scripts/fetch-fixtures.ts",
+    "tune-overrides": "tsx scripts/tune-overrides.ts"
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",

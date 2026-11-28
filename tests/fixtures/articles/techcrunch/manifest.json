@@ -1,0 +1,46 @@
+{
+  "id": "techcrunch",
+  "fetchedAt": "2026-11-28T13:02:20.996Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://techcrunch.com/2026/11/26/is-alice-huang-a-spy-or-not/",
+      "titleMarker": "পরীক্ষা-techcrunch-a",
+      "alteredTitle": "পরীক্ষা-techcrunch-a :: Is Alice Huang a spy or not? | TechCrunch",
+      "navMarkers": [
+        "TechCrunch Desktop Logo",
+        "TechCrunch Mobile Logo",
+        "Latest",
+        "Startups",
+        "Venture",
+        "Apps",
+        "Disrupt 2026",
+        "Events",
+        "Podcasts",
+        "Newsletters",
+        "Amazon",
+        "Biotech &amp; Health"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+      "titleMarker": "পরীক্ষা-techcrunch-b",
+      "alteredTitle": "পরীক্ষা-techcrunch-b :: Nvidia hits pause on chip shipments to Southeast Asia | TechCrunch",
+      "navMarkers": [
+        "TechCrunch Desktop Logo",
+        "TechCrunch Mobile Logo",
+        "Venture",
+        "Apple",
+        "Security",
+        "Apps",
+        "Disrupt 2026",
+        "Events",
+        "Podcasts",
+        "Amazon",
+        "Biotech &amp; Health",
+        "Climate"
+      ]
+    }
+  ]
+}

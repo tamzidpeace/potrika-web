@@ -1,0 +1,20 @@
+{
+  "id": "dhaka-tribune",
+  "fetchedAt": "2026-11-28T13:02:17.813Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.dhakatribune.com/opinion/editorial/425963/a-dangerous-regression",
+      "titleMarker": "পরীক্ষা-dhaka-tribune-a",
+      "alteredTitle": "পরীক্ষা-dhaka-tribune-a :: A dangerous regression",
+      "navMarkers": []
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.dhakatribune.com/sport/cricket/425997/mushfiqur-set-to-retire-from-test-cricket",
+      "titleMarker": "পরীক্ষা-dhaka-tribune-b",
+      "alteredTitle": "পরীক্ষা-dhaka-tribune-b :: Mushfiqur set to retire from Test cricket",
+      "navMarkers": []
+    }
+  ]
+}

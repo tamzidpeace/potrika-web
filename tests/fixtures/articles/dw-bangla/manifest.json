@@ -1,0 +1,20 @@
+{
+  "id": "dw-bangla",
+  "fetchedAt": "2026-11-28T13:02:19.935Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.dw.com/de/der-generationenvertrag-sicherte-jahrzehnte-lang-die-rente-nun-bringen-alterung-und-niedrige-geburtenzahlen-das-system-an-grenzen/a-80072457",
+      "titleMarker": "পরীক্ষা-dw-bangla-a",
+      "alteredTitle": "পরীক্ষা-dw-bangla-a :: Rentensystem in Deutschland: Warum eine Reform nötig ist",
+      "navMarkers": []
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.dw.com/de/14-tote-migranten-bei-bootsungl%C3%BCck-vor-den-kanaren/a-80084267",
+      "titleMarker": "পরীক্ষা-dw-bangla-b",
+      "alteredTitle": "পরীক্ষা-dw-bangla-b :: Bootsunglück vor Kanaren: 14 Migranten kommen ums Leben",
+      "navMarkers": []
+    }
+  ]
+}

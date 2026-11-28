@@ -1,0 +1,46 @@
+{
+  "id": "the-verge",
+  "fetchedAt": "2026-11-28T13:02:20.895Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.theverge.com/gadgets/1039190/best-black-friday-2026-deals-tech-gadgets-gift-ideas",
+      "titleMarker": "পরীক্ষা-the-verge-a",
+      "alteredTitle": "পরীক্ষা-the-verge-a :: The absolute best Black Friday deals you can still get | The Verge",
+      "navMarkers": [
+        "The VergeThe Verge logo.",
+        "Tech",
+        "Reviews",
+        "Science",
+        "Entertainment",
+        "Policy",
+        "Microsoft",
+        "Business",
+        "See all tech",
+        "Smart Home Reviews",
+        "Phone Reviews",
+        "Tablet Reviews"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.theverge.com/tech/1042700/change-these-tv-settings",
+      "titleMarker": "পরীক্ষা-the-verge-b",
+      "alteredTitle": "পরীক্ষা-the-verge-b :: Here’s how to make that new Black Friday TV look its best | The Verge",
+      "navMarkers": [
+        "The VergeThe Verge logo.",
+        "See all reviews",
+        "See all science",
+        "Movies",
+        "See all entertainment",
+        "See all AI",
+        "See all policy",
+        "Wearables",
+        "See all gadgets",
+        "See all shopping",
+        "See all gaming",
+        "See all streaming"
+      ]
+    }
+  ]
+}

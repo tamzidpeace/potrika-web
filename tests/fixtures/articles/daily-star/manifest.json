@@ -1,0 +1,46 @@
+{
+  "id": "daily-star",
+  "fetchedAt": "2026-11-28T13:02:17.864Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.thedailystar.net/rohingya-influx/news/rohingya-genocide-case-proceed-3076971",
+      "titleMarker": "পরীক্ষা-daily-star-a",
+      "alteredTitle": "পরীক্ষা-daily-star-a :: Rohingya genocide case to proceed | The Daily Star",
+      "navMarkers": [
+        "How much further could gold prices drop?",
+        "Tribute",
+        "Other Sports",
+        "Health and Wellness",
+        "Travel and Leisure",
+        "TV &amp; Film",
+        "About Us",
+        "Contact Us",
+        "Comment policy",
+        "Apps",
+        "Archive",
+        "Advertisement"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.thedailystar.net/youth/education/campus/news/cu-admin-identifies-2-molesters-3076956",
+      "titleMarker": "পরীক্ষা-daily-star-b",
+      "alteredTitle": "পরীক্ষা-daily-star-b :: CU admin identifies 2 molesters | The Daily Star",
+      "navMarkers": [
+        "How much further could gold prices drop?",
+        "Tribute",
+        "Other Sports",
+        "Health and Wellness",
+        "Travel and Leisure",
+        "TV &amp; Film",
+        "About Us",
+        "Contact Us",
+        "Comment policy",
+        "Apps",
+        "Archive",
+        "Advertisement"
+      ]
+    }
+  ]
+}

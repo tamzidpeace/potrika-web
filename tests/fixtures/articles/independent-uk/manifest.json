@@ -1,0 +1,46 @@
+{
+  "id": "independent-uk",
+  "fetchedAt": "2026-11-28T13:02:19.350Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.independent.co.uk/asia/east-asia/binance-hack-north-korea-crypto-laundering-thorchain-b3092882.html",
+      "titleMarker": "পরীক্ষা-independent-uk-a",
+      "alteredTitle": "পরীক্ষা-independent-uk-a :: Money launderers are getting closer to cashing out after $6.3 billion Binance heist | The Independent",
+      "navMarkers": [
+        "UK Edition",
+        "US Edition",
+        "Edición en Español",
+        "Get in touch",
+        "Contact us",
+        "Our Products",
+        "Become an Independent Member",
+        "Register",
+        "Install our app",
+        "Archive",
+        "Other publications",
+        "International editions"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.independent.co.uk/asia/east-asia/taiwan-vote-election-result-china-warplanes-b3093124.html",
+      "titleMarker": "পরীক্ষা-independent-uk-b",
+      "alteredTitle": "পরীক্ষা-independent-uk-b :: Taiwan heads to polls in key test for ruling party as China sends warplanes around island | The Independent",
+      "navMarkers": [
+        "UK Edition",
+        "US Edition",
+        "Edición en Español",
+        "Get in touch",
+        "Contact us",
+        "Our Products",
+        "Become an Independent Member",
+        "Register",
+        "Install our app",
+        "Archive",
+        "Other publications",
+        "International editions"
+      ]
+    }
+  ]
+}

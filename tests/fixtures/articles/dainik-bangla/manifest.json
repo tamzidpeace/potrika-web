@@ -1,0 +1,20 @@
+{
+  "id": "dainik-bangla",
+  "fetchedAt": "2026-11-28T13:02:18.779Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.dainikbangla.com.bd/national/90191/",
+      "titleMarker": "পরীক্ষা-dainik-bangla-a",
+      "alteredTitle": "পরীক্ষা-dainik-bangla-a :: নতুন অর্থনৈতিক করিডোরের পথে বাংলাদেশ | জাতীয় |  Dainikbangla",
+      "navMarkers": []
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.dainikbangla.com.bd/law-courts/90190/",
+      "titleMarker": "পরীক্ষা-dainik-bangla-b",
+      "alteredTitle": "পরীক্ষা-dainik-bangla-b :: আওয়ামী লীগকে ‘সন্ত্রাসী সংগঠন’ হিসেবে নিষিদ্ধে স্থায়ী নির্দেশনা চেয়ে হাইকোর্টে রিট | আইন ও বিচার |  Dainikbangla",
+      "navMarkers": []
+    }
+  ]
+}

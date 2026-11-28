@@ -1,0 +1,20 @@
+{
+  "id": "dw",
+  "fetchedAt": "2026-11-28T13:02:21.599Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.dw.com/en/indian-workers-fill-germany-s-labor-gaps-but-face-hurdles-and-risks/a-80072882?maca=en-rss-en-world-4025-rdf",
+      "titleMarker": "পরীক্ষা-dw-a",
+      "alteredTitle": "পরীক্ষা-dw-a :: Indian workers fill Germany&#x27;s labor gaps but face risks",
+      "navMarkers": []
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.dw.com/en/azerbaijan-s-opposition-leader-ali-karimli-a-year-behind-bars/a-80036095?maca=en-rss-en-world-4025-rdf",
+      "titleMarker": "পরীক্ষা-dw-b",
+      "alteredTitle": "পরীক্ষা-dw-b :: Azerbaijan opposition leader Ali Karimli: A year behind bars",
+      "navMarkers": []
+    }
+  ]
+}

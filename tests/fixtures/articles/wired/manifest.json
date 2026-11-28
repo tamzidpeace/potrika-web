@@ -1,0 +1,20 @@
+{
+  "id": "wired",
+  "fetchedAt": "2026-11-28T13:02:21.549Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.wired.com/story/top-walmart-promo-codes/",
+      "titleMarker": "পরীক্ষা-wired-a",
+      "alteredTitle": "পরীক্ষা-wired-a :: Walmart Promo Codes: 20% Off for November 2026 | WIRED",
+      "navMarkers": []
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.wired.com/story/best-black-friday-toy-deals-11-28-26/",
+      "titleMarker": "পরীক্ষা-wired-b",
+      "alteredTitle": "পরীক্ষা-wired-b :: Best Black Friday Toy Deals (2026): Up to 50% Off Lego, Board Games, and Toys | WIRED",
+      "navMarkers": []
+    }
+  ]
+}

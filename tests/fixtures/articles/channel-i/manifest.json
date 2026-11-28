@@ -1,0 +1,28 @@
+{
+  "id": "channel-i",
+  "fetchedAt": "2026-11-28T13:02:16.877Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.channelionline.com/home-minister-visits-injured-bgb-members/",
+      "titleMarker": "পরীক্ষা-channel-i-a",
+      "alteredTitle": "পরীক্ষা-channel-i-a :: আহত বিজিবি সদস্যদের দেখতে হাসপাতালে স্বরাষ্ট্রমন্ত্রী | চ্যানেল আই অনলাইন",
+      "navMarkers": [
+        "লাইভ টিভি",
+        "রেডিও ভূমি",
+        "আনন্দ আলো"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.channelionline.com/tedx-banani-held-future-building/",
+      "titleMarker": "পরীক্ষা-channel-i-b",
+      "alteredTitle": "পরীক্ষা-channel-i-b :: ‘হোয়াট উই বিল্ড নেক্সট’ প্রতিপাদ্যে ঢাকায় টেডএক্স বনানী অনুষ্ঠিত | চ্যানেল আই অনলাইন",
+      "navMarkers": [
+        "লাইভ টিভি",
+        "রেডিও ভূমি",
+        "আনন্দ আলো"
+      ]
+    }
+  ]
+}

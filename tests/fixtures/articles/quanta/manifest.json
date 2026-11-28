@@ -1,0 +1,46 @@
+{
+  "id": "quanta",
+  "fetchedAt": "2026-11-28T13:02:26.891Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://www.quantamagazine.org/novel-experiments-expand-the-hunt-for-ultralight-dark-matter-20261125/",
+      "titleMarker": "পরীক্ষা-quanta-a",
+      "alteredTitle": "পরীক্ষা-quanta-a :: Novel Experiments Expand the Hunt for ‘Ultralight’ Dark Matter | Quanta Magazine",
+      "navMarkers": [
+        "Mathematics",
+        "Biology",
+        "Computer Science",
+        "Topics",
+        "Archive",
+        "Special Issues",
+        "Podcasts",
+        "Videos",
+        "Qualia Essays",
+        "Multimedia",
+        "Q&As",
+        "Explainers"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://www.quantamagazine.org/the-incredible-elegant-dna-repair-system-makes-gene-editing-work-20261123/",
+      "titleMarker": "পরীক্ষা-quanta-b",
+      "alteredTitle": "পরীক্ষা-quanta-b :: The Incredible, Elegant DNA Repair System Makes Gene Editing Work | Quanta Magazine",
+      "navMarkers": [
+        "Physics",
+        "Mathematics",
+        "Computer Science",
+        "Topics",
+        "Archive",
+        "Special Issues",
+        "Podcasts",
+        "Qualia Essays",
+        "Multimedia",
+        "Q&As",
+        "Explainers",
+        "About Quanta"
+      ]
+    }
+  ]
+}

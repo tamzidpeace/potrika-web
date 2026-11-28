@@ -1,0 +1,41 @@
+{
+  "id": "inqilab",
+  "fetchedAt": "2026-11-28T13:02:16.755Z",
+  "fixtures": [
+    {
+      "file": "a.html",
+      "url": "https://dailyinqilab.com/sports/cricket/968102",
+      "titleMarker": "পরীক্ষা-inqilab-a",
+      "alteredTitle": "পরীক্ষা-inqilab-a :: ক্রাইস্টচার্চে ভারতের ব্যাটিং বিপর্যয়",
+      "navMarkers": [
+        "ফটো গ্যালারি",
+        "ই-পেপার",
+        "English",
+        "ভিডিও",
+        "অন্যান্য",
+        "ঢালিউড",
+        "বলিউড",
+        "হলিউড",
+        "ভারতের সভ্যতায় মুসলমানদের অবদান"
+      ]
+    },
+    {
+      "file": "b.html",
+      "url": "https://dailyinqilab.com/bangladesh/news/968208",
+      "titleMarker": "পরীক্ষা-inqilab-b",
+      "alteredTitle": "পরীক্ষা-inqilab-b :: নোয়াখালীতে কার্যক্রম নিষিদ্ধ আওয়ামী লীগ নেতা সম্রাট গ্রেফতার",
+      "navMarkers": [
+        "ফটো গ্যালারি",
+        "ই-পেপার",
+        "English",
+        "ভিডিও",
+        "ক্রিকেট",
+        "অন্যান্য",
+        "ঢালিউড",
+        "বলিউড",
+        "হলিউড",
+        "ভারতের সভ্যতায় মুসলমানদের অবদান"
+      ]
+    }
+  ]
+}
