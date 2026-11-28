@@ -86,10 +86,10 @@ function resolveLink(kind: FeedKind, link: string): string {
 
 function parseXmlFeed(kind: FeedKind, xml: string): RawFeedEntry[] {
   const parsed = parseFeed(xml);
-  // rss/atom: feedsmith names the item list `items` (rss) or `entries` (atom)
-  const items: LooseRecord[] = (parsed.feed?.items ??
-    parsed.feed?.entries ??
-    []) as LooseRecord[];
+  // rss/atom: feedsmith names the item list `items` (rss) or `entries` (atom);
+  // its generated Feed union hides one of the two per type, so read loosely.
+  const feed = parsed.feed as LooseRecord | undefined;
+  const items: LooseRecord[] = (feed?.items ?? feed?.entries ?? []) as LooseRecord[];
   if (!Array.isArray(items)) throw new FeedError("feed has no item list");
   const entries: RawFeedEntry[] = [];
   let position = 0;
