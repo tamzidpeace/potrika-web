@@ -23,7 +23,8 @@
     "sample-snapshot": "tsx scripts/make-sample-snapshot.ts",
     "reprobe": "tsx scripts/reprobe.ts",
     "fixtures": "tsx scripts/fetch-fixtures.ts",
-    "tune-overrides": "tsx scripts/tune-overrides.ts"
+    "tune-overrides": "tsx scripts/tune-overrides.ts",
+    "shots": "tsx scripts/screenshot-docs.ts"
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",
@@ -33,8 +34,7 @@
     "next": "^15.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "sanitize-html": "^2.18.2",
-    "sharp": "^0.34.0"
+    "sanitize-html": "^2.18.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -45,18 +45,23 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/sanitize-html": "^2.13.0",
-    "@vitejs/plugin-react": "^4.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^15.5.0",
     "jsdom": "^26.0.0",
+    "sharp": "^0.35.5",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
-    "vitest": "^3.0.0"
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "sharp@0.34.5": true,
     "esbuild@0.28.2": true,
     "fsevents@2.3.3": true
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "postcss": "^8.5.34"
+  }
 }
