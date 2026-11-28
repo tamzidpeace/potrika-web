@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "snapshot": "node scripts/build-snapshot.mjs",
+    "snapshot": "tsx scripts/build-snapshot.ts",
     "logos": "node scripts/build-logos.mjs",
     "icons": "node scripts/build-icons.mjs",
     "test": "vitest run",
@@ -50,5 +50,6 @@
     "sharp@0.34.5": true,
     "esbuild@0.28.2": true,
     "fsevents@2.3.3": true
-  }
+  },
+  "type": "module"
 }
