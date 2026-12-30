@@ -40,6 +40,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/theme.js" />
         {children}
+        <script
+          defer
+          src="https://my-analytics.curious-arafat.workers.dev/tracker.js"
+          data-site="potrika"
+          data-spa="true"
+        />
       </body>
     </html>
   );

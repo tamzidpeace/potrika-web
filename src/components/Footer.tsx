@@ -90,6 +90,9 @@ export function Footer() {
       <div className="legal">
         <span>© {year} {UI.bn.siteName}</span>
         <span>{UI.bn.footerDisclaimer}</span>
+        <span style={{ fontVariantNumeric: "tabular-nums" }}>
+          <span data-my-analytics-count>—</span> visits
+        </span>
         <span>MIT</span>
       </div>
 

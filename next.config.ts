@@ -11,11 +11,11 @@ function staticCsp(): string {
   const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${devEval}`,
+    `script-src 'self' 'unsafe-inline'${devEval} https://my-analytics.curious-arafat.workers.dev`,
     "style-src 'self' 'unsafe-inline'",
     "img-src * data: blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://my-analytics.curious-arafat.workers.dev",
     "frame-ancestors 'self'",
     "object-src 'none'",
     "base-uri 'self'",
